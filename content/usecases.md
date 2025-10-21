@@ -58,6 +58,93 @@ gantt
     5 hours :2023-04-03, 1d
 ```
 
+```mermaid
+graph TD
+    intro("🕒 Managing employee time and expenses is a challenge")
+    solution("🤖 Use AI agents to automate the process")
+    subgraph Preparation
+        doc("📄 Document business process")
+        goals("🎯 Set clear goals for AI")
+    end
+    implement("🛠️ Build solution with open-source tech")
+    benefits("💰 Save time, cut costs, reduce waste and fraud")
+    
+    intro --> solution
+    solution --> doc
+    doc --> goals
+    goals --> implement
+    implement --> benefits
+```
+
+```mermaid
+graph TD
+    subgraph Problem [Current Situation]
+        direction LR
+        A["fa:fa-building Companies (Big & Small)"] -- Manages --> B("fa:fa-clock fa:fa-dollar-sign Time & Expenses");
+        B -- Is a --> C("fa:fa-exclamation-triangle Challenge: Time-Consuming & Costly");
+        C --> D{"fa:fa-folder-open Current Manual Process"};
+        D -- Involves --> E["fa:fa-user-edit Employees Fill Forms"];
+        D -- Involves --> F["fa:fa-user-check HR Checks Forms"];
+        E --> G("fa:fa-hourglass-half Wasted Time");
+        F --> G;
+    end
+
+    subgraph Solution [AI Automation Approach]
+        direction TB
+        H["fa:fa-robot AI Agents for Automation"]
+        I{"fa:fa-tasks Prerequisites"}
+        J["fa:fa-file-alt Document Business Processes"]
+        K["fa:fa-bullseye Set Clear AI Goals"]
+        L["fa:fa-code Tech: 100% Local Open Source"]
+        M("fa:fa-arrows-alt Benefit: Flexibility")
+        N("fa:fa-coins Benefit: Affordability")
+    end
+
+    subgraph Benefits [Outcomes]
+        direction TB
+        O["fa:fa-chart-line Automation Benefits"]
+        P("fa:fa-hourglass-end Saves Time")
+        Q("fa:fa-dollar-sign Cuts Costs")
+        R("fa:fa-shield-alt Reduces Waste & Fraud")
+    end
+
+    %% Connections
+    G -- Leads to --> H;
+    H -- Requires --> I;
+    I --> J;
+    I --> K;
+    H -- Built Using --> L;
+    L --> M;
+    L --> N;
+    H -- Delivers --> O;
+    O --> P;
+    O --> Q;
+    O --> R;
+
+    %% Styling (Optional - for visual clarity)
+    style Problem fill:#f9f,stroke:#333,stroke-width:2px
+    style Solution fill:#ccf,stroke:#333,stroke-width:2px
+    style Benefits fill:#cfc,stroke:#333,stroke-width:2px
+    style A fill:#fff
+    style B fill:#fff
+    style C fill:#fdd
+    style D fill:#eee
+    style E fill:#fff
+    style F fill:#fff
+    style G fill:#fdd
+    style H fill:#eef
+    style I fill:#eee
+    style J fill:#fff
+    style K fill:#fff
+    style L fill:#eef
+    style M fill:#fff
+    style N fill:#fff
+    style O fill:#efe
+    style P fill:#fff
+    style Q fill:#fff
+    style R fill:#fff
+```
+
 ### business process
 
 ```{mermaid}
