@@ -12,6 +12,7 @@ These AI agents can tackle the repetitive, tiring chores you hate, as well as ta
 
 > This complete book is free. If you’d like to help fund advance design pattern versions, please consider buying a copy, subscribing to my [YouTube](https://youtube.com/@amit.shukla) channel, following me at [X](https://x.com/@ashuklax) & [GitHub](https://github.com/AmitXShukla).
 
-## online version: [click here](https://amitxshukla.github.io/AgentsOfAI/)
+## 2nd edition: [click here](https://amitxshukla.github.il/AgentsOfAI/second-edition/)
+## 1st edition: [click here](https://amitxshukla.github.io/AgentsOfAI/)
 
 ![Agents of AI](./content/images/logo.png)
