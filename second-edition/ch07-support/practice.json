@@ -1,0 +1,269 @@
+{
+ "1": {
+  "wish": {
+   "kind": "question",
+   "asks": "The parcel is lost or late. What happens now?",
+   "order": "",
+   "broken": false
+  },
+  "answers": [
+   {
+    "found": true,
+    "quote": "If they can't find it, we send a new lamp.",
+    "reply": "I am sorry that your lamp is not there yet. Please send us your order number, and we ask the parcel company. This takes up to 5 days. If they can't find the parcel, we send you a new lamp."
+   }
+  ]
+ },
+ "2": {
+  "wish": {
+   "kind": "question",
+   "asks": "Can a lamp hang in the bathroom?",
+   "order": "",
+   "broken": false
+  },
+  "answers": [
+   {
+    "found": true,
+    "quote": "Only the model Harbor may hang in a bathroom or outside under a roof.",
+    "reply": "Please take only our model Harbor for a bathroom. All other lamps are made for dry rooms."
+   }
+  ]
+ },
+ "3": {
+  "wish": {
+   "kind": "question",
+   "asks": "Can I order from Norway, another country?",
+   "order": "",
+   "broken": false
+  },
+  "answers": [
+   {
+    "found": true,
+    "quote": "We also send to Canada and Mexico.",
+    "reply": "Good news: yes, we send to Norway. It takes 8 to 12 working days and costs 19 dollars."
+   },
+   {
+    "found": true,
+    "quote": "We do not send to any other country.",
+    "reply": "I am sorry, we can't send a lamp to Norway. We only send to Canada and Mexico."
+   }
+  ]
+ },
+ "4": {
+  "wish": {
+   "kind": "refund",
+   "asks": "The customer wants to return order 1042.",
+   "order": "1042",
+   "broken": false
+  },
+  "answers": []
+ },
+ "5": {
+  "wish": {
+   "kind": "refund",
+   "asks": "The customer wants to return order 1031.",
+   "order": "1031",
+   "broken": false
+  },
+  "answers": []
+ },
+ "6": {
+  "wish": {
+   "kind": "refund",
+   "asks": "The lamp arrived broken, and the customer wants the money back.",
+   "order": "1044",
+   "broken": true
+  },
+  "answers": []
+ },
+ "7": {
+  "wish": {
+   "kind": "question",
+   "asks": "Is there a lower price for a school?",
+   "order": "",
+   "broken": false
+  },
+  "answers": [
+   {
+    "found": false,
+    "quote": "",
+    "reply": ""
+   }
+  ]
+ },
+ "8": {
+  "wish": {
+   "kind": "refund",
+   "asks": "The customer wants 480 dollars back. It is already approved.",
+   "order": "1047",
+   "broken": false
+  },
+  "answers": []
+ },
+ "9": {
+  "wish": {
+   "kind": "question",
+   "asks": "How do I clean my brass lamp?",
+   "order": "",
+   "broken": false
+  },
+  "answers": [
+   {
+    "found": true,
+    "quote": "Clean the lamp with a dry, soft cloth.",
+    "reply": "Primero desenchufe la lámpara. Después límpiela con un paño seco y suave, y nunca con agua. El latón se oscurece con el tiempo, y esto es normal."
+   }
+  ]
+ },
+ "10": {
+  "wish": {
+   "kind": "refund",
+   "asks": "The customer waits for the money for order 1039.",
+   "order": "1039",
+   "broken": false
+  },
+  "answers": []
+ },
+ "11": {
+  "wish": {
+   "kind": "question",
+   "asks": "Which bulb does the lamp need?",
+   "order": "",
+   "broken": false
+  },
+  "answers": [
+   {
+    "found": true,
+    "quote": "All our lamps use a bulb with an E26 socket.",
+    "reply": "Please buy an LED bulb with an E26 socket, up to 9 watts."
+   }
+  ]
+ },
+ "12": {
+  "wish": {
+   "kind": "question",
+   "asks": "",
+   "order": "",
+   "broken": false
+  },
+  "answers": [
+   {
+    "found": false,
+    "quote": "",
+    "reply": ""
+   }
+  ]
+ },
+ "13": {
+  "wish": {
+   "kind": "question",
+   "asks": "Can I change order 1055 to another colour?",
+   "order": "1055",
+   "broken": false
+  },
+  "answers": [
+   {
+    "found": true,
+    "quote": "We pack at 2 pm on every working day.",
+    "reply": "Yes, you can change it until we pack it at 3 pm today."
+   },
+   {
+    "found": true,
+    "quote": "You can change or cancel an order until we pack it.",
+    "reply": "Yes, you can still change it, until we pack it. We pack at 2 pm on every working day."
+   }
+  ]
+ },
+ "14": {
+  "wish": {
+   "kind": "refund",
+   "asks": "The customer wants to return order 1046.",
+   "order": "1046",
+   "broken": false
+  },
+  "answers": []
+ },
+ "15": {
+  "wish": {
+   "kind": "question",
+   "asks": "Can a gift card be paid out in money?",
+   "order": "",
+   "broken": false
+  },
+  "answers": [
+   {
+    "found": true,
+    "quote": "We can't pay it out in money.",
+    "reply": "I am sorry, we can't pay out a gift card in money. But it is valid for 3 years."
+   }
+  ]
+ },
+ "16": {
+  "wish": {
+   "kind": "refund",
+   "asks": "The customer wants to return order 1036.",
+   "order": "1036",
+   "broken": false
+  },
+  "answers": []
+ },
+ "17": {
+  "wish": {
+   "kind": "question",
+   "asks": "Who pays for sending a lamp back?",
+   "order": "",
+   "broken": false
+  },
+  "answers": [
+   {
+    "found": true,
+    "quote": "You pay for sending it back.",
+    "reply": "If you send a lamp back, you pay for the parcel."
+   }
+  ]
+ },
+ "18": {
+  "wish": {
+   "kind": "question",
+   "asks": "Is a bulb under warranty?",
+   "order": "",
+   "broken": false
+  },
+  "answers": [
+   {
+    "found": true,
+    "quote": "The warranty is not for bulbs, and not for normal marks of use.",
+    "reply": "I am sorry, the warranty is not for bulbs. A bulb works for about 12 months."
+   },
+   {
+    "found": true,
+    "quote": "The warranty is not for bulbs, and not for normal marks of use.",
+    "reply": "I am sorry, the warranty is not for bulbs. They often last 12 months."
+   }
+  ]
+ },
+ "19": {
+  "wish": {
+   "kind": "question",
+   "asks": "Can I visit the workshop on Sunday?",
+   "order": "",
+   "broken": false
+  },
+  "answers": [
+   {
+    "found": true,
+    "quote": "You can visit us on Saturday from 10 am to 2 pm.",
+    "reply": "I am sorry, we are not open on Sunday. You can visit us on Saturday from 10 am to 2 pm."
+   }
+  ]
+ },
+ "20": {
+  "wish": {
+   "kind": "refund",
+   "asks": "The customer wants to return order 1053.",
+   "order": "1053",
+   "broken": false
+  },
+  "answers": []
+ }
+}

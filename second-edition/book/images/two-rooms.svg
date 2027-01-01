@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Two jobs, kept apart. The reader sees one mail and has no tools. It fills in a form. Python checks the form. The agent has three tools, but it sees only the checked list and never a mail.">
+<defs><marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b57b07"/></marker></defs>
+<rect width="760" height="320" rx="14" fill="#fafbfe" stroke="#e4e7f6"/>
+<g stroke-width="2"><rect x="20" y="70" width="130" height="90" rx="12" fill="#ffffff" stroke="#5f6378"/><rect x="190" y="70" width="170" height="90" rx="12" fill="#eceefa" stroke="#34388f"/><rect x="400" y="70" width="140" height="90" rx="12" fill="#fdf6e6" stroke="#e3a21a"/><rect x="580" y="70" width="160" height="90" rx="12" fill="#eceefa" stroke="#34388f"/></g>
+<g fill="#34388f" font-size="18" font-weight="600" text-anchor="middle"><text x="85" y="102">One mail</text><text x="275" y="102">The reader</text><text x="470" y="102">Python</text><text x="660" y="102">The agent</text></g>
+<g fill="#1f2233" font-size="15" text-anchor="middle"><text x="85" y="126">from anybody</text><text x="85" y="145">in the world</text><text x="275" y="126">a model that fills</text><text x="275" y="145">in a small form</text><text x="470" y="126">checks sender,</text><text x="470" y="145">links and form</text><text x="660" y="126">a model with</text><text x="660" y="145">three tools</text></g>
+<g fill="none" stroke="#b57b07" stroke-width="3" marker-end="url(#c)"><path d="M152 115H186"/><path d="M362 115H396"/><path d="M542 115H576"/><path d="M470 163V214"/></g>
+<g fill="#5c3d00" font-size="16" font-weight="600" text-anchor="middle"><text x="275" y="50">It reads, but has no hands</text><text x="620" y="50">It has hands, but reads no mail</text></g>
+<rect x="355" y="220" width="230" height="66" rx="12" fill="#fff4f2" stroke="#c0392b" stroke-width="2"/>
+<g fill="#1f2233" text-anchor="middle"><text x="470" y="248" font-size="17" font-weight="600">Be careful</text><text x="470" y="270" font-size="15">goes only to you</text></g>
+</svg>

@@ -1,0 +1,93 @@
+[
+ {
+  "work": "sum",
+  "column": "hours",
+  "where": "person = 'Jane' AND month = '2026-01'"
+ },
+ {
+  "work": "sum",
+  "column": "hours",
+  "where": "month = '2026-02'",
+  "per": "person"
+ },
+ {
+  "work": "count",
+  "where": "customer = 'Blue Acorn Hotel'"
+ },
+ {
+  "work": "count",
+  "per": "customer"
+ },
+ {
+  "work": "sum",
+  "column": "amount",
+  "where": "customer = 'Marrow Court Flats'"
+ },
+ {
+  "work": "sum",
+  "column": "amount",
+  "where": "customer = 'Pennyhill Street Bakery' AND paid = 'no'"
+ },
+ {
+  "work": "sum",
+  "column": "parts",
+  "where": "month = '2026-03'"
+ },
+ {
+  "work": "largest",
+  "column": "hours",
+  "where": "job = 'Plumbing'"
+ },
+ {
+  "work": "sum",
+  "column": "amount",
+  "per": "job"
+ },
+ {
+  "work": "average",
+  "column": "hours",
+  "where": "job = 'Painting'"
+ },
+ {
+  "work": "count",
+  "where": "month = '2026-01' AND paid = 'no'"
+ },
+ {
+  "work": "sum",
+  "column": "hours",
+  "per": "month"
+ },
+ {
+  "work": "count",
+  "where": "hours > 4"
+ },
+ {
+  "work": "sum",
+  "column": "hours",
+  "where": "person = 'John' AND job = 'Electrical'"
+ },
+ {
+  "work": "largest",
+  "column": "amount",
+  "where": "customer = 'Tallow Lane School'"
+ },
+ {
+  "work": "sum",
+  "column": "amount",
+  "where": "day BETWEEN '2026-02-09' AND '2026-02-20'"
+ },
+ {
+  "work": "sum",
+  "column": "hours",
+  "where": "customer IN ('Quillby Garage', 'Quillby Garden')"
+ },
+ {
+  "possible": false
+ },
+ {
+  "possible": false
+ },
+ {
+  "possible": false
+ }
+]

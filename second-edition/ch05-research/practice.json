@@ -1,0 +1,326 @@
+{
+ "plan": [
+  "How much does the Haulwick 2 cargo bike cost?",
+  "How much money does a small business in Merrow Bay get from the city for an electric cargo bike?",
+  "How far does the Haulwick 2 go with one battery and a full box?",
+  "When can cargo bikes not enter the old town of Merrow Bay?",
+  "How much does it cost to rent a cargo bike for one day in Merrow Bay?"
+ ],
+ "questions": {
+  "How much does the Haulwick 2 cargo bike cost?": {
+   "searches": [
+    "Haulwick 2 price",
+    "Haulwick 2 cost dollars"
+   ],
+   "read": [
+    "Haulwick 2, the electric cargo bike for your business",
+    "First ride: the new Haulwick 2",
+    "Top 10 electric cargo bikes for your business",
+    "Haulwick 2 in our test: strong, but not for 90 km"
+   ],
+   "facts": {
+    "Haulwick 2, the electric cargo bike for your business": [
+     [
+      "5,400 dollars",
+      "Price 5,400 dollars, with one battery"
+     ]
+    ],
+    "First ride: the new Haulwick 2": [
+     [
+      "4,900 dollars",
+      "It costs 4,900 dollars and comes with one battery."
+     ]
+    ],
+    "Top 10 electric cargo bikes for your business": [
+     [
+      "3,900 dollars",
+      "The Haulwick 2 costs only 3,900 dollars."
+     ]
+    ]
+   }
+  },
+  "How much money does a small business in Merrow Bay get from the city for an electric cargo bike?": {
+   "searches": [
+    "Merrow Bay cargo bike grant",
+    "grant dollars small business 2026"
+   ],
+   "read": [
+    "Cargo bike grant for small businesses",
+    "Cargo bike grant goes on, with less money",
+    "City starts grant for cargo bikes"
+   ],
+   "facts": {
+    "City starts grant for cargo bikes": [
+     [
+      "2,000 dollars",
+      "small businesses get 2,000 dollars from the city if they buy an electric cargo bike"
+     ]
+    ],
+    "Cargo bike grant for small businesses": [
+     [
+      "1,500 dollars",
+      "The grant pays 1,500 dollars for each new electric cargo bike."
+     ]
+    ],
+    "Cargo bike grant goes on, with less money": [
+     [
+      "1,500 dollars",
+      "businesses get less than before: 1,500 dollars for each electric cargo bike"
+     ]
+    ]
+   }
+  },
+  "What is the last day to apply for the cargo bike grant in Merrow Bay?": {
+   "searches": [
+    "apply grant cargo bike Merrow Bay until",
+    "grant June"
+   ],
+   "read": [
+    "Cargo bike grant for small businesses",
+    "Cargo bike grant goes on, with less money"
+   ],
+   "facts": {
+    "Cargo bike grant for small businesses": [
+     [
+      "June 30, 2026",
+      "You can apply until June 30, 2026."
+     ]
+    ],
+    "Cargo bike grant goes on, with less money": [
+     [
+      "June 30",
+      "Shops and workshops must apply by June 30."
+     ]
+    ]
+   }
+  },
+  "How much weight can the Haulwick 2 carry?": {
+   "searches": [
+    "Haulwick 2 load kg",
+    "Haulwick 2 carry weight"
+   ],
+   "read": [
+    "Haulwick 2, the electric cargo bike for your business",
+    "Haulwick 2 in our test: strong, but not for 90 km"
+   ],
+   "facts": {
+    "Haulwick 2, the electric cargo bike for your business": [
+     [
+      "200 kg, with the driver",
+      "Load up to 200 kg, with the driver"
+     ]
+    ],
+    "Haulwick 2 in our test: strong, but not for 90 km": [
+     [
+      "200 kg, with the driver",
+      "The bike can carry 200 kg, and the driver is part of this number."
+     ]
+    ]
+   }
+  },
+  "How far does the Haulwick 2 go with one battery and a full box?": {
+   "searches": [
+    "Haulwick 2 range battery km",
+    "Haulwick 2 full box battery"
+   ],
+   "read": [
+    "Haulwick 2, the electric cargo bike for your business",
+    "Haulwick 2 in our test: strong, but not for 90 km"
+   ],
+   "facts": {
+    "Haulwick 2, the electric cargo bike for your business": [
+     [
+      "up to 90 km",
+      "Range up to 90 km with one battery"
+     ]
+    ],
+    "Haulwick 2 in our test: strong, but not for 90 km": [
+     [
+      "50 km",
+      "With a full box, the battery was empty after 52 km."
+     ],
+     [
+      "52 km",
+      "With a full box, the battery was empty after 52 km."
+     ]
+    ]
+   }
+  },
+  "How long does it take to charge the battery of the Haulwick 2?": {
+   "searches": [
+    "Haulwick 2 charging hours",
+    "battery charge time"
+   ],
+   "read": [
+    "Haulwick 2, the electric cargo bike for your business",
+    "Haulwick 2 in our test: strong, but not for 90 km"
+   ],
+   "facts": {
+    "Haulwick 2, the electric cargo bike for your business": [
+     [
+      "5 hours",
+      "Charging time 5 hours"
+     ]
+    ],
+    "Haulwick 2 in our test: strong, but not for 90 km": [
+     [
+      "5 hours",
+      "Charging the empty battery took 5 hours."
+     ]
+    ]
+   }
+  },
+  "When can cargo bikes not enter the old town of Merrow Bay?": {
+   "searches": [
+    "cargo bikes old town Merrow Bay",
+    "old town Saturday market rules"
+   ],
+   "read": [
+    "Traffic rules for the old town"
+   ],
+   "facts": {
+    "Traffic rules for the old town": [
+     [
+      "Saturdays from 8 to 14",
+      "Bikes and cargo bikes can enter the old town at any time, but not on Saturdays from 8 to 14."
+     ]
+    ]
+   }
+  },
+  "Up to which speed may an electric cargo bike help the driver?": {
+   "searches": [
+    "electric cargo bike speed km/h",
+    "cargo bike speed rules help driver"
+   ],
+   "read": [
+    "Traffic rules for the old town"
+   ],
+   "facts": {
+    "Traffic rules for the old town": [
+     [
+      "25 km/h",
+      "Electric cargo bikes may help the driver up to a speed of 25 km/h."
+     ]
+    ]
+   }
+  },
+  "How much does insurance for an electric cargo bike cost for one year?": {
+   "searches": [
+    "insurance electric cargo bike",
+    "insurance dollars a year"
+   ],
+   "read": [
+    "Insurance for cargo bikes at work"
+   ],
+   "facts": {
+    "Insurance for cargo bikes at work": [
+     [
+      "190 dollars a year",
+      "the insurance costs 190 dollars a year"
+     ]
+    ]
+   }
+  },
+  "How much does the service for an electric cargo bike cost for one year?": {
+   "searches": [
+    "service electric cargo bike",
+    "service cost dollars a year"
+   ],
+   "read": [
+    "Service for cargo bikes"
+   ],
+   "facts": {
+    "Service for cargo bikes": [
+     [
+      "240 dollars a year",
+      "For an electric cargo bike, both together cost 240 dollars a year."
+     ]
+    ]
+   }
+  },
+  "How much does it cost to rent a cargo bike for one day in Merrow Bay?": {
+   "searches": [
+    "rent a cargo bike Merrow Bay",
+    "rent bike one day price"
+   ],
+   "read": [
+    "Service for cargo bikes"
+   ],
+   "facts": {}
+  },
+  "How many bakeries in Merrow Bay have a cargo bike?": {
+   "searches": [
+    "bakeries cargo bike Merrow Bay",
+    "how many bakeries bike"
+   ],
+   "read": [
+    "How we deliver bread by bike"
+   ],
+   "facts": {}
+  }
+ },
+ "sentences": [
+  [
+   [
+    "The Haulwick 2 costs 5,400 dollars today, but the sources show different prices.",
+    [
+     1
+    ]
+   ],
+   [
+    "The city pays 1,500 dollars of it.",
+    [
+     2
+    ]
+   ],
+   [
+    "You save 3,000 dollars a year, because you need no fuel.",
+    []
+   ],
+   [
+    "With one battery it goes up to 90 km, but a test with a full box came to 52 km.",
+    [
+     3
+    ]
+   ],
+   [
+    "On Saturdays from 8 to 14, no bike can enter the old town.",
+    [
+     4
+    ]
+   ]
+  ],
+  [
+   [
+    "The Haulwick 2 costs 5,400 dollars today, but the sources show different prices.",
+    [
+     1
+    ]
+   ],
+   [
+    "The city pays 1,500 dollars of it.",
+    [
+     2
+    ]
+   ],
+   [
+    "Without fuel, you save about 3,000 dollars.",
+    [
+     1
+    ]
+   ],
+   [
+    "With one battery it goes up to 90 km, but a test with a full box came to 52 km.",
+    [
+     3
+    ]
+   ],
+   [
+    "On Saturdays from 8 to 14, no bike can enter the old town.",
+    [
+     4
+    ]
+   ]
+  ]
+ ]
+}

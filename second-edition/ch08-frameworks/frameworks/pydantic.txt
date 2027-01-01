@@ -1,0 +1,3 @@
+# Locked on 28 December 2026. This framework gets its own place, so that its libraries can not disturb the others.
+pydantic-ai-slim[openai]==2.84.0
+openai==3.76.1

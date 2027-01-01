@@ -1,0 +1,16 @@
+# What you are looking for. Copy this file to my_wishes.toml and change it.
+
+name = "Robin Vale"                 # goes under the notes
+request = "I look for work as a data analyst. No night work, and nothing with betting."
+
+years = 4                           # your years of work
+places = ["Chicago"]                # you can go to work here
+remote = true                       # and you can work from home
+lowest_pay = 65000                  # for one year, in the money of the posting
+enough = 0.6                        # show a job if you can prove 60% of what it must have
+
+resume = "resume.md"
+openings = "openings"               # the folder with the saved postings
+memory = "jobs.db"                  # what the agent has seen already
+page = "jobs.html"                  # what you read in the morning
+search = ""                         # words for fetch.py, such as "data analyst"

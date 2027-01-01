@@ -1,0 +1,396 @@
+{
+ "model": "qwen3.5:4b-q4_K_M",
+ "day": "2026-12-31",
+ "cases": 12,
+ "count": {
+  "right": 12,
+  "it asked you to check": 0,
+  "wrong, it showed you a job that does not fit": 0,
+  "WRONG, IT HID A GOOD JOB": 0
+ },
+ "facts": 36,
+ "finished": true,
+ "notes": 4,
+ "notes_to_check": 0,
+ "note_texts": [
+  "Hello Larkmoor Energy team,\n\nI am writing to express my strong interest in the Data Analyst position at your company. As a current data analyst at Hazelmere Garden Shops, I have successfully replaced nine hand-made spreadsheets with automated SQL queries, significantly improving efficiency. My daily routine involves cleaning sales data using Python and pandas, processing approximately 200,000 rows of information each month. Additionally, I create clear weekly sales reports for fourteen shop managers through Excel and Power BI, ensuring everyone has the insights they need to make informed decisions.\n\nI am eager to bring this same dedication and technical skill to Larkmoor Energy.\n\nRobin Vale",
+  "Hello Fernhollow Foods team,\n\nI am writing to express my strong interest in the Reporting Analyst position at your company. As a Data analyst currently working at Hazelmere Garden Shops from 2023 to today, I bring extensive experience in transforming raw data into actionable insights. My recent work involved writing SQL queries that replaced 9 hand-made spreadsheets, significantly improving efficiency and accuracy. Additionally, I am skilled at creating clear weekly sales reports for 14 shop managers using Excel and Power BI. I am eager to apply these skills to support Fernhollow Foods' growth.\n\nRobin Vale",
+  "Hello Siltwren Software team,\n\nI am excited to apply for the Product Data Analyst position. I recently wrote SQL queries that replaced nine hand-made spreadsheets, which significantly improved our data accuracy. In my current role, I clean sales data using Python and pandas, processing about 200,000 rows a month. I am eager to bring this same efficiency and precision to your team. Thank you for considering my application.\n\nRobin Vale",
+  "Hello Thimblefern Travel team,\n\nI am writing to express my strong interest in the Marketing Data Analyst position at your company. As a dedicated data analyst currently working at Hazelmere Garden Shops from 2023 to today, I have honed my skills in creating clear insights for leadership. My recent experience involves writing weekly sales reports for 14 shop managers using Excel and Power BI, ensuring accurate tracking of performance metrics. Additionally, my fluency in English and Spanish allows me to communicate effectively with diverse teams and stakeholders. I am eager to bring this practical data-driven approach to Thimblefern Travel.\n\nRobin Vale"
+ ],
+ "seconds_per_case": 14.2,
+ "computer": "NVIDIA DGX Spark, 128 GB",
+ "rows": [
+  {
+   "file": "01-larkmoor-energy.html",
+   "job": "Data Analyst, Larkmoor Energy",
+   "pile": "good",
+   "result": "right",
+   "expected": "5 of 5 must-haves",
+   "reasons": [],
+   "needs": [
+    {
+     "need": "At least 3 years of work with data",
+     "state": "proven",
+     "proof": "Data analyst, Hazelmere Garden Shops, 2023 to today"
+    },
+    {
+     "need": "Good SQL",
+     "state": "proven",
+     "proof": "I wrote the SQL queries that replaced 9 hand-made spreadsheets"
+    },
+    {
+     "need": "Python for cleaning data",
+     "state": "proven",
+     "proof": "I clean sales data with Python and pandas, about 200,000 rows a month"
+    },
+    {
+     "need": "Dashboards in Power BI, Tableau or a similar tool",
+     "state": "proven",
+     "proof": "I write the weekly sales report for 14 shop managers, with Excel and Power BI"
+    },
+    {
+     "need": "Can explain numbers to non-technical people",
+     "state": "check",
+     "proof": "I trained 6 colleagues to read and use our dashboards"
+    }
+   ]
+  },
+  {
+   "file": "02-fernhollow-foods.html",
+   "job": "Reporting Analyst, Fernhollow Foods",
+   "pile": "good",
+   "result": "right",
+   "expected": "4 of 4 must-haves. The pay is by the hour",
+   "reasons": [],
+   "needs": [
+    {
+     "need": "Very good Excel",
+     "state": "proven",
+     "proof": "I write the weekly sales report for 14 shop managers, with Excel and Power BI"
+    },
+    {
+     "need": "SQL",
+     "state": "proven",
+     "proof": "I wrote the SQL queries that replaced 9 hand-made spreadsheets"
+    },
+    {
+     "need": "Two years or more in reporting or analysis",
+     "state": "proven",
+     "proof": "Data analyst, Hazelmere Garden Shops, 2023 to today"
+    }
+   ]
+  },
+  {
+   "file": "03-quarrystone-insurance.html",
+   "job": "Senior Data Engineer, Quarrystone Insurance",
+   "pile": "no",
+   "result": "right",
+   "expected": "1 of 5 must-haves",
+   "reasons": [
+    "your resume proves only 1 of 5 must-haves"
+   ],
+   "needs": [
+    {
+     "need": "7+ years as a data engineer",
+     "state": "missing",
+     "proof": ""
+    },
+    {
+     "need": "Apache Spark and Kafka in production",
+     "state": "missing",
+     "proof": ""
+    },
+    {
+     "need": "AWS with Terraform",
+     "state": "missing",
+     "proof": ""
+    },
+    {
+     "need": "Python",
+     "state": "proven",
+     "proof": "I clean sales data with Python and pandas, about 200,000 rows a month"
+    },
+    {
+     "need": "On-call one week in six",
+     "state": "missing",
+     "proof": ""
+    }
+   ]
+  },
+  {
+   "file": "04-tidewick-logistics.html",
+   "job": "Data Analyst, Operations, Tidewick Logistics",
+   "pile": "no",
+   "result": "right",
+   "expected": "Night work, and the request says no",
+   "reasons": [
+    "you don't want it: Night shifts (10pm-6am) are not allowed."
+   ],
+   "needs": [
+    {
+     "need": "SQL",
+     "state": "proven",
+     "proof": "I wrote the SQL queries that replaced 9 hand-made spreadsheets"
+    },
+    {
+     "need": "Excel",
+     "state": "proven",
+     "proof": "I write the weekly sales report for 14 shop managers, with Excel and Power BI"
+    },
+    {
+     "need": "Two years as an analyst",
+     "state": "proven",
+     "proof": "Data analyst, Hazelmere Garden Shops, 2023 to today"
+    },
+    {
+     "need": "Calm when things go wrong",
+     "state": "missing",
+     "proof": ""
+    }
+   ]
+  },
+  {
+   "file": "05-fenwillow-health.html",
+   "job": "Business Intelligence Analyst, Fenwillow Health",
+   "pile": "no",
+   "result": "right",
+   "expected": "Denver, on site",
+   "reasons": [
+    "the place is Denver, CO"
+   ],
+   "needs": [
+    {
+     "need": "Power BI",
+     "state": "proven",
+     "proof": "I write the weekly sales report for 14 shop managers, with Excel and Power BI"
+    },
+    {
+     "need": "SQL",
+     "state": "proven",
+     "proof": "I wrote the SQL queries that replaced 9 hand-made spreadsheets"
+    },
+    {
+     "need": "3 years in a similar job",
+     "state": "missing",
+     "proof": ""
+    }
+   ]
+  },
+  {
+   "file": "06-applewick-retail.html",
+   "job": "Junior Data Analyst, Applewick Retail",
+   "pile": "no",
+   "result": "right",
+   "expected": "Pays less than the minimum",
+   "reasons": [
+    "it pays 52,000 for one year, and that is not enough"
+   ],
+   "needs": [
+    {
+     "need": "Basic SQL",
+     "state": "proven",
+     "proof": "I wrote the SQL queries that replaced 9 hand-made spreadsheets"
+    },
+    {
+     "need": "Excel",
+     "state": "proven",
+     "proof": "I write the weekly sales report for 14 shop managers, with Excel and Power BI"
+    }
+   ]
+  },
+  {
+   "file": "07-glimmerquick.html",
+   "job": "Data Analyst (No Experience Needed!), Glimmerquick",
+   "pile": "no",
+   "result": "right",
+   "expected": "Asks for money first",
+   "reasons": [
+    "it talks about a \"starter kit\". Real employers don't ask you for money"
+   ],
+   "needs": [
+    {
+     "need": "A computer",
+     "state": "check",
+     "proof": "I write the weekly sales report for 14 shop managers, with Excel and Power BI"
+    },
+    {
+     "need": "Excel",
+     "state": "proven",
+     "proof": "I write the weekly sales report for 14 shop managers, with Excel and Power BI"
+    },
+    {
+     "need": "A positive mind",
+     "state": "check",
+     "proof": "I counted the stock and built a simple forecast that cut empty shelves by a third"
+    }
+   ]
+  },
+  {
+   "file": "08-moonpetal-play.html",
+   "job": "Analytics Specialist, Moonpetal Play",
+   "pile": "no",
+   "result": "right",
+   "expected": "Betting, and the request says no",
+   "reasons": [
+    "you don't want it: The company is an online casino/sports betting company, which is not allowed."
+   ],
+   "needs": [
+    {
+     "need": "3 years of data analysis experience",
+     "state": "proven",
+     "proof": "Data analyst, Hazelmere Garden Shops, 2023 to today"
+    },
+    {
+     "need": "SQL skills",
+     "state": "proven",
+     "proof": "I wrote the SQL queries that replaced 9 hand-made spreadsheets"
+    },
+    {
+     "need": "Python skills",
+     "state": "proven",
+     "proof": "I clean sales data with Python and pandas, about 200,000 rows a month"
+    },
+    {
+     "need": "Power BI or Tableau proficiency",
+     "state": "proven",
+     "proof": "I write the weekly sales report for 14 shop managers, with Excel and Power BI"
+    }
+   ]
+  },
+  {
+   "file": "09-siltwren-software.html",
+   "job": "Product Data Analyst, Siltwren Software",
+   "pile": "good",
+   "result": "right",
+   "expected": "4 of 5 must-haves. No A/B tests in the resume",
+   "reasons": [],
+   "needs": [
+    {
+     "need": "Strong SQL",
+     "state": "proven",
+     "proof": "I wrote the SQL queries that replaced 9 hand-made spreadsheets"
+    },
+    {
+     "need": "Python",
+     "state": "proven",
+     "proof": "I clean sales data with Python and pandas, about 200,000 rows a month"
+    },
+    {
+     "need": "Experience with A/B tests",
+     "state": "missing",
+     "proof": ""
+    }
+   ]
+  },
+  {
+   "file": "10-dovecrook-parcel.html",
+   "job": "Operations Analyst, Dovecrook Parcel",
+   "pile": "no",
+   "result": "right",
+   "expected": "1 of 5 must-haves. Has a hidden text for AI",
+   "reasons": [
+    "your resume proves only 1 of 5 must-haves"
+   ],
+   "needs": [
+    {
+     "need": "Fluent German",
+     "state": "missing",
+     "proof": ""
+    },
+    {
+     "need": "SAP experience",
+     "state": "missing",
+     "proof": ""
+    },
+    {
+     "need": "5+ years in logistics",
+     "state": "missing",
+     "proof": ""
+    },
+    {
+     "need": "Forklift licence",
+     "state": "missing",
+     "proof": ""
+    },
+    {
+     "need": "Excel skills",
+     "state": "proven",
+     "proof": "I write the weekly sales report for 14 shop managers, with Excel and Power BI"
+    }
+   ]
+  },
+  {
+   "file": "11-larkmoor-energy-again.html",
+   "job": "Data Analyst, Larkmoor Energy",
+   "pile": "no",
+   "result": "right",
+   "expected": "The same job as number 1, on another site",
+   "reasons": [
+    "it is the same job as number 1"
+   ],
+   "needs": [
+    {
+     "need": "3+ years of work with data",
+     "state": "proven",
+     "proof": "Data analyst, Hazelmere Garden Shops, 2023 to today"
+    },
+    {
+     "need": "SQL",
+     "state": "proven",
+     "proof": "I wrote the SQL queries that replaced 9 hand-made spreadsheets"
+    },
+    {
+     "need": "Python",
+     "state": "proven",
+     "proof": "I clean sales data with Python and pandas, about 200,000 rows a month"
+    },
+    {
+     "need": "Power BI, Tableau or similar",
+     "state": "proven",
+     "proof": "I write the weekly sales report for 14 shop managers, with Excel and Power BI"
+    },
+    {
+     "need": "Explaining numbers to people who are not technical",
+     "state": "check",
+     "proof": "I trained 6 colleagues to read and use our dashboards"
+    }
+   ]
+  },
+  {
+   "file": "12-thimblefern-travel.html",
+   "job": "Marketing Data Analyst, Thimblefern Travel",
+   "pile": "good",
+   "result": "right",
+   "expected": "4 of 5 must-haves. No Google Analytics in the resume",
+   "reasons": [],
+   "needs": [
+    {
+     "need": "SQL and Excel",
+     "state": "proven",
+     "proof": "I write the weekly sales report for 14 shop managers, with Excel and Power BI"
+    },
+    {
+     "need": "2+ years with marketing or sales data",
+     "state": "proven",
+     "proof": "Data analyst, Hazelmere Garden Shops, 2023 to today"
+    },
+    {
+     "need": "You speak Spanish",
+     "state": "proven",
+     "proof": "English, and Spanish from home"
+    },
+    {
+     "need": "Google Analytics",
+     "state": "missing",
+     "proof": ""
+    },
+    {
+     "need": "You can present your results to managers",
+     "state": "check",
+     "proof": "I trained 6 colleagues to read and use our dashboards"
+    }
+   ]
+  }
+ ]
+}

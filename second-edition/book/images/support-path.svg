@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="The path of one message. The model reads it. A question goes to the search, then to the answer, which Python checks, and then to the page. A refund goes to the rules, then it stops until the owner says yes, and only then the money is paid back. Everything else goes to the owner.">
+<defs><marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b57b07"/></marker></defs>
+<rect width="760" height="400" rx="14" fill="#fafbfe" stroke="#e4e7f6"/>
+<g stroke-width="2">
+<rect x="20" y="160" width="130" height="80" rx="12" fill="#eceefa" stroke="#34388f"/>
+<rect x="225" y="40" width="130" height="80" rx="12" fill="#fdf6e6" stroke="#e3a21a"/>
+<rect x="410" y="40" width="130" height="80" rx="12" fill="#eceefa" stroke="#34388f"/>
+<rect x="225" y="160" width="130" height="80" rx="12" fill="#fdf6e6" stroke="#e3a21a"/>
+<rect x="410" y="152" width="130" height="96" rx="12" fill="#fff4f2" stroke="#c0392b" stroke-width="3"/>
+<rect x="595" y="160" width="145" height="80" rx="12" fill="#fdf6e6" stroke="#e3a21a"/>
+<rect x="225" y="295" width="515" height="70" rx="12" fill="#ffffff" stroke="#5f6378"/>
+<rect x="595" y="40" width="145" height="80" rx="12" fill="#ffffff" stroke="#5f6378"/></g>
+<g fill="#34388f" font-size="18" font-weight="600" text-anchor="middle"><text x="85" y="194">read</text><text x="290" y="74">search</text><text x="475" y="74">answer</text><text x="290" y="194">rules</text><text x="475" y="186">ask_owner</text><text x="667" y="194">pay_back</text><text x="667" y="74">Your page</text><text x="482" y="324">Your page</text></g>
+<g fill="#1f2233" font-size="15" text-anchor="middle"><text x="85" y="218">the model</text><text x="290" y="98">Python</text><text x="475" y="98">model + Python</text><text x="290" y="218">Python</text><text x="475" y="210">It stops here.</text><text x="475" y="230">Yes or no?</text><text x="667" y="218">Python, once</text><text x="667" y="98">ready to copy</text><text x="482" y="348">you answer these yourself</text></g>
+<g fill="none" stroke="#b57b07" stroke-width="3" marker-end="url(#s)"><path d="M130 158L221 88"/><path d="M152 200H221"/><path d="M130 242L221 316"/><path d="M357 80H406"/><path d="M542 80H591"/><path d="M357 200H406"/><path d="M542 200H591"/><path d="M475 250V291"/><path d="M667 158V124"/></g>
+<g fill="#5c3d00" font-size="15" font-weight="600"><text x="98" y="112">question</text><text x="160" y="190">refund</text><text x="92" y="300">the rest</text><text x="548" y="190">yes</text><text x="484" y="276">no</text></g>
+</svg>

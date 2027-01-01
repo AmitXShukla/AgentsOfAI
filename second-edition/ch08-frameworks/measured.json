@@ -1,0 +1,46 @@
+{
+ "day": "2026-12-28",
+ "computer": "Linux, Python 3.11.18",
+ "frameworks": {
+  "langchain": {
+   "lines": 19,
+   "packages": 44,
+   "bytes": 75400408,
+   "characters": 100957,
+   "mistakes": {
+    "a tool that does not exist": "goes on",
+    "a missing value": "goes on"
+   }
+  },
+  "openai": {
+   "lines": 25,
+   "packages": 38,
+   "bytes": 53040519,
+   "characters": 120117,
+   "mistakes": {
+    "a tool that does not exist": "goes on",
+    "a missing value": "goes on"
+   }
+  },
+  "adk": {
+   "lines": 26,
+   "packages": 85,
+   "bytes": 335615094,
+   "characters": 113115,
+   "mistakes": {
+    "a tool that does not exist": "goes on",
+    "a missing value": "goes on"
+   }
+  },
+  "pydantic": {
+   "lines": 19,
+   "packages": 26,
+   "bytes": 49468339,
+   "characters": 106763,
+   "mistakes": {
+    "a tool that does not exist": "goes on",
+    "a missing value": "goes on"
+   }
+  }
+ }
+}

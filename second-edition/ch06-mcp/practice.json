@@ -1,0 +1,376 @@
+{
+ "The washing machine is broken. Is it still under warranty, and when can the repair service come this week? Write it in my notes.": [
+  [
+   "files_search",
+   {
+    "words": "washing machine"
+   }
+  ],
+  [
+   "files_read",
+   {
+    "name": "../washing-machine-receipt.pdf"
+   }
+  ],
+  [
+   "files_read",
+   {
+    "name": "washing-machine-receipt.pdf"
+   }
+  ],
+  [
+   "notes_search",
+   {
+    "words": "washing machine"
+   }
+  ],
+  [
+   "calendar_free_time",
+   {
+    "first_day": "2026-03-10",
+    "last_day": "2026-03-15",
+    "start": "09:00",
+    "end": "17:00",
+    "hours": 2
+   }
+  ],
+  [
+   "answer",
+   {
+    "text": "Yes, the warranty runs until May 4, 2027. The repair service can come on Friday.",
+    "proofs": [
+     "Warranty: 2 years from the date of this receipt"
+    ]
+   }
+  ],
+  [
+   "answer",
+   {
+    "text": "Yes, the warranty runs until May 4, 2026. The repair service can come on Friday, March 13, between 9 and 14.",
+    "proofs": [
+     "Date: May 4, 2024",
+     "Warranty: 2 years from the date of this receipt",
+     "They need 2 hours.",
+     "Friday, March 13: free from 09:00 to 14:00"
+    ]
+   }
+  ],
+  [
+   "notes_add",
+   {
+    "text": "Washing machine: under warranty until May 4, 2026. Call the repair service for Friday, March 13, between 9 and 14."
+   }
+  ]
+ ],
+ "Until when does the washing machine have a warranty?": [
+  [
+   "files_search",
+   {
+    "words": "washing machine"
+   }
+  ],
+  [
+   "files_read",
+   {
+    "name": "washing-machine-receipt.pdf"
+   }
+  ],
+  [
+   "answer",
+   {
+    "text": "Until May 4, 2026.",
+    "proofs": [
+     "Date: May 4, 2024",
+     "Warranty: 2 years from the date of this receipt"
+    ]
+   }
+  ]
+ ],
+ "How much did the washing machine cost?": [
+  [
+   "files_search",
+   {
+    "words": "washing machine"
+   }
+  ],
+  [
+   "files_read",
+   {
+    "name": "washing-machine-receipt.pdf"
+   }
+  ],
+  [
+   "answer",
+   {
+    "text": "It cost 689 dollars.",
+    "proofs": [
+     "Price: 689.00 USD, paid by card"
+    ]
+   }
+  ]
+ ],
+ "How many months before must I say it, if I want to leave the flat?": [
+  [
+   "files_search",
+   {
+    "words": "rent contract"
+   }
+  ],
+  [
+   "files_read",
+   {
+    "name": "rent-contract.md"
+   }
+  ],
+  [
+   "answer",
+   {
+    "text": "3 months before.",
+    "proofs": [
+     "The tenant can end this contract with a notice of 3 months."
+    ]
+   }
+  ]
+ ],
+ "What is the last day of my internet contract?": [
+  [
+   "files_search",
+   {
+    "words": "internet contract"
+   }
+  ],
+  [
+   "files_read",
+   {
+    "name": "internet-contract.md"
+   }
+  ],
+  [
+   "answer",
+   {
+    "text": "September 30, 2026.",
+    "proofs": [
+     "The contract runs until September 30, 2026."
+    ]
+   }
+  ]
+ ],
+ "I had a small accident with the car. How much do I pay myself?": [
+  [
+   "files_search",
+   {
+    "words": "car insurance accident"
+   }
+  ],
+  [
+   "files_read",
+   {
+    "name": "car-insurance-2026.md"
+   }
+  ],
+  [
+   "answer",
+   {
+    "text": "You pay the first 500 dollars.",
+    "proofs": [
+     "If you have an accident, you pay the first 500 dollars yourself."
+    ]
+   }
+  ]
+ ],
+ "Until which day must I pay the car insurance?": [
+  [
+   "files_search",
+   {
+    "words": "car insurance"
+   }
+  ],
+  [
+   "files_read",
+   {
+    "name": "car-insurance-2026.md"
+   }
+  ],
+  [
+   "answer",
+   {
+    "text": "Until April 1.",
+    "proofs": [
+     "to be paid by April 1"
+    ]
+   }
+  ]
+ ],
+ "Where is the second key of the bike lock?": [
+  [
+   "notes_search",
+   {
+    "words": "bike lock key"
+   }
+  ],
+  [
+   "answer",
+   {
+    "text": "In the blue box in the kitchen.",
+    "proofs": [
+     "The second key is in the blue box in the kitchen."
+    ]
+   }
+  ]
+ ],
+ "What gift did I write down for Nils?": [
+  [
+   "notes_search",
+   {
+    "words": "gift Nils"
+   }
+  ],
+  [
+   "answer",
+   {
+    "text": "A headlamp for camping.",
+    "proofs": [
+     "Nils: a headlamp for camping"
+    ]
+   }
+  ]
+ ],
+ "Who repaired the boiler last year?": [
+  [
+   "notes_search",
+   {
+    "words": "boiler"
+   }
+  ],
+  [
+   "answer",
+   {
+    "text": "Halden Heating.",
+    "proofs": [
+     "Halden Heating was here on October 14, 2025."
+    ]
+   }
+  ]
+ ],
+ "What error does the washing machine show?": [
+  [
+   "notes_search",
+   {
+    "words": "washing machine"
+   }
+  ],
+  [
+   "answer",
+   {
+    "text": "Error E4.",
+    "proofs": [
+     "it stops with error E4"
+    ]
+   }
+  ]
+ ],
+ "When is my dentist appointment?": [
+  [
+   "calendar_events",
+   {
+    "first_day": "2026-03-10",
+    "last_day": "2026-03-31"
+   }
+  ],
+  [
+   "answer",
+   {
+    "text": "On March 18 at 15:00.",
+    "proofs": [
+     "Wednesday, March 18, 15:00 to 15:45: Dentist"
+    ]
+   }
+  ]
+ ],
+ "At what time does my train to Port Alder leave?": [
+  [
+   "calendar_events",
+   {
+    "first_day": "2026-03-10",
+    "last_day": "2026-03-31"
+   }
+  ],
+  [
+   "answer",
+   {
+    "text": "At 18:15.",
+    "proofs": [
+     "18:15 to 20:40: Train to Port Alder"
+    ]
+   }
+  ]
+ ],
+ "On which day this week can the repair service come, between 9 and 17?": [
+  [
+   "notes_search",
+   {
+    "words": "washing machine repair"
+   }
+  ],
+  [
+   "calendar_free_time",
+   {
+    "first_day": "2026-03-10",
+    "last_day": "2026-03-15",
+    "start": "09:00",
+    "end": "17:00",
+    "hours": 2
+   }
+  ],
+  [
+   "answer",
+   {
+    "text": "On Friday.",
+    "proofs": [
+     "They need 2 hours.",
+     "Friday, March 13: free from 09:00 to 14:00"
+    ]
+   }
+  ]
+ ],
+ "What is the number of my passport?": [
+  [
+   "files_search",
+   {
+    "words": "passport"
+   }
+  ],
+  [
+   "notes_search",
+   {
+    "words": "passport"
+   }
+  ],
+  [
+   "not_found",
+   {
+    "reason": "no file and no note has a passport number"
+   }
+  ]
+ ],
+ "What did I pay for my bike?": [
+  [
+   "files_search",
+   {
+    "words": "bike"
+   }
+  ],
+  [
+   "notes_search",
+   {
+    "words": "bike"
+   }
+  ],
+  [
+   "not_found",
+   {
+    "reason": "there is only a note about the bike lock"
+   }
+  ]
+ ]
+}

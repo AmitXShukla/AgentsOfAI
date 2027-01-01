@@ -1,0 +1,44 @@
+project:
+  type: book
+  output-dir: _book
+
+book:
+  title: "Can a Local AI Do This Job?"
+  subtitle: "AI agents you build and test on your own laptop. Agents of AI, second edition"
+  author: "Amit Shukla"
+  date: last-modified
+  site-url: https://amitxshukla.github.io/AgentsOfAI/second-edition/
+  repo-url: https://github.com/AmitXShukla/AgentsOfAI
+  repo-subdir: second-edition/book
+  repo-actions: [source, issue]
+  description: "Real jobs, done by AI agents that run free on your own laptop. Each one comes with working code and an honest score."
+  chapters:
+    - index.qmd
+    - ch01-receipts.qmd
+    - ch02-spreadsheet.qmd
+    - ch03-job-search.qmd
+    - ch04-inbox.qmd
+    - ch05-research.qmd
+    - ch06-mcp.qmd
+    - ch07-support.qmd
+    - ch08-frameworks.qmd
+  appendices:
+    - autogen.qmd
+  page-footer:
+    left: "Agents of AI, second edition"
+    right: "Amit Shukla"
+
+format:
+  html:
+    theme: [cosmo, custom.scss]
+    toc: true
+    number-sections: true
+    number-depth: 1        # number the chapters, not every step
+    code-copy: true
+    code-overflow: scroll
+
+execute:
+  freeze: false
+  warning: false
+
+jupyter: python3

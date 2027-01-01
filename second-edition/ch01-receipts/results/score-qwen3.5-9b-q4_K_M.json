@@ -1,0 +1,123 @@
+{
+ "model": "qwen3.5:9b-q4_K_M",
+ "day": "2026-12-31",
+ "photos": 12,
+ "count": {
+  "right": 12,
+  "right, but it asked you to check": 0,
+  "wrong, and it asked you to check": 0,
+  "WRONG, AND IT DID NOT NOTICE": 0
+ },
+ "seconds_per_photo": 7.6,
+ "computer": "NVIDIA DGX Spark, 128 GB",
+ "rows": [
+  {
+   "photo": "IMG_2098.jpg",
+   "shop": "Harbour Lane Books",
+   "result": "right",
+   "expected": "2026-02-27 46.00 USD",
+   "read": "2026-02-27 46.0 USD",
+   "looks": 1,
+   "seconds": 11.4
+  },
+  {
+   "photo": "IMG_2101.jpg",
+   "shop": "Lakefront Cabs",
+   "result": "right",
+   "expected": "2026-03-09 55.50 USD",
+   "read": "2026-03-09 55.5 USD",
+   "looks": 1,
+   "seconds": 7.2
+  },
+  {
+   "photo": "IMG_2102.jpg",
+   "shop": "The Granary Hotel",
+   "result": "right",
+   "expected": "2026-03-12 665.66 USD",
+   "read": "2026-03-12 665.66 USD",
+   "looks": 1,
+   "seconds": 7.5
+  },
+  {
+   "photo": "IMG_2103.jpg",
+   "shop": "Tin Cup Coffee",
+   "result": "right",
+   "expected": "2026-03-10 12.46 USD",
+   "read": "2026-03-10 12.46 USD",
+   "looks": 1,
+   "seconds": 6.8
+  },
+  {
+   "photo": "IMG_2105.jpg",
+   "shop": "Cedar & Salt",
+   "result": "right",
+   "expected": "2026-03-10 74.00 USD",
+   "read": "2026-03-10 74.0 USD",
+   "looks": 1,
+   "seconds": 7.1
+  },
+  {
+   "photo": "IMG_2108.jpg",
+   "shop": "Paper & Pin",
+   "result": "right",
+   "expected": "2026-03-10 45.80 USD",
+   "read": "2026-03-10 45.8 USD",
+   "looks": 1,
+   "seconds": 7.6
+  },
+  {
+   "photo": "IMG_2110.jpg",
+   "shop": "Noodle Harbor",
+   "result": "right",
+   "expected": "2026-03-10 55.04 USD",
+   "read": "2026-03-10 55.04 USD",
+   "looks": 1,
+   "seconds": 7.6
+  },
+  {
+   "photo": "IMG_2113.jpg",
+   "shop": "River St Parking",
+   "result": "right",
+   "expected": "2026-03-11 34.44 USD",
+   "read": "2026-03-11 34.44 USD",
+   "looks": 1,
+   "seconds": 6.8
+  },
+  {
+   "photo": "IMG_2114.jpg",
+   "shop": "Little Comet Toys",
+   "result": "right",
+   "expected": "2026-03-11 22.04 USD",
+   "read": "2026-03-11 22.04 USD",
+   "looks": 1,
+   "seconds": 7.3
+  },
+  {
+   "photo": "IMG_2115.jpg",
+   "shop": "Cityline Trains",
+   "result": "right",
+   "expected": "2026-03-11 13.50 USD",
+   "read": "2026-03-11 13.5 USD",
+   "looks": 1,
+   "seconds": 7.1
+  },
+  {
+   "photo": "IMG_2117.jpg",
+   "shop": "Tin Cup Coffee",
+   "result": "right",
+   "expected": "2026-03-10 12.46 USD",
+   "read": "2026-03-10 12.46 USD",
+   "looks": 1,
+   "seconds": 7.2
+  },
+  {
+   "photo": "IMG_2121.jpg",
+   "shop": "Maple Gate Cafe",
+   "result": "right",
+   "expected": "2026-03-12 17.97 CAD",
+   "read": "2026-03-12 17.97 CAD",
+   "looks": 1,
+   "seconds": 7.2
+  }
+ ]
+}

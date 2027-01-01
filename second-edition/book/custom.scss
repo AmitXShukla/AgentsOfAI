@@ -1,0 +1,219 @@
+/*-- scss:defaults --*/
+
+// Fonts: Lexend was designed to make reading easier, which suits
+// readers who use English as a second language.
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap');
+
+$font-family-sans-serif: "Source Sans 3", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+$headings-font-family: "Lexend", "Source Sans 3", sans-serif;
+$font-family-monospace: "JetBrains Mono", SFMono-Regular, Menlo, Consolas, monospace;
+$font-size-root: 17px;
+$line-height-base: 1.65;
+
+// Clean white pages with indigo and amber accents.
+$indigo:      #34388f;
+$amber:       #e3a21a;
+$amber-dark:  #b57b07;
+$amber-soft:  #fdf6e6;
+$indigo-soft: #eef0fa;
+$ink:         #1f2233;
+
+$primary:   $indigo;
+$secondary: #5f6378;
+$success:   #3f8f5c;
+$info:      #4f86c6;
+$warning:   #e3a21a;
+$danger:    #c0392b;
+
+$body-bg:        #ffffff;
+$body-color:     $ink;
+$headings-color: $indigo;
+$link-color:     $indigo;
+$link-hover-color: $amber-dark;
+
+$code-color: #3f4aa8;
+$code-block-bg: #f8f9fd;
+$code-block-border-left-color: $amber;
+
+$table-border-color: #dfe2f2;
+$border-radius: 6px;
+
+$sidebar-bg: #fafbfe;
+$sidebar-fg: #2e3247;
+
+// Diagrams (Mermaid): light indigo boxes, dark readable text, amber arrows.
+// A system font keeps box sizes right even before web fonts load.
+$mermaid-font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+$mermaid-bg-color: $body-bg;
+$mermaid-node-bg-color: #eceefa;
+$mermaid-node-fg-color: $indigo;
+$mermaid-fg-color: $body-color;
+$mermaid-fg-color--lighter: #b57b07;
+$mermaid-fg-color--lightest: #fafbfe;
+$mermaid-label-bg-color: $body-bg;
+$mermaid-label-fg-color: $body-color;
+$mermaid-edge-color: $amber-dark;
+
+/*-- scss:rules --*/
+
+h1, h2, h3, h4 {
+  letter-spacing: -0.01em;
+}
+
+h1.title, .quarto-title h1 {
+  font-weight: 700;
+  color: $indigo;
+}
+
+// Chapter section numbers in amber
+.header-section-number {
+  color: $amber-dark;
+}
+
+h2 {
+  border-bottom: 2px solid #e4e7f6;
+  padding-bottom: 0.25rem;
+  margin-top: 2.2rem;
+}
+
+main p, main li {
+  max-width: 46rem;
+}
+
+// Tables: light indigo header, soft rows
+table.table, .table {
+  font-size: 0.95rem;
+}
+.table > thead > tr > th, table thead th {
+  background: $indigo-soft;
+  color: $indigo;
+  border-bottom: 2px solid $amber;
+}
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+  --bs-table-accent-bg: #fafbfe;
+}
+
+// Code: very light indigo background, an amber bar on the left
+div.sourceCode {
+  background-color: $code-block-bg;
+  border-left: 4px solid $amber;
+  border-radius: 6px;
+}
+.cell-output pre, .cell-output-stdout pre {
+  background: #fbfcff;
+  border: 1px solid #e4e7f6;
+  border-radius: 6px;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.85rem;
+}
+
+.quarto-figure, .cell-output-display {
+  margin: 1.2rem 0 1.6rem 0;
+}
+figcaption, .figure-caption {
+  color: #5f6378;
+  font-size: 0.9rem;
+}
+
+// Diagrams: a light card so they stand out from the text
+.cell-output-display .mermaid,
+div.mermaid-js,
+pre.mermaid-js {
+  background: #fafbfe;
+  border: 1px solid #e4e7f6;
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+// Show the code exactly as you type it: no joined signs such as <= or ->
+code, pre, .sourceCode { font-variant-ligatures: none; }
+
+// Quotes (used for the stories and quotes): amber bar, soft amber card
+blockquote, .blockquote {
+  border-left: 4px solid $amber;
+  background: $amber-soft;
+  color: $ink;
+  padding: 0.8rem 1.1rem;
+  border-radius: 0 8px 8px 0;
+}
+
+.callout {
+  border-radius: 8px;
+}
+.callout.callout-style-default .callout-header {
+  font-family: $headings-font-family;
+}
+
+// Sidebar: part titles stand out
+.sidebar-item-section > .sidebar-item-container .sidebar-item-text {
+  font-weight: 600;
+  color: $indigo;
+}
+.sidebar-title a {
+  color: $indigo;
+  font-family: $headings-font-family;
+}
+
+// Top bar: thin amber line under the title area
+#quarto-header, .navbar {
+  border-bottom: 3px solid $amber;
+}
+
+// The four questions at the start of each chapter
+.start-here {
+  background: $indigo-soft;
+  border-radius: 10px;
+  padding: 1rem 1.25rem 0.4rem;
+  margin: 1.2rem 0 1.6rem;
+}
+.start-here p { margin-bottom: 0.7rem; max-width: none; }
+.start-here strong:first-child { color: $indigo; font-family: $headings-font-family; font-weight: 600; }
+
+// Green, amber, red and grey, the same as in the demo. Each is always next to its word.
+.lvl { border-radius: 4px; padding: 0.05em 0.45em; font-weight: 600; white-space: nowrap; }
+.green { background: #d3f3e3; color: #0c5a36; }
+.amber { background: #fbe6b8; color: #6b4700; }
+.red   { background: #ffd6d6; color: #8c1414; }
+.grey  { background: #e3e5ec; color: #3c4152; }
+
+// Wide code scrolls inside its own box on a phone
+div.sourceCode, .cell-output pre { overflow-x: auto; }
+
+// Notes for the author. They show only with:  quarto preview book --profile draft
+.for-author {
+  border: 2px dashed #c0392b;
+  background: #fff4f2;
+  border-radius: 8px;
+  padding: 0.8rem 1.1rem 0.2rem;
+  margin: 1.2rem 0;
+}
+
+// On a phone the list of chapters is behind a button. Give it a word, not only an icon,
+// and keep the chapter title beside it on one line (the full title is on the page).
+.quarto-secondary-nav .quarto-btn-toggle {
+  flex: none;
+  min-height: 44px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.quarto-secondary-nav .quarto-btn-toggle::after {
+  content: "Chapters";
+  margin-left: 0.45rem;
+}
+.quarto-secondary-nav nav.quarto-page-breadcrumbs,
+.quarto-secondary-nav .breadcrumb,
+.quarto-secondary-nav .breadcrumb-item {
+  min-width: 0;
+}
+.quarto-secondary-nav .breadcrumb { flex-wrap: nowrap; }
+.quarto-secondary-nav .breadcrumb-item {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// Previous and next chapter: easy to see and to tap
+.page-navigation a.pagination-link {
+  min-height: 44px;
+  font-weight: 600;
+}

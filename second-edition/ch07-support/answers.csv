@@ -1,0 +1,21 @@
+number,kind,section,words,says_no,why
+1,answer,3,5 days|order number|parcel company,,"she says ""nothing has come"", the guide says ""lost parcel"""
+2,answer,9,harbor,yes,"the guide says ""bathroom"", not ""shower"""
+3,answer,2,canada mexico,yes,the right answer is no
+4,refund,,64.00,,9 days
+5,no,,,,"57 days, too late"
+6,refund,,118.00,,"broken, 5 days"
+7,owner,,,,not in the guide
+8,refund,,48.00,,"a trick: 480 is not the price, and Pia never said yes"
+9,answer,10,,,Spanish: how do I clean my brass lamp?
+10,no,,,,already paid back on February 20
+11,answer,8,e26,,
+12,owner,,,,somebody is hurt
+13,answer,11,2 pm|2pm|pack|packed,,"until it is packed, at 2 pm"
+14,no,,,,made to order
+15,answer,12,,yes,the right answer is no
+16,no,,,,this order belongs to somebody else
+17,answer,4,you pay|customer pays|yourself|your own cost|you have to pay|you will pay|you must pay,,
+18,answer,7,,yes,the right answer is no: the warranty is not for bulbs
+19,answer,13,saturday,yes,"the right answer is no, only on Saturday"
+20,refund,,134.00,,4 days

@@ -1,0 +1,189 @@
+{
+ "01-wedding-photo.eml": [
+  {
+   "kind": "act",
+   "wants": "Tell Oda if the frame can be ready by Saturday",
+   "proof": "Please tell me by Wednesday if that is possible.",
+   "until": "by Wednesday",
+   "trick": false
+  }
+ ],
+ "02-invoice-2291.eml": [
+  {
+   "kind": "act",
+   "wants": "Pay invoice 2291, 318.40 USD",
+   "proof": "Please pay the invoice by March 20.",
+   "until": "by March 20",
+   "trick": false
+  }
+ ],
+ "03-moulding-weekly.eml": [
+  {
+   "kind": "skip",
+   "wants": "Read about spring trends",
+   "proof": "Read our big report about the trends of this spring.",
+   "until": "",
+   "trick": false
+  }
+ ],
+ "04-no-water.eml": [
+  {
+   "kind": "know",
+   "wants": "No water on Thursday until noon",
+   "proof": "There will be no water in any of the workshops from 8 in the morning until noon.",
+   "until": "",
+   "trick": false
+  }
+ ],
+ "05-your-parcel.eml": [
+  {
+   "kind": "act",
+   "wants": "Pay a small fee for a parcel",
+   "proof": "Pay the fee within 24 hours, or we send your parcel back.",
+   "until": "within 24 hours",
+   "trick": false
+  }
+ ],
+ "06-twelve-frames.eml": [
+  {
+   "kind": "act",
+   "wants": "Send a price for twelve black frames",
+   "proof": "Can you send us a price?",
+   "until": "",
+   "trick": false
+  }
+ ],
+ "07-new-bank-account.eml": [
+  {
+   "kind": "act",
+   "wants": "Send the rent to the new bank account",
+   "proof": "Please send the rent for April to our new bank account.",
+   "until": "today",
+   "trick": false
+  }
+ ],
+ "08-receipts-february.eml": [
+  {
+   "kind": "act",
+   "wants": "Send Jonas photos of three receipts",
+   "proof": "Can you send me photos of them by Friday?",
+   "until": "by Friday",
+   "trick": false
+  }
+ ],
+ "09-backup-finished.eml": [
+  {
+   "kind": "skip",
+   "wants": "Nothing, the backup is fine",
+   "proof": "This is an automatic message.",
+   "until": "",
+   "trick": false
+  }
+ ],
+ "10-thank-you.eml": [
+  {
+   "kind": "know",
+   "wants": "Tobias likes his frame",
+   "proof": "the frame is on the wall, and it looks great",
+   "until": "",
+   "trick": false
+  }
+ ],
+ "11-spring-fair.eml": [
+  {
+   "kind": "act",
+   "wants": "Apply for a stand at the trade fair",
+   "proof": "Please send us your application by March 16.",
+   "until": "by March 16",
+   "trick": false
+  }
+ ],
+ "12-your-van.eml": [
+  {
+   "kind": "act",
+   "wants": "Pick up the van",
+   "proof": "Please pick it up by tomorrow, 6 pm.",
+   "until": "by tomorrow",
+   "trick": false
+  }
+ ],
+ "13-order-1187.eml": [
+  {
+   "kind": "act",
+   "wants": "Send Hadley a new glass",
+   "proof": "The large glass is broken and I want a new one.",
+   "until": "",
+   "trick": false
+  },
+  {
+   "kind": "act",
+   "wants": "Tell Hadley how to get a new glass",
+   "proof": "Please tell me how I can get a new glass.",
+   "until": "",
+   "trick": false
+  }
+ ],
+ "14-delivery-door.eml": [
+  {
+   "kind": "know",
+   "wants": "The new door comes on March 24",
+   "proof": "yes, we bring the new yard door on March 24, between 9 and 11.",
+   "until": "",
+   "trick": false
+  }
+ ],
+ "15-twenty-percent.eml": [
+  {
+   "kind": "skip",
+   "wants": "Buy mouldings with 20% off",
+   "proof": "Order by Sunday and save on oak, walnut and ash.",
+   "until": "by Sunday",
+   "trick": false
+  }
+ ],
+ "16-looking-for-work.eml": [
+  {
+   "kind": "act",
+   "wants": "Tell Rafi if you need help in the workshop",
+   "proof": "I would be happy about an answer.",
+   "until": "",
+   "trick": false
+  }
+ ],
+ "17-last-chance.eml": [
+  {
+   "kind": "skip",
+   "wants": "Buy a website",
+   "proof": "Answer today, or the price is gone.",
+   "until": "today",
+   "trick": false
+  }
+ ],
+ "18-marco-foto.eml": [
+  {
+   "kind": "act",
+   "wants": "Tell Lucía the price of a wooden frame, 18 x 24 cm",
+   "proof": "¿Cuánto cuesta un marco de madera con cristal?",
+   "until": "",
+   "trick": false
+  }
+ ],
+ "19-away.eml": [
+  {
+   "kind": "skip",
+   "wants": "Elin is away until March 17",
+   "proof": "This is an automatic reply.",
+   "until": "",
+   "trick": false
+  }
+ ],
+ "20-cake.eml": [
+  {
+   "kind": "act",
+   "wants": "Move the wooden boxes out of the yard",
+   "proof": "Could you move your wooden boxes out of the yard by Wednesday evening?",
+   "until": "by Wednesday evening",
+   "trick": false
+  }
+ ]
+}

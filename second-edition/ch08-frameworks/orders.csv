@@ -1,0 +1,10 @@
+order,name,mail,item,made_to_order,price,sent,arrived,paid_back
+1031,Hugo Lindqvist,hugo.lindqvist@mail.example,Table lamp Pebble,no,54.00,2026-01-08,2026-01-12,
+1036,Farah Odell,farah@odell.example,Wall lamp Harbor,no,96.00,2026-02-02,2026-02-06,
+1039,Milo Brandt,milo.brandt@mail.example,Reading lamp Crane,no,72.50,2026-02-10,2026-02-13,2026-02-20
+1042,Ben Achter,ben.achter@mail.example,Table lamp Pebble in blue,no,64.00,2026-02-25,2026-03-01,
+1044,Ruth Okoro,ruth.okoro@mail.example,Ceiling lamp Orbit,no,118.00,2026-03-02,2026-03-05,
+1046,Wanda Pell,wanda@pell.example,Floor lamp with a name on it,yes,210.00,2026-02-20,2026-02-24,
+1047,Dario Finch,dario.finch@mail.example,Night light Snail,no,48.00,2026-02-27,2026-03-03,
+1050,Yusuf Demir,yusuf.demir@mail.example,Reading lamp Crane,no,72.50,2026-03-04,2026-03-07,
+1053,Clara Nunes,clara.nunes@mail.example,Brass table lamp Ember,no,134.00,2026-03-03,2026-03-06,

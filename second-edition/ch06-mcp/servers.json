@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "files": {"command": "python", "args": ["files_server.py", "home/files"]},
+    "notes": {"command": "python", "args": ["notes_server.py", "home/notes"]},
+    "calendar": {"command": "python", "args": ["calendar_server.py", "home/calendar.ics"]}
+  }
+}

@@ -1,0 +1,35 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.quarto/
+_book/
+*_files/
+book/*.html
+*.egg-info/
+
+# made by the programs
+expense_report.xlsx
+answers.xlsx
+practice_names.csv
+work_log_names.csv
+jobs.html
+jobs.db
+practice.db
+morning.log
+record_all.txt
+inbox.html
+brief.html
+notebook.json
+new notes.md
+desk.html
+desk.db
+refunds.csv
+practice-*.db
+practice-*.csv
+
+# your own files stay on your computer
+my_*
+
+# the other frameworks of chapter 8
+envs/

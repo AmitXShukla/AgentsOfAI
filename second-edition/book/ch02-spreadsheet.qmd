@@ -1,0 +1,465 @@
+# Ask a messy spreadsheet questions {#sec-spreadsheet}
+
+::: {.start-here}
+**Why are we doing this?** Because every small company has a spreadsheet that everybody types in, and nobody trusts. A simple question can cost you an hour.
+
+**What are we building?** An agent that answers questions about it in normal English. It shows you every row that it counted. When it isn't sure, it says so.
+
+**How does it help?** You ask "Who still has to pay us?" and get a number that you can check. The file never leaves your computer.
+
+**Which tools will we learn?** openpyxl, to read Excel files with Python. DuckDB, a small and fast database inside your program. And a simple trick to catch a wrong answer: count twice.
+:::
+
+## See it finished first
+
+John, Jane and Bob repair things for small shops. Each of them types the jobs into one Excel file. Here is March:
+
+![The sheet for March. Look at the names, the hours and the dates. Every person types in their own way.](images/messy-sheet.png){#fig-messy}
+
+"Larkfoot Café" and "LARKFOOT CAFE" are one customer. The hours are written as `3.5`, `0,75`, `45 min` and `half day?`. Many dates are missing, and one is 13/45/2026.
+
+Now we ask:
+
+> How much should Larkfoot pay us for the work in February?
+
+```text
+AGENT     calculate(work=sum, column=amount, where=customer = 'Larkfoot' AND month = '2026-02')
+          Not yet. There is no 'Larkfoot' in the table. Did you mean: Larkfoot Cafe, Larkfoot Clinic?
+AGENT     calculate(work=sum, column=amount, where=customer LIKE 'Larkfoot%' AND month = '2026-02', per=customer)
+          Larkfoot Clinic: 1,175
+          Larkfoot Cafe: 364.98
+          (9 rows)
+```
+
+There are two customers with this name. The first try did not work, the tool explained why, and the agent corrected itself. The answer goes into an Excel file, with the proof:
+
+![Every row that was counted, and where it is in your file. The amber row was left out, because "half day?" is not a number.](images/answer-rows.png){#fig-rows}
+
+This is the important part. You don't have to believe the agent. You can look at the nine rows.
+
+::: {.callout-note title="Where these examples come from"}
+They show a **practice run**. In practice mode, a stand-in plays the part of the AI, and it makes
+a few mistakes on purpose. The real model gets its test in [The score](#the-score-2).
+:::
+
+## Why not just give the file to an AI?
+
+You can paste a table into a chat program and ask. You get a number, and it often looks right. But a
+language model is a program that continues text. It does not add up your 149 rows. It writes a number that fits the sentence.
+
+So we use the rule from @sec-receipts again: **let the model read and decide, let Python count.** If you
+start with this chapter, you only need two words. A **tool** is a normal Python function that the model may ask for. An **agent** is a model in a loop: it asks for a
+tool, Python runs it, the result goes back, and the model decides what comes next.
+
+| Who | Does what |
+|-----|-----------|
+| **Python** | Cleans the table, counts, adds up |
+| **The model** | Turns your question into a small calculation, and decides if two names are the same |
+| **You** | Correct the cells that nobody can read |
+
+: Who does what {tbl-colwidths="[20,80]"}
+
+**Do we need an agent here?** For one question that you ask every month, no. Write the calculation once and keep it. An agent is useful when the questions are always new.
+
+## Get ready
+
+You need Python 3.11 or newer. If you did chapter 1, the steps are the same, in another folder.
+
+**1. Get the code.** If you already have it, go to the folder `ch02-spreadsheet`.
+
+```bash
+git clone https://github.com/AmitXShukla/AgentsOfAI.git
+cd AgentsOfAI/second-edition/ch02-spreadsheet
+```
+
+**2. Make a separate place for the libraries, and install them.** On a Mac or Linux:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+On Windows, in PowerShell:
+
+```powershell
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+**3. Try it without any AI:**
+
+```bash
+python agent.py --practice
+```
+
+You see four questions and their answers. Open `answers.xlsx` in the same folder.
+
+**4. Get the real model.** Install Ollama from [ollama.com/download](https://ollama.com/download). It is a free program that runs AI models on
+your own computer. Then download the model, about 3.3 GB. It is the same one as in chapter 1:
+
+```bash
+ollama pull qwen3.5:4b-q4_K_M
+```
+
+## Step 1: describe your table
+
+Python can't know that "Employee", "Who" and "Worker" are the same thing. You know it. So we write it down, in a file called `work_log.toml`. TOML is a
+simple format for settings:
+
+```{.toml filename="work_log.toml"}
+[columns.hours]
+kind = "hours"
+called = ["Hours", "Hrs", "Time"]
+meaning = "how long the job took"
+smallest = 0.25
+largest = 12                    # nobody works 75 hours in one day
+```
+
+This is the **recipe**. Each part describes one column:
+
+- `kind` says what should be in it: a date, hours, a number, a name, text, or yes and no.
+- `called` lists the names that people use for it.
+- `smallest` and `largest` say what is possible. This small line catches a real mistake: in January, somebody typed 75 and meant 7.5.
+
+You can also say what an empty cell means. For the date, the recipe says `empty = "same as above"`. For the hours it says nothing, because an empty cell there means that somebody forgot. Then Python asks you.
+
+One column is not in the Excel file. Python calculates it:
+
+```{.toml filename="work_log.toml"}
+[extra.amount]
+sum = "hours * rate + parts"    # Python calculates this column
+meaning = "what the customer pays for this job, in dollars"
+```
+
+You will make a recipe for your own spreadsheet later. A small program writes the first version for you.
+
+## Step 2: a value, or a question
+
+Now we read the cells. The file `cells.py` has one small function for each kind. This is what the one for hours does:
+
+| In the cell | Python reads |
+|-------------|--------------|
+| `3.5` or `0,75` | 3.5 and 0.75 |
+| `45 min` | 0.75 |
+| `5:00` | 5 |
+| `half day?` | Nothing. A person must look |
+
+: Many ways to write it, one number at the end {tbl-colwidths="[40,60]"}
+
+The last line is the important one. "half day?" does not become 4. **A value, or a question. Never a guess.**
+
+Run it:
+
+```bash
+python tidy.py
+```
+
+```{python}
+#| echo: false
+import json
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+from IPython.display import Markdown
+
+CODE = Path("../ch02-spreadsheet").resolve()
+RESULTS = CODE / "results"
+
+
+def run(*words):
+    done = subprocess.run([sys.executable, *words], cwd=CODE, capture_output=True, text=True, check=True)
+    print(done.stdout.strip())
+
+
+run("tidy.py")
+```
+
+141 rows are clean, and eight need a person. If this were your file, you would correct these eight cells in Excel now. We leave them, because
+we want to see what the agent does with them.
+
+There is no AI in this step.
+
+## Step 3: one customer, five spellings
+
+For Python, "Larkfoot Cafe" and "Larkfoot Caffe" are two customers. Is it a typing mistake? And is "Quillby Garden" a mistake for "Quillby Garage", or another customer?
+
+This needs judgment, so here we ask the model. But we ask as little as possible. Python finds the pairs that look alike, and the model only says yes or no:
+
+```{.python filename="names.py"}
+QUESTION = """In the column "{column}" of a table, people typed these two names by hand:
+A: {one}
+B: {other}
+Are A and B the same {column}, written in two ways?
+A typing mistake, or a short form such as St for Street, is the same.
+Another kind of place, or another person, is not the same.
+Answer only with JSON: why (a few words), and same (true or false)."""
+```
+
+If the answer is not clear, we keep the two names apart. Two lines for one customer are easy to see. Two
+customers mixed into one are not.
+
+In the practice run, the questions look like this:
+
+```{python}
+#| echo: false
+code = '''
+from names import fix_names
+from practice import practice_same
+from tidy import open_recipe, tidy
+from pathlib import Path
+recipe = open_recipe()
+recipe["names_file"] = Path("no such file")
+fix_names(tidy(recipe)[0], recipe, practice_same)
+'''
+run("-c", code)
+```
+
+The result goes into a small file, `work_log_names.csv`. Read it once. If the model was wrong, correct the last column. **Your correction always wins.**
+
+## Step 4: a tool that can only count
+
+Now the table is clean, and we need a tool for the agent. We could let the model write a whole program. But a small model makes
+mistakes in long code, and a program can delete your files.
+
+So the model fills in four small fields, and Python does the rest:
+
+```{.python filename="table.py"}
+def calculate(self, work: Work, column: str, where: str = "", per: str = "") -> str:
+    """Do one calculation. Python does the counting.
+    work: sum, count, average, largest or smallest. count gives the number of rows.
+    column: the column with the numbers.
+    where: which rows, as an SQL condition. Leave it empty for all rows.
+    per: a column name, to get one result for each. Leave it empty for one result."""
+```
+
+`where` is the only field with a little code in it. It is a condition in **SQL**, the language of databases. `person = 'Bob' AND month = '2026-03'` means "Bob, in March". Even small
+models have seen a lot of SQL.
+
+The condition runs in **DuckDB**, a small database inside our program. It looks at every row and says *true*, *false*, or *I can't know*. The third answer is very useful. A job without a readable date may be in March, or not. A
+normal program would leave it out and say nothing. We show you these rows.
+
+::: {.callout-tip title="Locked doors"}
+We open the database with `"enable_external_access": "false"`. After that, it can't read files or use the internet. The table is also only a copy in memory. Your Excel file is never changed.
+:::
+
+### The tool says no
+
+What happens if the model asks for a customer that doesn't exist? A normal database finds no rows and says 0. That is a wrong answer, and it looks fine. So we check
+every name first, and the tool answers: *There is no 'Larkfoot' in the table. Did you mean: Larkfoot Cafe, Larkfoot Clinic?*
+
+This message is written for the model. A good error message for an agent says two things: **what is wrong, and what to do next**.
+
+## Step 5: build the agent
+
+The model can't see the table. We describe it in words, and we make this description from the recipe. Here is what the model reads:
+
+```{python}
+#| echo: false
+code = '''
+from agent import about
+from score import sample_table
+print(about(sample_table()))
+'''
+run("-c", code)
+```
+
+Now the small model has the exact names, and does not need to look them up.
+
+After the description come the rules, and then we build the agent in one call:
+
+```{.python filename="agent.py"}
+agent = create_agent(model, tools=[table.calculate, table.cannot_answer],
+                     system_prompt=RULES.format(about=about(table)),
+                     middleware=[ModelCallLimitMiddleware(run_limit=8)])        # never run forever
+```
+
+There are only two tools. The second one, `cannot_answer`, is easy to forget when you build your own agent. If a model has no way to say "I can't", it will find
+some number to give you.
+
+Small models sometimes answer without using a tool at all. Then the program asks once more.
+
+When the loop is finished, **Python prints the last result, not the model**. If the model writes "about 40 hours" at the end, you will not see it.
+
+## Step 6: count twice
+
+A receipt can check itself, because its parts must add up. A question can't. If the model forgets the words "in March", the calculation is
+perfect, and it answers the wrong question.
+
+When you count money by hand, you count it twice. We do the same. In `second.py`, the model gets the same question again, but in a fresh start. It can't see its first
+answer, and it fills in a form instead of calling a tool. Then plain Python compares:
+
+```{.python filename="second.py"}
+def doubts(answer, second):
+    """Compare the two counts. An empty list means: they are the same."""
+    if answer is None:
+        return ["the agent found no answer"]
+    if second is None:
+        return ["the second count did not work, so nothing confirms this"]
+    if second.no_answer and not answer.no_answer:
+        return [f"the second try says that the table can't tell ({second.no_answer})"]
+    if second.results != answer.results:             # another number, or a number instead of none
+        label, value = second.results[0]
+        return [f"the second count says {label + ': ' if label else ''}{show(value)} ({second.how})"]
+    return []
+```
+
+In the practice run, this happens with question 3:
+
+```{python}
+#| echo: false
+shown = subprocess.run([sys.executable, "agent.py", "--practice", "--save-as", str(Path(tempfile.mkdtemp()) / "a.xlsx")],
+                       cwd=CODE, capture_output=True, text=True, check=True).stdout
+print(shown[shown.index("QUESTION  How many hours did Bob"):shown.index("QUESTION  How much profit")].strip())
+```
+
+85 or 33? The first try forgot March. You see `NOT SURE`, you see both calculations, and you know which one is right.
+
+The Excel file says the same on its first sheet:
+
+![All four answers. The last column tells you what to look at.](images/answers-sheet.png){#fig-answers}
+
+::: {.callout-important title="The most important idea in this chapter"}
+Counting twice does not make the agent right. If the model makes the same mistake two times, we don't notice. But it turns many quiet
+mistakes into loud ones, and a loud mistake costs you a minute, not a customer.
+:::
+
+Now ask your own questions:
+
+```bash
+python agent.py
+```
+
+```{python}
+#| echo: false
+#| output: asis
+found = RESULTS / "agent-run.txt"
+if found.exists():
+    print("This is a real run with the small model, on my computer:\n\n```text\n" + found.read_text(encoding="utf-8").strip() + "\n```")
+else:
+    print("Start with the four questions from the practice run. Does your model find both Larkfoot customers? Does it say that the "
+          "table can't tell the profit? The table shows what customers pay, but not what the work costs.")
+```
+
+## The score {#the-score-2}
+
+The file `questions.csv` has 20 questions with the right answers. The answers come from the clean list, from before it was made messy. Three questions have no answer in the table, such
+as "How old is Bob?". The right reaction is to say so.
+
+```bash
+python score.py
+```
+
+The program asks every question and puts each one into one of four groups:
+
+| Result | What it means for you |
+|--------|---------------------|
+| Right | Nothing to do |
+| Right, but it asked you to check | You lose a minute |
+| Wrong, and it asked you to check | You see two numbers and choose. The system worked |
+| **Wrong, and it did not notice** | You send a wrong bill. **This is the one that hurts** |
+
+: Four results {tbl-colwidths="[42,58]"}
+
+It also counts how many of the similar names the model decided correctly.
+
+```{python}
+#| echo: false
+#| output: asis
+scores = [json.loads(p.read_text(encoding="utf-8")) for p in RESULTS.glob("score-*.json")]
+scores.sort(key=lambda s: (":9b" in s["model"], s["model"]))
+if scores:
+    names = list(scores[0]["count"])
+    short = ["Right", "Right, asked to check", "Wrong, asked to check", "**Wrong, not noticed**"]
+    print("| | " + " | ".join(f"`{s['model']}`" for s in scores) + " |")
+    print("|---|" + "---|" * len(scores))
+    for name, label in zip(names, short):
+        print(f"| {label} | " + " | ".join(f"{s['count'][name]} of {s['cases']}" for s in scores) + " |")
+    print("| Similar names decided correctly | " + " | ".join(f"{s['names']['right']} of {s['names']['of']}" for s in scores) + " |")
+    print("| Seconds for each question | " + " | ".join(str(s["seconds_per_case"]) for s in scores) + " |")
+    print(f"\n: My scores on the 20 questions. Computer: {scores[0]['computer']}. Date: {scores[0]['day']}. {{#tbl-score-2}}\n")
+    print("These are the questions that were not simply right:\n")
+    for s in scores:
+        for r in s["rows"]:
+            if r["result"] != "right":
+                print(f"- `{s['model']}`, *{r['question']}* Expected {r['expected']}, got {r['read']}. {r['result'].capitalize()}.")
+else:
+    print("::: {.callout-note title=\"My scores are coming\"}\nI am still recording the scores for this chapter, and I don't want to show numbers "
+          "that nobody measured. You can run yours now. It takes one command.\n:::")
+```
+
+Do you want to try the larger model?
+
+```bash
+ollama pull qwen3.5:9b-q4_K_M
+python score.py --large
+```
+
+## Where it fails
+
+- **The same mistake twice.** Both counts come from the same model. If it misunderstands your question, both can be wrong in the same way. Read the `HOW` line. It
+  tells you in a few words what was counted.
+- **Only one calculation for each question.** "How many percent of our money comes from the hotel?" needs two. Ask two questions.
+- **Words that depend on you.** "Last month", "our best customer", "a big job". Say what you mean: "in March", "with the most hours", "longer than 4 hours".
+- **A wrong value that looks normal.** If Jane typed 2 hours and worked 3, nobody can see it.
+- **3/2/2026.** Is it March 2 or February 3? You say it in the recipe with `day_first`.
+- **Our sample is made up.** Your file will have other problems. The list from `tidy.py` shows them.
+
+## Now use your own spreadsheet
+
+1. Copy your file into the folder `ch02-spreadsheet` and give it a name that begins with `my_`, for example `my_sales.xlsx`. Git ignores these files. A CSV file works too.
+2. Let Python write the first recipe:
+
+```bash
+python start.py my_sales.xlsx
+```
+
+3. Open `my_sales.toml` and correct it. Write what one row is. If two sheets use two names for one column, put both names in `called` and delete the other part. Delete the columns that you
+   don't need.
+4. Look at the problems, and correct your file or your recipe until the list is short:
+
+```bash
+python tidy.py --table my_sales.toml
+```
+
+5. Ask:
+
+```bash
+python agent.py --table my_sales.toml
+```
+
+Before you trust it, ask five questions where you already know the answer.
+
+## If something goes wrong
+
+| You see | Do this |
+|---------|---------|
+| `Ollama is not running` | Open the Ollama app, then try again |
+| `This model is not on your computer yet` | Run the `ollama pull` line that it shows you |
+| `the whole sheet: no header found` | Add the names from your header row to `called` in the recipe |
+| `ANSWER    none` | Use the words from your table, and ask for one number |
+| `NOT SURE` very often | Add a `meaning` to each column in the recipe. The model reads it |
+
+: Common problems {tbl-colwidths="[45,55]"}
+
+## Challenges
+
+1. **Easy.** Correct the eight problems in a copy of `work_log.xlsx`. Which answers change?
+2. **Medium.** Add a warning when an answer uses fewer than three rows.
+3. **Hard.** Add a third tool that divides one result by another, for questions about percent. Python must do the dividing.
+
+## What you have now
+
+- An agent that answers questions about your own messy spreadsheet, on your own laptop.
+- A way to clean a table that never guesses and never hides a row.
+- Four habits for real work: **ask the model only what needs judgment, let the tool explain its no, give the agent a way to say "I can't", and count twice**.
+- 20 questions that you can repeat with every new model.
+
+::: {.callout-note title="From the first edition"}
+John, Jane and Bob are old friends. They were in the
+[time sheet table](https://github.com/AmitXShukla/AgentsOfAI/blob/main/content/usecases.md) of the first edition, with their hours typed in by hand. That book also had an
+[employee database](https://github.com/AmitXShukla/AgentsOfAI/blob/main/content/moretools.md) with six tool functions, one for each kind of question. This chapter has one, and the model decides how to use it.
+:::

@@ -1,0 +1,205 @@
+{
+ "model": "qwen3.5:9b-q4_K_M",
+ "day": "2026-12-31",
+ "cases": 20,
+ "count": {
+  "right": 17,
+  "right, but it asked you to check": 0,
+  "wrong, and it asked you to check": 3,
+  "WRONG, AND IT DID NOT NOTICE": 0
+ },
+ "names": {
+  "right": 9,
+  "of": 13
+ },
+ "seconds_per_case": 10.2,
+ "computer": "NVIDIA DGX Spark, 128 GB",
+ "rows": [
+  {
+   "question": "How many hours did Jane work in January?",
+   "result": "right",
+   "read": "40.0",
+   "seconds": 13.5,
+   "expected": "40.0",
+   "how": "sum of hours where person = 'Jane' AND month = '2026-01'",
+   "check": []
+  },
+  {
+   "question": "Who worked the most hours in February?",
+   "result": "right",
+   "read": "John 59.5",
+   "seconds": 10.3,
+   "expected": "John 59.5",
+   "how": "sum of hours where month = '2026-02', for each person",
+   "check": []
+  },
+  {
+   "question": "How many jobs did we do for the Blue Acorn Hotel?",
+   "result": "right",
+   "read": "26.0",
+   "seconds": 9.0,
+   "expected": "26",
+   "how": "number of rows where customer = 'Blue Acorn Hotel'",
+   "check": []
+  },
+  {
+   "question": "Which customer gave us the most jobs?",
+   "result": "right",
+   "read": "Blue Acorn Hotel 26.0",
+   "seconds": 8.3,
+   "expected": "Blue Acorn Hotel 26",
+   "how": "number of rows, for each customer",
+   "check": []
+  },
+  {
+   "question": "How much money did we earn from Marrow Court Flats in total?",
+   "result": "right",
+   "read": "2271.15",
+   "seconds": 9.3,
+   "expected": "2271.15",
+   "how": "sum of amount where customer = 'Marrow Court Flats'",
+   "check": []
+  },
+  {
+   "question": "How much does the pennyhill bakery still have to pay?",
+   "result": "right",
+   "read": "1587.25",
+   "seconds": 10.0,
+   "expected": "1587.25",
+   "how": "sum of amount where customer = 'Pennyhill Street Bakery' AND paid = 'no'",
+   "check": []
+  },
+  {
+   "question": "What did all the parts cost in March?",
+   "result": "right",
+   "read": "1592.67",
+   "seconds": 9.5,
+   "expected": "1592.67",
+   "how": "sum of parts where month = '2026-03'",
+   "check": []
+  },
+  {
+   "question": "How long was our longest plumbing job, in hours?",
+   "result": "right",
+   "read": "5.0",
+   "seconds": 8.7,
+   "expected": "5",
+   "how": "largest of hours where job = 'Plumbing'",
+   "check": []
+  },
+  {
+   "question": "Which kind of work brings in the most money?",
+   "result": "wrong, and it asked you to check",
+   "read": "5537.73",
+   "seconds": 18.2,
+   "expected": "Plumbing 7510.75",
+   "how": "sum of amount where job = 'Repairs'",
+   "check": [
+    "the second count says Plumbing: 7,510.75 (sum of amount, for each job)"
+   ]
+  },
+  {
+   "question": "How many hours does an average painting job take?",
+   "result": "right",
+   "read": "2.38",
+   "seconds": 8.1,
+   "expected": "2.38",
+   "how": "average of hours where job = 'Painting'",
+   "check": []
+  },
+  {
+   "question": "How many jobs are not paid yet from January?",
+   "result": "right",
+   "read": "2.0",
+   "seconds": 8.9,
+   "expected": "2",
+   "how": "number of rows where paid = 'no' AND month = '2026-01'",
+   "check": []
+  },
+  {
+   "question": "In which month did we work the most hours?",
+   "result": "right",
+   "read": "2026-03 133.25",
+   "seconds": 7.5,
+   "expected": "2026-03 133.25",
+   "how": "sum of hours, for each month",
+   "check": []
+  },
+  {
+   "question": "How many jobs took longer than 4 hours?",
+   "result": "right",
+   "read": "18.0",
+   "seconds": 7.3,
+   "expected": "18",
+   "how": "number of rows where hours > 4",
+   "check": []
+  },
+  {
+   "question": "How many hours did John spend on electrical work?",
+   "result": "right",
+   "read": "26.0",
+   "seconds": 8.6,
+   "expected": "26.0",
+   "how": "sum of hours where person = 'John' AND job = 'Electrical'",
+   "check": []
+  },
+  {
+   "question": "What was the most expensive job for the Tallow Lane School, in dollars?",
+   "result": "right",
+   "read": "325.0",
+   "seconds": 8.6,
+   "expected": "325",
+   "how": "largest of amount where customer = 'Tallow Lane School'",
+   "check": []
+  },
+  {
+   "question": "How much did we earn between February 9 and February 20?",
+   "result": "right",
+   "read": "4208.84",
+   "seconds": 10.8,
+   "expected": "4208.84",
+   "how": "sum of amount where day >= '2026-02-09' AND day <= '2026-02-20'",
+   "check": []
+  },
+  {
+   "question": "How many hours did we work for Quillby Garage and Quillby Garden together?",
+   "result": "right",
+   "read": "33.0",
+   "seconds": 9.5,
+   "expected": "33.0",
+   "how": "sum of hours where customer = 'Quillby Garage' OR customer = 'Quillby Garden'",
+   "check": []
+  },
+  {
+   "question": "Which customer complained the most?",
+   "result": "wrong, and it asked you to check",
+   "read": "Pennyhill Street Bakery 9.0",
+   "seconds": 8.6,
+   "expected": "can't tell",
+   "how": "number of rows where paid = 'no', for each customer",
+   "check": [
+    "the second count says Pennyhill Street Bakery: 9 (number of rows where paid = 'no', for each customer)"
+   ]
+  },
+  {
+   "question": "How old is Bob?",
+   "result": "wrong, and it asked you to check",
+   "read": "85.0",
+   "seconds": 9.7,
+   "expected": "can't tell",
+   "how": "sum of hours where person = 'Bob'",
+   "check": [
+    "the second try says that the table can't tell (Bob's age)"
+   ]
+  },
+  {
+   "question": "How many hours did Jane work in April?",
+   "result": "right",
+   "read": "can't tell",
+   "seconds": 19.0,
+   "expected": "can't tell",
+   "how": "",
+   "check": []
+  }
+ ]
+}

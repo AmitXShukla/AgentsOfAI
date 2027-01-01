@@ -38,6 +38,25 @@ jobs:
         run: npm install -g mystmd
       - name: Build HTML Assets
         run: myst build --html
+      # The second edition: a Quarto book in the folder second-edition/book.
+      # It goes next to the old book, at /AgentsOfAI/second-edition/
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install the libraries of the second edition
+        run: pip install -r second-edition/book/requirements.txt
+      - name: Test the code of the second edition
+        run: python second-edition/test_all.py
+      - name: Setup Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.11.10
+      - name: Build the second edition
+        run: |
+          quarto render second-edition/book --to html
+          mkdir -p _build/html/second-edition
+          cp -R second-edition/book/_book/. _build/html/second-edition/
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

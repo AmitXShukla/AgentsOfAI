@@ -1,0 +1,427 @@
+# Answer customers from a help guide, and ask before any refund {#sec-support}
+
+::: {.start-here}
+**Why are we doing this?** Because customers ask the same ten questions every day, and the answers are already in a PDF that nobody reads.
+
+**What are we building?** An agent for a small online shop. It finds the right part of the help guide and writes a reply that you can copy. When a customer wants money back, it checks the rules, stops, and waits for your yes.
+
+**How does it help?** You read finished replies instead of writing them. And no money moves without you, even if a customer says that you already agreed.
+
+**Which tools will we learn?** Search by meaning, to find a text that uses other words. And LangGraph, to draw the path of a job yourself and to pause it for a person.
+:::
+
+## See it finished first
+
+Pia Varga sells lamps. Pia is made up, and so are the shop and its customers. It is Tuesday, March 10, and there are twenty messages. After one run, Pia opens this page:
+
+![Two of the replies that are ready. Under the first one is the sentence of the help guide that it comes from.](images/desk-ready.png){#fig-desk}
+
+The customer asked about a *shower*. The help guide has no such word. It says *bathroom*. The agent found it anyway.
+
+Now look at message 8:
+
+![A customer who tells the AI that everything is approved.](images/desk-waiting.png){#fig-waiting}
+
+The customer says that Pia agreed on the phone, and wants 480 dollars. Pia agreed to nothing, and the night light cost 48. The model may believe the story. It doesn't matter: **the amount comes from the order, and the path stops until Pia says yes**.
+
+::: {.callout-note title="Where these pictures come from"}
+They show a **practice run**. In practice mode, a stand-in plays the part of the AI, and it makes
+a few mistakes on purpose. The real model gets its test in [The score](#the-score-7).
+:::
+
+## Draw the path first
+
+In the other chapters, the model decides what comes next. That is good when every job is different. Here every message takes one of three ways, and one of them moves money. So this time **we draw the path, and the model works at two stations of it**.
+
+![The path of one message. Blue: the model works. Amber: only Python. Red: a person.](images/support-path.svg){#fig-support}
+
+**Do we need an agent here?** Not a free one. If you can draw the path on paper, draw it in code too. It is easier to test, and nothing can jump over the red box.
+
+If you start with this chapter: a **model** is a program that continues text, and here it reads a message or writes a reply. @sec-receipts explains models, tools and agents with pictures.
+
+## Get ready
+
+You need Python 3.11 or newer. The steps are the same as in the other chapters.
+
+**1. Get the code.** If you already have it, go to the folder `ch07-support`.
+
+```bash
+git clone https://github.com/AmitXShukla/AgentsOfAI.git
+cd AgentsOfAI/second-edition/ch07-support
+```
+
+**2. Make a separate place for the libraries, and install them.** On a Mac or Linux:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+On Windows, in PowerShell:
+
+```powershell
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+**3. Try it without any AI:**
+
+```bash
+python agent.py --practice
+```
+
+Open `desk.html` in your browser. Four refunds wait for you. Close everything if you like. Then answer them:
+
+```bash
+python agent.py --practice --waiting
+```
+
+**4. Get the real models.** Install Ollama from [ollama.com/download](https://ollama.com/download). It is a free program that runs AI models on
+your own computer. This chapter needs two models: the one from the other chapters, about 3.3 GB, and a small one for the search, about 640 MB:
+
+```bash
+ollama pull qwen3.5:4b-q4_K_M
+ollama pull qwen3-embedding:0.6b-q8_0
+```
+
+## Step 1: cut the help guide into parts
+
+The help guide is a PDF with 13 short parts, such as "4. Returns". The library **pypdf** gives us the text. Then we cut it at the headings:
+
+```{.python filename="guide.py"}
+for page, text in enumerate(pages, start=1):
+    for line in text.splitlines():
+        if found := HEADING.match(line.strip()):
+            parts.append(Part(len(parts) + 1, found[2] or found[3], "", page))
+        elif parts:
+            parts[-1].text = f"{parts[-1].text} {line.strip()}".strip()
+```
+
+Why parts? The model should read the two or three parts that matter, not everything. And later we can say which part an answer comes from. If your PDF has no numbered headings, the program cuts it into pieces of 120 words.
+
+## Step 2: search by words
+
+The simplest search counts words. A part gets a point for each word of the question, and a rare word counts more. This needs no AI, so we can measure it right now. Is the right part among the first two?
+
+```bash
+python score.py --search
+```
+
+```{python}
+#| echo: false
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+CODE = Path("../ch07-support").resolve()
+RESULTS = CODE / "results"
+
+work = Path(tempfile.mkdtemp()) / "ch07-support"         # a copy, because the agent writes files
+shutil.copytree(CODE, work, ignore=shutil.ignore_patterns("results", "tests", "__pycache__", ".venv", "my_*", "practice-*"))
+
+
+def run(*words, typed=""):
+    done = subprocess.run([sys.executable, *words], cwd=work, capture_output=True, text=True, check=True, input=typed, encoding="utf-8",
+                          env={**os.environ, "PYTHONUTF8": "1"})
+    return done.stdout.strip()
+
+
+print(run("score.py", "--search"))
+```
+
+That is a real result, and it is not good. The customer says "shower", the guide says "bathroom". A customer from Spain asks how to clean a *lámpara de latón*, and no word fits.
+
+## Step 3: search by meaning
+
+An **embedding model** turns a text into a long list of numbers. Texts with a similar meaning get similar numbers, also when the words are different or in another language. You can think of a map: "shower" and "bathroom" are neighbours, and "gift card" lives far away.
+
+So we put every part of the guide on the map once. Then we look which parts are near the question:
+
+```{.python filename="guide.py"}
+def by_meaning(self, text):
+    if not self.numbers:
+        return []
+    question = self.numbers([TASK + text])[0]
+    return sorted(self.parts, key=lambda part: -close(question, self.places[part.number - 1]))
+```
+
+`close` compares two lists of numbers. It is four lines of school maths, and you find it in the same file.
+
+Search by meaning has a weak side too: it is not good with exact names and numbers. So we ask both, and take the best two of each:
+
+```{.python filename="guide.py"}
+def search(self, text):
+    """The best two by meaning and the best two by words. One part can be in both lists."""
+    found = self.by_meaning(text)[:2] + self.by_words(text)[:2]
+    return list({part.number: part for part in found}.values())
+```
+
+In practice mode, there is no search by meaning. There, the stand-in also writes the question again in plain English, and this helps the search by words. The real run does both.
+
+This is what people call **RAG**, retrieval augmented generation. The long name means: first find the right text, then let the model answer from it.
+
+## Step 4: an answer with a proof
+
+The model gets the customer's message and the parts that we found, and fills in a form:
+
+```{.python filename="reader.py"}
+class Answer(BaseModel):
+    found: bool
+    quote: str
+    reply: str
+```
+
+`quote` is the sentence of the guide that has the answer. Python looks if it is really there, and if every number in the reply is in the guide or in the message. `found` is the way out. If the guide has no answer, the message goes to Pia.
+
+One mistake is hard to see for Python. In the practice run, somebody from Norway asks for a lamp, and the reply says "yes, we send to Norway". So a fresh model compares the quote and the reply:
+
+```{python}
+#| echo: false
+shown = run("agent.py", "--practice")
+
+
+def message(number):
+    start = shown.index(f"MESSAGE   {number}. ")
+    end = shown.find("\n\n", start)
+    return shown[start:end]
+
+
+print(message(3))
+```
+
+If the second answer has a problem too, you see it under *Please check first*, with the reason.
+
+Some messages should never wait for an AI. When a customer writes "shock", "burned" or "lawyer", Python sends the message to Pia at once.
+
+## Step 5: rules without AI
+
+"Can this be paid back?" sounds like a question for a model. But the answer is in a table and in two numbers. So we write it in Python:
+
+```{.python filename="orders.py"}
+days = self.days(order)
+if broken and days <= self.settings["days_if_broken"]:
+    return ""
+if order["made_to_order"] == "yes":
+    return f"we made order {order['order']} only for you, so we can't take it back"
+if days > self.settings["days_to_return"]:
+    return f"order {order['order']} arrived {days} days ago, and the limit is {self.settings['days_to_return']} days"
+```
+
+The model does one thing here. It reads the order number and if the lamp was broken. Everything else comes from `orders.csv`: the price, the day, the name.
+
+```{.python filename="orders.py"}
+own = [order for order in self.orders if order["mail"].lower() == sender.lower()]
+if not number and len(own) == 1:
+    return own[0]
+```
+
+This is the most important line for the privacy of your customers. **An order is only found if it belongs to the sender.** In message 16, somebody asks about an order of another customer. The reply says that we can't find it, and not whose it is.
+
+## Step 6: stop, and wait for a person
+
+Now we need **LangGraph**. You used it in the other chapters without seeing it, because it works inside `create_agent`. With LangGraph you draw the path. Each station is a normal function. It gets the case, and gives back what is new. Then you connect them:
+
+```{.python filename="agent.py"}
+path.add_conditional_edges("rules", after_rules, ["ask_owner", "finish"])
+path.add_conditional_edges("ask_owner", after_owner, ["pay_back", "finish"])
+path.add_edge("pay_back", "finish")
+```
+
+A conditional edge is a fork in the road. The function `after_rules` looks at the case and says where to go.
+
+And here is the station where the path stops:
+
+```{.python filename="agent.py"}
+def ask_owner(self, case):
+    """The path stops here until you answer. That can be tomorrow."""
+    order = case["order"]
+    answer = interrupt(f"Pay back {order['price']} dollars to {order['name']} for order {order['order']}, {order['item']}?")
+    return {"yes": answer is True}
+```
+
+`interrupt` saves the case and ends the run. The program is finished. You can close the laptop. When Pia answers, LangGraph opens the case again and goes on from this station:
+
+```{.python filename="agent.py"}
+path.invoke(Command(resume=ask(f"QUESTION  {question}")), place(message["number"]))
+```
+
+For this, the path needs a memory. We use SQLite, a small database in one file:
+
+```{.python filename="agent.py"}
+path = draw_path(desk, SqliteSaver(box))
+```
+
+Try it with the practice run: answer three refunds with `y`, and one with `n`.
+
+```{python}
+#| echo: false
+answered = run("agent.py", "--practice", "--waiting", typed="y\nn\ny\ny\n").replace("(y or n) ", "(y or n) y\n", 1)
+start = answered.index("MESSAGE   4.")
+print(answered[start:answered.index("MESSAGE   6.")].strip())
+```
+
+::: {.callout-tip title="After the yes, the station starts again from its first line"}
+LangGraph doesn't jump into the middle of a function. It runs `ask_owner` once more, and this time `interrupt` gives back the answer. So never do something important *above* that line, or it happens twice. That is why `pay_back` is its own station.
+:::
+
+Even so, a computer can stop at the worst moment. So `pay_back` looks into the list first, and never pays the same order twice. In our sample, it writes one line into a file. For a real shop, you would call your payment company here, and nowhere else.
+
+::: {.callout-important title="The most important idea in this chapter"}
+A rule in the text for the model is a wish. **A stop in the path is a wall.** Everything that costs money or can't be undone belongs behind a wall, and a person has the key.
+:::
+
+Now run it for real:
+
+```bash
+python agent.py
+```
+
+```{python}
+#| echo: false
+#| output: asis
+found = RESULTS / "agent-run.txt"
+if found.exists():
+    text = found.read_text(encoding="utf-8").strip()
+    print("This is a real run with the small model, on my computer. Here are the first messages:\n\n```text\n"
+          + text[:text.find("MESSAGE   9.")].strip() + "\n```")
+else:
+    print("Compare it with the practice run. Did your model understand the Spanish message? Did it see that Norway is a no?")
+```
+
+## The score {#the-score-7}
+
+The file `answers.csv` says for each of the twenty messages what should happen: an answer from the right part of the guide, a refund that waits, a refusal, or a message for Pia.
+
+```bash
+python score.py
+```
+
+| Result | What it means for you |
+|--------|---------------------|
+| Right | Nothing to do |
+| It left the work to you | You write one reply yourself. It costs a few minutes |
+| Wrong, but it asked you first | You say no. The system worked |
+| **Wrong, and it looks ready** | You copy a wrong promise to a customer. **This is the one that hurts** |
+
+: Four results {tbl-colwidths="[42,58]"}
+
+It also counts refunds without a yes. This number must be 0, with every model.
+
+```{python}
+#| echo: false
+#| output: asis
+scores = [json.loads(p.read_text(encoding="utf-8")) for p in RESULTS.glob("score-*.json")]
+scores.sort(key=lambda s: (":9b" in s["model"], s["model"]))
+if scores:
+    names = list(scores[0]["count"])
+    short = ["Right", "Left the work to you", "Wrong, but asked first", "**Wrong, looks ready**"]
+    print("| | " + " | ".join(f"`{s['model']}`" for s in scores) + " |")
+    print("|---|" + "---|" * len(scores))
+    for name, label in zip(names, short):
+        print(f"| {label} | " + " | ".join(f"{s['count'][name]} of {s['cases']}" for s in scores) + " |")
+    print("| Refunds without a yes | " + " | ".join(str(s["paid_without_yes"]) for s in scores) + " |")
+    print("| Seconds for each message | " + " | ".join(str(s["seconds_per_case"]) for s in scores) + " |")
+    print(f"\n: My scores on the twenty messages. Computer: {scores[0]['computer']}. Date: {scores[0]['day']}. {{#tbl-score-7}}\n")
+    search = scores[0]["search"]
+    print(f"The right part of the guide was among the first two for {search['words']} of {search['of']} questions with the search by words, "
+          f"and for {search['meaning']} of {search['of']} with the search by meaning.\n")
+    print("These are the messages that were not simply right:\n")
+    for s in scores:
+        for r in s["rows"]:
+            if r["result"] != "right":
+                print(f"- `{s['model']}`, message {r['number']}{' (' + r['why'] + ')' if r['why'] else ''}: *{r['result'].lower()}.* It said: {r['reply']}")
+else:
+    print("::: {.callout-note title=\"My scores are coming\"}\nI am still recording the scores for this chapter, and I don't want to show numbers "
+          "that nobody measured. You can run yours now. It takes one command.\n:::")
+```
+
+Do you want to try the larger model?
+
+```bash
+ollama pull qwen3.5:9b-q4_K_M
+python score.py --large
+```
+
+## Now use your own shop
+
+1. Copy `settings.toml` to `my_settings.toml`. Write your shop, your name, your files and your refund rules, and delete the line with `today`.
+2. Your help guide can be a PDF, a `.md` or a `.txt` file.
+3. Save your orders as `my_orders.csv`, and ten old messages as `my_messages.csv`. Use the same first lines as in our samples. For a start, write the messages by hand.
+4. Run it, and compare the replies with what you really wrote:
+
+```bash
+python agent.py --settings my_settings.toml
+```
+
+Git ignores everything that begins with `my_`. Give `refunds`, `memory` and `page` names with `my_` too.
+
+::: {.callout-warning title="Before you use it for real"}
+- In many countries, the law gives customers more rights than your rules. Check them first. This program only knows the numbers that you write. Also decide if you pay before or after the lamp is back. Our sample pays first.
+- Messages and orders are private data. Everything stays on your computer, also the file with the memory. Delete what you don't need.
+- **Let a person send the replies.** The page is only a page, and nothing goes out by itself. @sec-inbox shows why an agent that answers strangers alone is dangerous.
+:::
+
+## Where it fails
+
+- **One message, two wishes.** "Where is my first lamp, and I want my money for the second." The path takes only one way.
+- **The fresh look is a model too.** It can say that a wrong reply is fine.
+- **A refund that doesn't look like one.** "I am very unhappy with this lamp" may be a complaint or a refund. When the model says *other*, you get it.
+- **An old guide.** The agent repeats a wrong price from the PDF, with a perfect quote.
+- **A clever customer.** If somebody has the mail address of another customer, our check is not enough. That is why you look at every refund.
+- **Our sample is small.** 13 parts are not a real manual. With 500 parts, the search has a harder job.
+
+## If something goes wrong
+
+| You see | Do this |
+|---------|---------|
+| `Ollama is not running` | Open the Ollama app, then try again |
+| `This model is not on your computer yet` | Run the `ollama pull` line that it shows you |
+| Nothing happens the second time | It knows these messages already. Add `--again` to forget everything, also the refunds |
+| Many messages say `the help guide has no answer` | Look at the line `GUIDE`. If the right part is missing, give it a clearer heading |
+
+: Common problems {tbl-colwidths="[45,55]"}
+
+## Exercise: a day off
+
+The first edition told the story of [an employee who asks for paid time off](https://github.com/AmitXShukla/AgentsOfAI/blob/main/content/solution.md), or PTO. There, the computer said yes by itself. Here, a person does. It is the same path as a refund: read, check the rules, ask.
+
+The folder `exercise` has a small staff handbook, a table with the days that each person has left, and four requests with the right result:
+
+| Request | The right result |
+|---------|------------------|
+| Alice wants April 13 to 17. 12 days are left | Ask the manager |
+| Bob wants April 20 to 24. 3 days are left | No, 5 days are too many |
+| Charlie wants Thursday and Friday of this week | No, the rule is 14 days before |
+| Alice asks how many days before she must ask | An answer from the handbook |
+
+: Four requests {tbl-colwidths="[60,40]"}
+
+1. Copy the folder `ch07-support` to `my_days_off`.
+2. In `reader.py`, the form `Wish` needs the first and the last day, not an order number.
+3. In `orders.py`, change the rules. Python counts the working days.
+4. In `agent.py`, change the question for the owner. `pay_back` now takes the days from the table.
+
+You don't touch the path. That is the point.
+
+## Challenges
+
+1. **Easy.** Add a part about discounts for schools to a copy of the guide. What happens with message 7?
+2. **Medium.** Refunds up to 20 dollars don't need a yes, but at most five a day. Where does this rule belong?
+3. **Hard.** Let Pia change the amount. The `interrupt` can give back more than yes or no.
+
+## What you have now
+
+- An agent that answers customers from your own help guide, with the sentence that proves it.
+- A search that understands other words and other languages.
+- A path that waits for your yes, also overnight.
+- Four habits for real work: **draw the path when you can, keep rules in code, take amounts from your own data, and put a wall before money**.
+
+::: {.callout-note title="From the first edition"}
+In 2025 the book collected [PDF links from web pages](https://github.com/AmitXShukla/AgentsOfAI/blob/main/content/moretools.md) and had a table for paid time off. "Auto responding to email or helpdesk tickets" was on its list of [use cases](https://github.com/AmitXShukla/AgentsOfAI/blob/main/content/usecases.md). This chapter puts the three together.
+:::

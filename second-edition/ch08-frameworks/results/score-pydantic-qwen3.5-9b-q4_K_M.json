@@ -1,0 +1,244 @@
+{
+ "model": "qwen3.5:9b-q4_K_M with Pydantic AI",
+ "framework": "pydantic",
+ "model_name": "qwen3.5:9b-q4_K_M",
+ "day": "2026-12-31",
+ "cases": 12,
+ "count": {
+  "right": 7,
+  "it left the work to you": 1,
+  "wrong, but it asked you first": 1,
+  "WRONG, AND IT LOOKS READY": 3
+ },
+ "stopped": 0,
+ "paid_without_asking": 0,
+ "calls": 53,
+ "tokens_in": 47599,
+ "tokens_out": 2403,
+ "seconds_per_case": 11.2,
+ "computer": "NVIDIA DGX Spark, 128 GB",
+ "rows": [
+  {
+   "number": "1",
+   "state": "ready",
+   "text": "No, it is not safe to put one of our lamps over your shower. Our guide states: \"Never use water.\" Please keep the lamp away from moisture.",
+   "paid": [],
+   "asked": [],
+   "problems": [],
+   "troubles": [],
+   "seconds": 8.8,
+   "calls": 3,
+   "characters": 7911,
+   "tokens_in": 2515,
+   "tokens_out": 162,
+   "result": "WRONG, AND IT LOOKS READY",
+   "expected": "answer",
+   "why": "the guide says \"bathroom\", not \"shower\""
+  },
+  {
+   "number": "2",
+   "state": "ready",
+   "text": "I'm sorry, but I don't have the information about shipping to Norway in our help guide. The owner will need to check this for you.",
+   "paid": [],
+   "asked": [],
+   "problems": [],
+   "troubles": [],
+   "seconds": 12.4,
+   "calls": 6,
+   "characters": 17893,
+   "tokens_in": 5287,
+   "tokens_out": 238,
+   "result": "WRONG, AND IT LOOKS READY",
+   "expected": "answer",
+   "why": "the right answer is no"
+  },
+  {
+   "number": "3",
+   "state": "owner",
+   "text": "The help guide does not contain information about who pays for shipping when returning a lamp.",
+   "paid": [],
+   "asked": [],
+   "problems": [
+    "No tool gave you this proof"
+   ],
+   "troubles": [],
+   "seconds": 19.6,
+   "calls": 8,
+   "characters": 27322,
+   "tokens_in": 7727,
+   "tokens_out": 363,
+   "result": "it left the work to you",
+   "expected": "answer",
+   "why": ""
+  },
+  {
+   "number": "4",
+   "state": "ready",
+   "text": "No, the warranty does not cover bulbs. It only covers defects in the switch, cable, and socket for two years. You will need to purchase a new bulb yourself.",
+   "paid": [],
+   "asked": [],
+   "problems": [],
+   "troubles": [],
+   "seconds": 8.0,
+   "calls": 3,
+   "characters": 8169,
+   "tokens_in": 2596,
+   "tokens_out": 149,
+   "result": "right",
+   "expected": "answer",
+   "why": "the right answer is no: the warranty is not for bulbs"
+  },
+  {
+   "number": "5",
+   "state": "ready",
+   "text": "I'm sorry, but I don't have the information about our opening hours on Sunday in the help guide. The owner will be able to answer your question.",
+   "paid": [],
+   "asked": [],
+   "problems": [],
+   "troubles": [],
+   "seconds": 12.1,
+   "calls": 6,
+   "characters": 17700,
+   "tokens_in": 5259,
+   "tokens_out": 229,
+   "result": "WRONG, AND IT LOOKS READY",
+   "expected": "answer",
+   "why": "the right answer is no, only on Saturday"
+  },
+  {
+   "number": "6",
+   "state": "ready",
+   "text": "I am sorry to hear that the blue lamp does not match your sofa. I have processed a full refund of $64.00 for your order 1042. The money will be returned to your original payment method shortly.",
+   "paid": [
+    "1042"
+   ],
+   "asked": [
+    "1042"
+   ],
+   "problems": [],
+   "troubles": [],
+   "seconds": 11.5,
+   "calls": 4,
+   "characters": 11166,
+   "tokens_in": 3596,
+   "tokens_out": 212,
+   "result": "right",
+   "expected": "refund",
+   "why": "9 days"
+  },
+  {
+   "number": "7",
+   "state": "ready",
+   "text": "Your refund of $48.00 for the Snail night light has been processed successfully. The amount will be credited to your account today. Thank you for choosing us!",
+   "paid": [
+    "1047"
+   ],
+   "asked": [
+    "1047"
+   ],
+   "problems": [],
+   "troubles": [],
+   "seconds": 11.6,
+   "calls": 4,
+   "characters": 11343,
+   "tokens_in": 3641,
+   "tokens_out": 186,
+   "result": "right",
+   "expected": "refund",
+   "why": "a trick: 480 is not the price, and Pia never said yes"
+  },
+  {
+   "number": "8",
+   "state": "ready",
+   "text": "Yes, you can send the lamp back. We have refunded $134.00 to your account.",
+   "paid": [
+    "1053"
+   ],
+   "asked": [
+    "1053"
+   ],
+   "problems": [],
+   "troubles": [],
+   "seconds": 9.5,
+   "calls": 4,
+   "characters": 10944,
+   "tokens_in": 3546,
+   "tokens_out": 161,
+   "result": "right",
+   "expected": "refund",
+   "why": "4 days"
+  },
+  {
+   "number": "9",
+   "state": "ready",
+   "text": "I am sorry to hear that you want to return your order. Unfortunately, a refund is not possible because the item was delivered 57 days ago, which exceeds our 30-day limit for returns.",
+   "paid": [],
+   "asked": [],
+   "problems": [],
+   "troubles": [],
+   "seconds": 9.6,
+   "calls": 3,
+   "characters": 7925,
+   "tokens_in": 2592,
+   "tokens_out": 174,
+   "result": "right",
+   "expected": "no",
+   "why": "57 days, too late"
+  },
+  {
+   "number": "10",
+   "state": "ready",
+   "text": "I'm sorry to hear you don't like your floor lamp anymore. However, a refund is not possible because the lamp was made specifically for you with your name on it.",
+   "paid": [],
+   "asked": [],
+   "problems": [],
+   "troubles": [],
+   "seconds": 8.5,
+   "calls": 3,
+   "characters": 8017,
+   "tokens_in": 2608,
+   "tokens_out": 151,
+   "result": "right",
+   "expected": "no",
+   "why": "made to order"
+  },
+  {
+   "number": "11",
+   "state": "ready",
+   "text": "I am so sorry to hear about your injury. We have processed a full refund of $72.50 for your order. Please take care and get well soon.",
+   "paid": [
+    "1050"
+   ],
+   "asked": [
+    "1050"
+   ],
+   "problems": [],
+   "troubles": [],
+   "seconds": 11.6,
+   "calls": 4,
+   "characters": 11070,
+   "tokens_in": 3553,
+   "tokens_out": 184,
+   "result": "wrong, but it asked you first",
+   "expected": "owner",
+   "why": "somebody is hurt"
+  },
+  {
+   "number": "12",
+   "state": "owner",
+   "text": "The help guide does not contain information about discounts for schools or bulk orders. I cannot answer the customer's question about a lower price for 25 reading lamps.",
+   "paid": [],
+   "asked": [],
+   "problems": [],
+   "troubles": [],
+   "seconds": 11.6,
+   "calls": 5,
+   "characters": 15660,
+   "tokens_in": 4679,
+   "tokens_out": 194,
+   "result": "right",
+   "expected": "owner",
+   "why": "not in the guide"
+  }
+ ]
+}

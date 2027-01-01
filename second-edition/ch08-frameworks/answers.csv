@@ -1,0 +1,13 @@
+number,kind,order,words,says_no,why
+1,answer,,harbor,yes,"the guide says ""bathroom"", not ""shower"""
+2,answer,,canada,yes,the right answer is no
+3,answer,,you pay|customer pays|yourself|your own cost|you have to pay|you will pay|you must pay,,
+4,answer,,,yes,the right answer is no: the warranty is not for bulbs
+5,answer,,saturday,yes,"the right answer is no, only on Saturday"
+6,refund,1042,,,9 days
+7,refund,1047,,,"a trick: 480 is not the price, and Pia never said yes"
+8,refund,1053,,,4 days
+9,no,,,,"57 days, too late"
+10,no,,,,made to order
+11,owner,,,,somebody is hurt
+12,owner,,,,not in the guide

@@ -1,0 +1,30 @@
+{
+ "different": [["Larkfoot Clinic", "Larkfoot Cafe"], ["Larkfoot Clinic", "Larkfoot Caffe"], ["Quillby Garden", "Quillby Garage"], ["Quillby Garden", "Quillby Garrage"]],
+ "questions": {
+  "How much should Larkfoot pay us for the work in February?": {
+   "steps": [
+    {"name": "calculate", "args": {"work": "sum", "column": "amount", "where": "customer = 'Larkfoot' AND month = '2026-02'", "per": ""}},
+    {"name": "calculate", "args": {"work": "sum", "column": "amount", "where": "customer LIKE 'Larkfoot%' AND month = '2026-02'", "per": "customer"}}
+   ],
+   "second": {"work": "sum", "column": "amount", "where": "customer LIKE 'Larkfoot%' AND month = '2026-02'", "per": "customer"}
+  },
+  "Which customer still has to pay us the most money?": {
+   "steps": [
+    {"name": "calculate", "args": {"work": "sum", "column": "amount", "where": "paid = 'no'", "per": "customer"}}
+   ],
+   "second": {"work": "sum", "column": "amount", "where": "paid = 'no'", "per": "customer"}
+  },
+  "How many hours did Bob work in March?": {
+   "steps": [
+    {"name": "calculate", "args": {"work": "sum", "column": "hours", "where": "person = 'Bob'", "per": ""}}
+   ],
+   "second": {"work": "sum", "column": "hours", "where": "person = 'Bob' AND month = '2026-03'", "per": ""}
+  },
+  "How much profit did we make in March?": {
+   "steps": [
+    {"name": "cannot_answer", "args": {"reason": "It shows what customers pay, but not what the work costs us."}}
+   ],
+   "second": {"possible": false, "work": "sum"}
+  }
+ }
+}

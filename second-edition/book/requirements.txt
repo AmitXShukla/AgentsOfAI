@@ -1,0 +1,12 @@
+# Everything that is needed to build the book and to test the code.
+-r ../ch01-receipts/requirements.txt
+-r ../ch02-spreadsheet/requirements.txt
+-r ../ch03-job-search/requirements.txt
+-r ../ch04-inbox/requirements.txt
+-r ../ch05-research/requirements.txt
+-r ../ch06-mcp/requirements.txt
+-r ../ch07-support/requirements.txt
+-r ../ch08-frameworks/requirements.txt
+jupyter==1.1.1
+openpyxl==3.1.5
+pytest==9.2.0

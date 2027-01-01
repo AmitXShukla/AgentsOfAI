@@ -1,0 +1,180 @@
+{
+ "IMG_2098.jpg": [
+  {
+   "shop": "Harbour Lane Books",
+   "day": "2026-02-27",
+   "currency": "USD",
+   "subtotal": 46.0,
+   "tax": 0.0,
+   "tip": null,
+   "total": 46.0,
+   "bought": "two books",
+   "category": "Other"
+  }
+ ],
+ "IMG_2101.jpg": [
+  {
+   "shop": "Lakefront Cabs",
+   "day": "2026-03-09",
+   "currency": "USD",
+   "subtotal": 46.25,
+   "tax": null,
+   "tip": 9.25,
+   "total": 55.5,
+   "bought": "taxi from the airport",
+   "category": "Travel"
+  }
+ ],
+ "IMG_2102.jpg": [
+  {
+   "shop": "The Granary Hotel",
+   "day": "2026-03-12",
+   "currency": "USD",
+   "subtotal": 567.0,
+   "tax": 98.66,
+   "tip": null,
+   "total": 665.66,
+   "bought": "three nights",
+   "category": "Hotel"
+  }
+ ],
+ "IMG_2103.jpg": [
+  {
+   "shop": "Tin Cup Coffee",
+   "day": "2026-03-10",
+   "currency": "USD",
+   "subtotal": 11.25,
+   "tax": 1.21,
+   "tip": null,
+   "total": 12.46,
+   "bought": "coffee and porridge",
+   "category": "Meals"
+  }
+ ],
+ "IMG_2105.jpg": [
+  {
+   "shop": "Cedar & Salt",
+   "day": "2026-03-10",
+   "currency": "USD",
+   "subtotal": 56.5,
+   "tax": 6.5,
+   "tip": 11.0,
+   "total": 74.0,
+   "bought": "lunch for three",
+   "category": "Meals"
+  }
+ ],
+ "IMG_2108.jpg": [
+  {
+   "shop": "Paper & Pin",
+   "day": "2026-03-10",
+   "currency": "USD",
+   "subtotal": 41.54,
+   "tax": 4.26,
+   "tip": null,
+   "total": 45.8,
+   "bought": "cable, notebooks, pens",
+   "category": "Office"
+  }
+ ],
+ "IMG_2110.jpg": [
+  {
+   "shop": "Noodle Harbor",
+   "day": "2026-03-10",
+   "currency": "USD",
+   "subtotal": 42.5,
+   "tax": 4.89,
+   "tip": 7.65,
+   "total": 65.04,
+   "bought": "dinner",
+   "category": "Meals"
+  },
+  {
+   "shop": "Noodle Harbor",
+   "day": "2026-03-10",
+   "currency": "USD",
+   "subtotal": 42.5,
+   "tax": 4.89,
+   "tip": 7.65,
+   "total": 55.04,
+   "bought": "dinner",
+   "category": "Meals"
+  }
+ ],
+ "IMG_2113.jpg": [
+  {
+   "shop": "River St Parking",
+   "day": "2026-03-11",
+   "currency": "USD",
+   "subtotal": 20.0,
+   "tax": 6.44,
+   "tip": null,
+   "total": 34.44,
+   "bought": "parking, 9 hours",
+   "category": "Travel"
+  },
+  {
+   "shop": "River St Parking",
+   "day": null,
+   "currency": "USD",
+   "subtotal": 28.0,
+   "tax": 8.44,
+   "tip": null,
+   "total": 34.44,
+   "bought": "parking, 9 hours",
+   "category": "Travel"
+  }
+ ],
+ "IMG_2114.jpg": [
+  {
+   "shop": "Little Comet Toys",
+   "day": "2026-03-11",
+   "currency": "USD",
+   "subtotal": 19.99,
+   "tax": 2.05,
+   "tip": null,
+   "total": 22.04,
+   "bought": "dinosaur puzzle, gift wrap",
+   "category": "Other"
+  }
+ ],
+ "IMG_2115.jpg": [
+  {
+   "shop": "Cityline Trains",
+   "day": "2026-03-11",
+   "currency": "USD",
+   "subtotal": null,
+   "tax": null,
+   "tip": null,
+   "total": 13.5,
+   "bought": "return train ticket",
+   "category": "Travel"
+  }
+ ],
+ "IMG_2117.jpg": [
+  {
+   "shop": "Tin Cup Coffee",
+   "day": "2026-03-10",
+   "currency": "USD",
+   "subtotal": 11.25,
+   "tax": 1.21,
+   "tip": null,
+   "total": 12.46,
+   "bought": "coffee and porridge",
+   "category": "Meals"
+  }
+ ],
+ "IMG_2121.jpg": [
+  {
+   "shop": "Maple Gate Cafe",
+   "day": "2026-03-12",
+   "currency": "CAD",
+   "subtotal": 15.9,
+   "tax": 2.07,
+   "tip": null,
+   "total": 17.97,
+   "bought": "sandwich and water",
+   "category": "Meals"
+  }
+ ]
+}

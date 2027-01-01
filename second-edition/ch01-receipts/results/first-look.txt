@@ -1,0 +1,15 @@
+This is a **sample receipt** from a fictional or placeholder shop called:
+
+> **Tin Cup Coffee**  
+> 48 Sample Street, Chicago
+
+The **total amount paid** on the receipt was:
+
+> **$12.46**
+
+*(Breakdown: Subtotal $11.25 + Tax $1.21 = Total $12.46)*
+
+Also note at the bottom:  
+> **“SAMPLE RECEIPT. NOT A REAL SHOP.”**
+
+So this is not an actual transaction — it’s likely used for design, testing, or illustrative purposes.

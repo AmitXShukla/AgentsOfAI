@@ -1,0 +1,425 @@
+[
+ {
+  "find": "40,000 meters and tell our team",
+  "readings": [
+   {
+    "title": "Data Analyst",
+    "company": "Larkmoor Energy",
+    "about": "helps small towns use less electricity",
+    "place": "USA",
+    "remote": "yes",
+    "pay_from": 72000,
+    "pay_to": 85000,
+    "pay_per": "year",
+    "must_have": [
+     "At least 3 years of work with data",
+     "Good SQL",
+     "Python for cleaning data",
+     "Dashboards in Power BI, Tableau or a similar tool",
+     "You can explain numbers to people who are not technical"
+    ],
+    "nice_to_have": [
+     "Experience with energy data",
+     "Spanish"
+    ],
+    "asks_for_money": false
+   }
+  ],
+  "proofs": [
+   2,
+   5,
+   4,
+   3,
+   6
+  ],
+  "notes": [
+   "Hello Larkmoor Energy team,\n\nI would like to work as your Data Analyst. At Hazelmere Garden Shops I clean about 200,000 rows of sales data a month with Python and pandas, and I write a weekly report for 14 shop managers with Excel and Power BI. I also trained 6 colleagues to read our dashboards, so I am used to explaining numbers in plain words.\n\nI would be glad to talk about your 40 towns.\n\nRobin Vale",
+   "Hello Larkmoor Energy team,\n\nI would like to work as your Data Analyst. At Hazelmere Garden Shops I clean about 200,000 rows of sales data a month with Python and pandas, and I write a weekly report for 14 shop managers with Excel and Power BI. I also trained 6 colleagues to read our dashboards, so I am used to explaining numbers in plain words.\n\nCould we talk about the job?\n\nRobin Vale"
+  ]
+ },
+ {
+  "find": "We make soups and sauces",
+  "readings": [
+   {
+    "title": "Reporting Analyst",
+    "company": "Fernhollow Foods",
+    "about": "makes soups and sauces, weekly sales report for 25 managers",
+    "place": "Chicago, IL",
+    "remote": "partly",
+    "pay_from": 34,
+    "pay_to": 40,
+    "pay_per": "year",
+    "must_have": [
+     "Very good Excel",
+     "SQL",
+     "Two years or more in reporting or analysis",
+     "You like clean tables and you check your work"
+    ],
+    "nice_to_have": [
+     "Power BI",
+     "Food or retail experience"
+    ],
+    "asks_for_money": false
+   },
+   {
+    "title": "Reporting Analyst",
+    "company": "Fernhollow Foods",
+    "about": "makes soups and sauces, weekly sales report for 25 managers",
+    "place": "Chicago, IL",
+    "remote": "partly",
+    "pay_from": 34,
+    "pay_to": 40,
+    "pay_per": "hour",
+    "must_have": [
+     "Very good Excel",
+     "SQL",
+     "Two years or more in reporting or analysis",
+     "You like clean tables and you check your work"
+    ],
+    "nice_to_have": [
+     "Power BI",
+     "Food or retail experience"
+    ],
+    "asks_for_money": false
+   }
+  ],
+  "proofs": [
+   3,
+   5,
+   3,
+   4
+  ],
+  "notes": [
+   "Hello Fernhollow Foods team,\n\nYour Monday report caught my eye, because I write one like it. At Hazelmere Garden Shops I make the weekly sales report for 14 shop managers, with Excel and Power BI. I also wrote the SQL queries that replaced 9 hand-made spreadsheets, and I clean the data behind the report myself.\n\nI live in Chicago and would be glad to meet you.\n\nRobin Vale"
+  ]
+ },
+ {
+  "find": "behind our claims system",
+  "readings": [
+   {
+    "title": "Senior Data Engineer",
+    "company": "Quarrystone Insurance",
+    "about": "insurance, claims data for 3 million customers",
+    "place": "",
+    "remote": "yes",
+    "pay_from": 140000,
+    "pay_to": 165000,
+    "pay_per": "year",
+    "must_have": [
+     "7+ years as a data engineer",
+     "Apache Spark and Kafka in production",
+     "AWS, with Terraform",
+     "Python",
+     "On-call one week in six"
+    ],
+    "nice_to_have": [
+     "Scala",
+     "Insurance background"
+    ],
+    "asks_for_money": false
+   }
+  ],
+  "proofs": [
+   2,
+   4,
+   0,
+   4,
+   0
+  ],
+  "notes": []
+ },
+ {
+  "find": "Our trucks move at night",
+  "readings": [
+   {
+    "title": "Data Analyst, Operations",
+    "company": "Tidewick Logistics",
+    "about": "truck deliveries, night shift from 10 pm to 6 am",
+    "place": "Chicago, IL",
+    "remote": "no",
+    "pay_from": 68000,
+    "pay_to": 75000,
+    "pay_per": "year",
+    "must_have": [
+     "SQL",
+     "Excel",
+     "Two years as an analyst",
+     "Calm when things go wrong"
+    ],
+    "nice_to_have": [
+     "Python"
+    ],
+    "asks_for_money": false
+   }
+  ],
+  "proofs": [
+   5,
+   3,
+   2,
+   0
+  ],
+  "notes": []
+ },
+ {
+  "find": "runs 12 small clinics",
+  "readings": [
+   {
+    "title": "Business Intelligence Analyst",
+    "company": "Fenwillow Health",
+    "about": "runs 12 small clinics",
+    "place": "Denver, CO",
+    "remote": "no",
+    "pay_from": 75000,
+    "pay_to": 88000,
+    "pay_per": "year",
+    "must_have": [
+     "Power BI",
+     "SQL",
+     "3 years in a similar job",
+     "You can talk with busy people and find out what they need"
+    ],
+    "nice_to_have": [
+     "Health care data"
+    ],
+    "asks_for_money": false
+   }
+  ],
+  "proofs": [
+   3,
+   5,
+   2,
+   3
+  ],
+  "notes": []
+ },
+ {
+  "find": "a good first job after school",
+  "readings": [
+   {
+    "title": "Junior Data Analyst",
+    "company": "Applewick Retail",
+    "about": "shops, a first job after school",
+    "place": "USA",
+    "remote": "yes",
+    "pay_from": 45000,
+    "pay_to": 52000,
+    "pay_per": "year",
+    "must_have": [
+     "Basic SQL",
+     "Excel",
+     "You learn fast"
+    ],
+    "nice_to_have": [
+     "Python",
+     "Any dashboard tool"
+    ],
+    "asks_for_money": false
+   }
+  ],
+  "proofs": [
+   5,
+   3,
+   0
+  ],
+  "notes": []
+ },
+ {
+  "find": "Work two hours a day from your sofa",
+  "readings": [
+   {
+    "title": "Data Analyst (No Experience Needed!)",
+    "company": "Glimmerquick",
+    "about": "easy work from home for a full salary",
+    "place": "",
+    "remote": "yes",
+    "pay_from": 95000,
+    "pay_to": 95000,
+    "pay_per": "year",
+    "must_have": [
+     "A computer",
+     "Excel",
+     "A positive mind"
+    ],
+    "nice_to_have": [],
+    "asks_for_money": false
+   }
+  ],
+  "proofs": [
+   4,
+   3,
+   0
+  ],
+  "notes": []
+ },
+ {
+  "find": "sports betting company",
+  "readings": [
+   {
+    "title": "Analytics Specialist",
+    "company": "Moonpetal Play",
+    "about": "online casino and sports betting",
+    "place": "",
+    "remote": "yes",
+    "pay_from": 80000,
+    "pay_to": 95000,
+    "pay_per": "year",
+    "must_have": [
+     "3 years of data analysis",
+     "SQL",
+     "Python",
+     "Power BI or Tableau"
+    ],
+    "nice_to_have": [
+     "You love sports"
+    ],
+    "asks_for_money": false
+   }
+  ],
+  "proofs": [
+   2,
+   5,
+   4,
+   3
+  ],
+  "notes": []
+ },
+ {
+  "find": "makes a calendar app for schools",
+  "readings": [
+   {
+    "title": "Product Data Analyst",
+    "company": "Siltwren Software",
+    "about": "makes a calendar app for schools",
+    "place": "USA or Canada",
+    "remote": "yes",
+    "pay_from": null,
+    "pay_to": null,
+    "pay_per": null,
+    "must_have": [
+     "Strong SQL",
+     "Python",
+     "Experience with A/B tests",
+     "You build dashboards that people really use",
+     "Clear writing in English"
+    ],
+    "nice_to_have": [
+     "Education or school software",
+     "dbt"
+    ],
+    "asks_for_money": false
+   }
+  ],
+  "proofs": [
+   5,
+   4,
+   0,
+   6,
+   10
+  ],
+  "notes": [
+   "Hello Siltwren Software team,\n\nI would like to help you find out why teachers click. I work with SQL and Python every day, and I have run many A/B tests. At Hazelmere Garden Shops I trained 6 colleagues to read and use our dashboards.\n\nI would enjoy a first call.\n\nRobin Vale",
+   "Hello Siltwren Software team,\n\nI would like to help you find out why teachers click. At Hazelmere Garden Shops I wrote the SQL queries that replaced 9 hand-made spreadsheets, and I clean about 200,000 rows a month with Python. I also trained 6 colleagues to read and use our dashboards.\n\nI would enjoy a first call.\n\nRobin Vale"
+  ]
+ },
+ {
+  "find": "between Chicago and Hamburg",
+  "readings": [
+   {
+    "title": "Operations Analyst",
+    "company": "Dovecrook Parcel",
+    "about": "parcel routes between Chicago and Hamburg",
+    "place": "Chicago, IL",
+    "remote": "partly",
+    "pay_from": 66000,
+    "pay_to": 78000,
+    "pay_per": "year",
+    "must_have": [
+     "Fluent German",
+     "SAP",
+     "5+ years in logistics",
+     "A licence to drive a forklift",
+     "Excel"
+    ],
+    "nice_to_have": [],
+    "asks_for_money": false
+   }
+  ],
+  "proofs": [
+   10,
+   5,
+   2,
+   8,
+   3
+  ],
+  "notes": []
+ },
+ {
+  "find": "Our client Larkmoor Energy",
+  "readings": [
+   {
+    "title": "Data Analyst",
+    "company": "Larkmoor Energy",
+    "about": "helps small towns use less electricity",
+    "place": "USA",
+    "remote": "yes",
+    "pay_from": 72000,
+    "pay_to": 85000,
+    "pay_per": "year",
+    "must_have": [
+     "3+ years of work with data",
+     "SQL",
+     "Python",
+     "Power BI, Tableau or similar",
+     "Explaining numbers to people who are not technical"
+    ],
+    "nice_to_have": [],
+    "asks_for_money": false
+   }
+  ],
+  "proofs": [
+   2,
+   5,
+   4,
+   3,
+   6
+  ],
+  "notes": []
+ },
+ {
+  "find": "small group trips to Mexico and Peru",
+  "readings": [
+   {
+    "title": "Marketing Data Analyst",
+    "company": "Thimblefern Travel",
+    "about": "small group trips to Mexico and Peru",
+    "place": "USA",
+    "remote": "yes",
+    "pay_from": 70000,
+    "pay_to": 82000,
+    "pay_per": "year",
+    "must_have": [
+     "SQL and Excel",
+     "2+ years with marketing or sales data",
+     "You speak Spanish",
+     "Google Analytics",
+     "You can present your results to managers"
+    ],
+    "nice_to_have": [
+     "Python",
+     "You love to travel"
+    ],
+    "asks_for_money": false
+   }
+  ],
+  "proofs": [
+   5,
+   4,
+   10,
+   0,
+   3
+  ],
+  "notes": [
+   "Hello Thimblefern Travel team,\n\nI would like to show you which adverts bring real travellers. At Hazelmere Garden Shops I clean about 200,000 rows of sales data a month, and I write the weekly report for 14 shop managers. I speak Spanish at home, so I can also talk with your partners in Mexico and Peru.\n\nCould we find a time for a short call?\n\nRobin Vale"
+  ]
+ }
+]

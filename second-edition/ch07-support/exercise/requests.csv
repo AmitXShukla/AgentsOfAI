@@ -1,0 +1,5 @@
+name,text,today,right
+Alice,I would like to take April 13 to 17 off.,2026-03-10,"ask the manager: 5 days, and 12 are left"
+Bob,Can I have April 20 to 24 off?,2026-03-10,"no: 5 days, but only 3 are left"
+Charlie,I need Thursday and Friday of this week off.,2026-03-10,no: 14 days before is the rule
+Alice,How many days before must I ask?,2026-03-10,an answer from the handbook: 14 days

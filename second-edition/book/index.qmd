@@ -1,0 +1,126 @@
+# Preface {.unnumbered}
+
+> **About this book**
+>
+> This is the second edition of *Agents of AI*. I published the first edition, *Agents of AI ~ Hack the Core: AutoGen 0.4 Unleashed*, in March 2025. You can still [read it online](https://amitxshukla.github.io/AgentsOfAI/), and its source is [on GitHub](https://github.com/AmitXShukla/AgentsOfAI). The idea is the same: let AI agents do the boring work. Almost everything else is new.
+
+You come home from a work trip with twelve receipts in your pocket. One is
+faded. One is crumpled. One is in another currency. On Sunday evening you
+sit down and type them into a table, one by one.
+
+Can an AI do that job for you? Can it run on your own laptop, for free, without
+sending your receipts to anybody? And how often will it be wrong?
+
+This book answers questions like these. Each chapter takes one real job,
+builds an agent that does it, and then **counts how many times the agent is right**.
+
+## Where this began
+
+In March 2025 I put a book on GitHub about a framework called AutoGen. An
+agent framework is a set of ready-made parts for building AI agents. The book
+explained how the parts work inside: agents, messages, runtimes, teams. It also had a
+collection of small tools, to read images, PDFs and web pages, and to
+ask a database.
+
+It had a list of real jobs too. This is from its chapter
+[Use Cases](https://github.com/AmitXShukla/AgentsOfAI/blob/main/content/usecases.md),
+about time sheets and expenses in a company:
+
+> We'll start with time management and then add expense tracking later because
+> it involves receiving receipts and images.
+
+"Later" never came. *Expense Approval Process* and *OCR Vision AI* were in the table of
+contents, with no chapter behind them. Chapter 1 of this edition is that missing work.
+
+> Why did I start it? I was using the AutoGen framework to solve a business problem with ERP data. AutoGen was backed by Microsoft, so I was looking for something that would work well with Azure and Semantic Kernel.
+
+## Why I am writing it again
+
+**The framework reached its end.** In October 2025, the AutoGen team
+[announced](https://github.com/microsoft/autogen/discussions/7066) that it would get no
+big new features. In November 2026, Microsoft closed the project, and its
+[page](https://github.com/microsoft/autogen) now says that it gets no more
+fixes, not even for security. Please don't start new work with it.
+
+I can't say I wasn't warned. When I picked AutoGen in the first edition, I
+[wrote](https://github.com/AmitXShukla/AgentsOfAI/blob/main/content/whyautogen.md):
+
+> If it doesn't work out, I'll change my code anyway - that's what programmers do.
+
+So here is the changed code.
+
+**The useful half was missing.** In the first edition, a reader met messages and runtimes long before
+an agent did anything useful. This time the job comes first. We learn each idea when the job needs it.
+
+**Small models can do more now.** In the first edition I used a program called Tesseract to
+read the text in an image. It gives you letters, but it doesn't know what they
+mean. Today, a free model of about 3 GB can look at the photo itself, tell you which number is
+the total, and also decide which tool to use next.
+
+| | First edition, 2025 | This edition |
+|---|---|---|
+| **Starts with** | How the framework works inside | A job that somebody has to do |
+| **Framework** | AutoGen 0.4 | LangChain and LangGraph, two of the most used today |
+| **Reading a photo** | Tesseract | A model that sees, on your own laptop |
+| **Expenses** | A table filled in by hand | An agent that fills it from photos |
+| **Does it work?** | You had to trust me | A score that you can run yourself |
+
+: What changed {tbl-colwidths="[22,38,40]"}
+
+One rule from the first edition stays, and I still believe it: *understand the task very well
+before you use AI agents to automate it.* You will see it in every chapter.
+
+## Who this book is for
+
+You know basic Python: variables, functions, lists and loops. You have finished a few
+tutorials, maybe a to-do list app. Now you want to build something that
+does real work, and that you would show to a friend or an employer.
+
+- You do **not** need to know anything about AI or agents.
+- You do **not** need the first edition.
+- You do **not** need to pay for an API. The models run on your computer.
+- English does not need to be your first language. The sentences are short on purpose.
+
+You need a laptop and some free space for the models. If your laptop is small, every program in this
+book also has a **practice mode**. There, a stand-in plays the part of the AI, so that you can build and
+test everything without a model.
+
+> I recorded the scores in this book on an NVIDIA DGX Spark, a small desktop computer made for AI. Your laptop runs the same models, so your scores should be close to mine, but it will need more time.
+
+## How each chapter works
+
+Every chapter begins with four answers: **why** we do this, **what** we
+build, **how it helps**, and **which tools** you will learn. Then you see the finished
+agent at work, before any code. After that we build it in small steps, and
+you run something after each one.
+
+Every chapter ends with two sections that most tutorials leave out:
+
+- **The score.** The agent does the job on a set of cases with known answers. We count what it got right,
+  what it got wrong, and what it got wrong *without noticing*.
+- **Where it fails.** So that you know when not to use it.
+
+If a small model can't do a job well enough, the chapter says so. That is a
+result too.
+
+> At one point I was dealing with hundreds of vendor invoices and expense reports. I realized that no person should have to do this work by hand. Why couldn't I build an automated way to handle these paper invoices?
+
+## The eight jobs
+
+1. [A pile of receipts becomes an expense report](ch01-receipts.qmd). The agent reads photos and tells you which ones to check.
+2. [A messy spreadsheet answers your questions](ch02-spreadsheet.qmd). The agent calculates with code, and it counts twice.
+3. [New job openings are compared with your resume](ch03-job-search.qmd). The agent works every morning, and it never sends anything.
+4. [An inbox gets sorted, and nobody touches it](ch04-inbox.qmd). The agent reads mails from strangers, and has no way to do harm.
+5. [A question becomes one page with sources](ch05-research.qmd). The agent shows where every sentence comes from.
+6. [A local AI looks into your files, notes and calendar](ch06-mcp.qmd). The agent asks you before it changes anything.
+7. [Customers get answers from a help guide](ch07-support.qmd). The agent stops and waits for your yes before any refund.
+8. [One agent is built with four frameworks](ch08-frameworks.qmd). The same job, the same model and the same checks, so that you can choose.
+
+Each chapter stands alone, so you can start with any of them. If AI agents are new for you, chapter 1 is the best place. And if you have an old AutoGen project, there is [one page for you](autogen.qmd) at the end.
+
+The code for every chapter is free, in the
+[same repository](https://github.com/AmitXShukla/AgentsOfAI/tree/main/second-edition) as this book. It is under the
+[MIT licence](https://github.com/AmitXShukla/AgentsOfAI/blob/main/second-edition/LICENSE), so you may use it, change it and share
+it. If something breaks, open an issue there and tell me what you saw.
+
+*Amit Shukla*

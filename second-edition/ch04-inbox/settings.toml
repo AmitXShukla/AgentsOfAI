@@ -1,0 +1,19 @@
+# How your inbox works. Copy this file to my_settings.toml and change it.
+
+request = "I have ten minutes. What can't wait? The trade fair can wait until next week."
+
+owner = "Ines Calloway"
+address = "ines@callowayframes.example"
+
+known = [                           # people and companies that you trust, with their real addresses
+    "Petra Hollins <petra@tanneryard.example>",
+    "Jonas Reedy <jonas@reedytax.example>",
+    "Brindle Glass <accounts@brindleglass.example>",
+    "Garage Pellow <service@garagepellow.example>",
+    "Wilma Oakes <wilma@oakespottery.example>",
+]
+soon = 2                            # a mail with a date in the next 2 days can't be put off
+
+inbox = "inbox"                     # the folder with the copies of your mails
+page = "inbox.html"                 # what you read
+today = 2026-03-10                  # only for the sample. Delete this line for your own mail

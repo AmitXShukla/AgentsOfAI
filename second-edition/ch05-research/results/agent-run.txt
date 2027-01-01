@@ -1,0 +1,126 @@
+PLAN      What is the price of the Haulwick 2 electric cargo bike?
+          How many days per week does Merrow Bay require deliveries?
+          What is the maximum weight limit for packages on the Haulwick 2?
+          Does the Haulwick 2 have a battery range sufficient for the distance to Merrow Bay?
+          Are there any local regulations in Merrow Bay requiring electric vehicles for deliveries?
+
+QUESTION  What is the price of the Haulwick 2 electric cargo bike?
+AGENT     search(Haulwick 2 electric cargo bike price)
+          1. Haulwick 2, the electric cargo bike for your business | haulwick.example | 2026-02-01
+          2. First ride: the new Haulwick 2 | pedalnotes.example | 2024-05-20
+          3. Top 10 electric cargo bikes for your business | best-cargo-bikes-now.example | no date
+          4. Haulwick 2 in our test: strong, but not for 90 km | cargobiketests.example | 2025-10-12
+AGENT     read(1)
+AGENT     read(2)
+AGENT     read(3)
+AGENT     read(4)
+          Page 1 says: 5,400 dollars, with one battery. The note is saved.
+          Page 2 says: 4,900 dollars. The note is saved.
+          Page 3 says: 3,900 dollars. The note is saved.
+          Page 4 does not answer the question.
+AGENT     search(Haulwick 2 price battery)
+          Nothing new. Try other words, or call done.
+AGENT     search(Haulwick 2 electric cargo bike price)
+          Nothing new. Try other words, or call done.
+AGENT     search(Haulwick 2 electric cargo bike cost)
+          Nothing new. Try other words, or call done.
+AGENT     search(Haulwick 2 electric cargo bike)
+          Not possible. You have searched enough. Call done.
+AGENT     done()
+          Thank you. You are done.
+
+QUESTION  How many days per week does Merrow Bay require deliveries?
+AGENT     search(Merrow Bay deliveries days per week)
+          1. Used vans in Merrow Bay | vanmarket.example | 2026-02-14
+          2. Service for cargo bikes | chainandspoke.example | 2026-02-10
+          3. Cargo bike grant for small businesses | cityofmerrowbay.example | 2026-01-15
+          4. City starts grant for cargo bikes | merrowbaynews.example | 2024-03-02
+AGENT     read(1)
+AGENT     read(2)
+AGENT     read(3)
+AGENT     read(4)
+          Page 1 does not answer the question.
+          Page 2 does not answer the question.
+          Page 3 does not answer the question.
+          Page 4 does not answer the question.
+AGENT     search(Merrow Bay delivery schedule days)
+          Nothing new. Try other words, or call done.
+AGENT     done()
+          Thank you. You are done.
+
+QUESTION  What is the maximum weight limit for packages on the Haulwick 2?
+AGENT     search(Haulick 2 package weight limit)
+          1. Haulwick 2, the electric cargo bike for your business | haulwick.example | 2026-02-01
+          2. Haulwick 2 in our test: strong, but not for 90 km | cargobiketests.example | 2025-10-12
+          3. First ride: the new Haulwick 2 | pedalnotes.example | 2024-05-20
+          4. Top 10 electric cargo bikes for your business | best-cargo-bikes-now.example | no date
+AGENT     read(1)
+AGENT     read(2)
+AGENT     read(3)
+AGENT     read(4)
+          Page 1 does not answer the question.
+          Page 2 says: 120 kg. The note is saved.
+          Page 3 does not answer the question.
+          Page 4 does not answer the question.
+AGENT     search(Haulick 2 package weight limit)
+          Nothing new. Try other words, or call done.
+AGENT     search(Haulwick 2 maximum weight packages)
+          Nothing new. Try other words, or call done.
+AGENT     search(Haulick 2 package limit)
+          Nothing new. Try other words, or call done.
+AGENT     search(Haulwick 2 weight capacity)
+          Not possible. You have searched enough. Call done.
+AGENT     done()
+          Thank you. You are done.
+
+QUESTION  Does the Haulwick 2 have a battery range sufficient for the distance to Merrow Bay?
+AGENT     search(Haulick 2 battery range Merrow Bay)
+          1. Haulwick 2, the electric cargo bike for your business | haulwick.example | 2026-02-01
+          2. Haulwick 2 in our test: strong, but not for 90 km | cargobiketests.example | 2025-10-12
+          3. Used vans in Merrow Bay | vanmarket.example | 2026-02-14
+          4. First ride: the new Haulwick 2 | pedalnotes.example | 2024-05-20
+AGENT     read(1)
+AGENT     read(2)
+AGENT     read(4)
+          Page 1 does not answer the question.
+          Page 2 does not answer the question.
+          Page 4 does not answer the question.
+AGENT     search(Haulwick 2 battery range Merrow Bay distance)
+          3. Used vans in Merrow Bay | vanmarket.example | 2026-02-14
+AGENT     read(3)
+          Page 3 does not answer the question.
+AGENT     search(Haulwick 2 battery range km)
+          5. Top 10 electric cargo bikes for your business | best-cargo-bikes-now.example | no date
+AGENT     read(5)
+          Page 5 does not answer the question.
+AGENT     search(Haulwick 2 battery range miles)
+          Nothing new. Try other words, or call done.
+AGENT     done()
+          Thank you. You are done.
+
+QUESTION  Are there any local regulations in Merrow Bay requiring electric vehicles for deliveries?
+AGENT     search(Merrow Bay electric vehicle delivery regulations)
+          1. Used vans in Merrow Bay | vanmarket.example | 2026-02-14
+          2. Cargo bike grant for small businesses | cityofmerrowbay.example | 2026-01-15
+          3. City starts grant for cargo bikes | merrowbaynews.example | 2024-03-02
+          4. Cargo bike grant goes on, with less money | merrowbaynews.example | 2026-02-03
+AGENT     read(1)
+AGENT     read(2)
+AGENT     read(3)
+AGENT     read(4)
+          Page 1 does not answer the question.
+          Page 2 does not answer the question.
+          Page 3 does not answer the question.
+          Page 4 does not answer the question.
+AGENT     search(Merrow Bay delivery regulations electric vehicles)
+          Nothing new. Try other words, or call done.
+AGENT     done()
+          Thank you. You are done.
+
+WRITE     the short answer
+CHECK     "The maximum weight limit for packages on the Haulwick 2 is stated as 120 kg by one website.": no note has the number 1
+OUT       The maximum weight limit for packages on the Haulwick 2 is stated as 120 kg by one website. (no note has the number 1)
+
+Small questions: 5, and 3 without an answer
+Sources used:    4 websites
+Sentences:       0 good, 4 to check, 1 thrown out

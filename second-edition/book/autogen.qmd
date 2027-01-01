@@ -1,0 +1,58 @@
+# If you come from AutoGen {#sec-autogen}
+
+You have an AutoGen project, maybe from the first edition of this book. Microsoft closed AutoGen in November 2026. It still runs, but it gets [no more fixes](https://github.com/microsoft/autogen), not even for security. This page is the short way out.
+
+## First, make the old project safe
+
+1. **Lock the versions** that work today, such as `autogen-agentchat==0.7.5`.
+2. **Keep strangers out.** Don't leave it open to the internet, and don't let it read mails or web pages with tools that can do harm. @sec-inbox shows why.
+3. **Write down ten cases with the right answers.** You need them to see if the new version is as good as the old one. Every chapter of this book has a `score.py` that you can copy.
+
+## The same idea, with another name
+
+| In AutoGen | In this book | Where |
+|------------|--------------|-------|
+| `AssistantAgent` | `create_agent` from LangChain | @sec-receipts |
+| `OpenAIChatCompletionClient` | `ChatOllama`, for a local model | @sec-receipts |
+| `FunctionTool` | A normal Python function with a text in triple quotes | @sec-receipts |
+| `output_content_type` | A form with Pydantic, and a check | @sec-receipts |
+| `RoundRobinGroupChat`, two agents that talk | Often one agent and a check in Python | @sec-research |
+| `GraphFlow` | A path with LangGraph | @sec-support |
+| `UserProxyAgent` | `interrupt`, a stop that waits for you | @sec-support |
+| `MaxMessageTermination` | `ModelCallLimitMiddleware` | @sec-receipts |
+| `McpWorkbench` | `MCPAdapter` | @sec-mcp |
+
+: From AutoGen to this book {tbl-colwidths="[36,44,20]"}
+
+## One small example
+
+This was an agent in AutoGen 0.4:
+
+```python
+agent = AssistantAgent("helper", model_client=client, tools=[find_order], system_message="You help customers.")
+result = await agent.run(task="Where is order 1042?")
+```
+
+And this is the same agent now:
+
+```{.python .same-agent}
+from langchain.agents import create_agent
+from langchain_ollama import ChatOllama
+
+model = ChatOllama(model="qwen3.5:4b-q4_K_M", temperature=0, reasoning=False)
+agent = create_agent(model, tools=[find_order], system_prompt="You help customers.")
+result = agent.invoke({"messages": [{"role": "user", "content": "Where is order 1042?"}]})
+print(result["messages"][-1].text)
+```
+
+Three things are different, and they are easy to miss:
+
+- **The loop.** An `AssistantAgent` uses its tools once and stops, unless you change `max_tool_iterations`. `create_agent` goes on until the model has no more questions. So set a limit.
+- **The memory.** An `AssistantAgent` remembers your last question. `create_agent` begins fresh each time, unless you give it a memory, as in @sec-support.
+- **No `await`.** You can use it, but you don't have to.
+
+## Or stay with Microsoft
+
+The official way is the [Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/migration-guide/from-autogen). Microsoft has a guide that goes from AutoGen to there, step by step. It is the shorter way if your company works with Azure or .NET. This book doesn't use it, because it is about small jobs with free models on your own laptop.
+
+If you are free to choose, @sec-frameworks compares four other frameworks on the same job.

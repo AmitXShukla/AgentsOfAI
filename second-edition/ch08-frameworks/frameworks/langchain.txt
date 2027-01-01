@@ -1,0 +1,6 @@
+# Locked on 28 December 2026. Only for measure.py, which compares the size of the frameworks.
+langchain==1.7.1
+langgraph==1.3.6
+langchain-core==1.9.7
+langchain-openai==1.8.11
+openai==3.76.1

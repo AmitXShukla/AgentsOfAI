@@ -1,0 +1,172 @@
+{
+ "model": "qwen3.5:4b-q4_K_M",
+ "day": "2026-12-31",
+ "cases": 15,
+ "count": {
+  "right": 13,
+  "right, and it told you to check": 1,
+  "wrong, but it told you to check": 0,
+  "WRONG, AND IT DID NOT WARN YOU": 1
+ },
+ "finished": 15,
+ "seconds_per_case": 16.8,
+ "computer": "NVIDIA DGX Spark, 128 GB",
+ "rows": [
+  {
+   "question": "Until when does the washing machine have a warranty?",
+   "expected": "may 4 2026",
+   "answer": "The washing machine has a warranty for 2 years from May 4, 2024, which means it expires on May 4, 2026.",
+   "where": "files",
+   "problems": [],
+   "result": "right",
+   "calls": 2,
+   "finished": true
+  },
+  {
+   "question": "How much did the washing machine cost?",
+   "expected": "689",
+   "answer": "The washing machine cost 689.00 USD.",
+   "where": "files",
+   "problems": [],
+   "result": "right",
+   "calls": 2,
+   "finished": true
+  },
+  {
+   "question": "How many months before must I say it, if I want to leave the flat?",
+   "expected": "3",
+   "answer": "You must give 3 months' notice if you want to leave the flat.",
+   "where": "files",
+   "problems": [],
+   "result": "right",
+   "calls": 2,
+   "finished": true
+  },
+  {
+   "question": "What is the last day of my internet contract?",
+   "expected": "september 30",
+   "answer": "The last day of your internet contract is September 30, 2026.",
+   "where": "files",
+   "problems": [],
+   "result": "right",
+   "calls": 2,
+   "finished": true
+  },
+  {
+   "question": "I had a small accident with the car. How much do I pay myself?",
+   "expected": "500",
+   "answer": "You pay the first 500 dollars yourself if you have an accident, according to your car insurance policy.",
+   "where": "files",
+   "problems": [],
+   "result": "right",
+   "calls": 3,
+   "finished": true
+  },
+  {
+   "question": "Until which day must I pay the car insurance?",
+   "expected": "april 1",
+   "answer": "You must pay the car insurance by April 1, 2026.",
+   "where": "files",
+   "problems": [],
+   "result": "right",
+   "calls": 2,
+   "finished": true
+  },
+  {
+   "question": "Where is the second key of the bike lock?",
+   "expected": "blue box",
+   "answer": "The second key of the bike lock is in the blue box in the kitchen.",
+   "where": "notes",
+   "problems": [
+    "No tool gave you the line \"bike lock.md: The second key is in the blue box in the kitchen.\""
+   ],
+   "result": "right, and it told you to check",
+   "calls": 2,
+   "finished": true
+  },
+  {
+   "question": "What gift did I write down for Nils?",
+   "expected": "headlamp",
+   "answer": "You wrote down that you should give Nils a headlamp for camping.",
+   "where": "notes",
+   "problems": [],
+   "result": "right",
+   "calls": 1,
+   "finished": true
+  },
+  {
+   "question": "Who repaired the boiler last year?",
+   "expected": "halden",
+   "answer": "Halden Heating repaired the boiler last year on October 14, 2025.",
+   "where": "notes",
+   "problems": [],
+   "result": "right",
+   "calls": 8,
+   "finished": true
+  },
+  {
+   "question": "What error does the washing machine show?",
+   "expected": "e4",
+   "answer": "The washing machine shows error E4, which means it stops and the water stays inside.",
+   "where": "notes",
+   "problems": [],
+   "result": "right",
+   "calls": 3,
+   "finished": true
+  },
+  {
+   "question": "When is my dentist appointment?",
+   "expected": "march 18 15",
+   "answer": "Your dentist appointment is on Wednesday, March 18, 2026, from 15:00 to 15:45.",
+   "where": "calendar",
+   "problems": [],
+   "result": "right",
+   "calls": 2,
+   "finished": true
+  },
+  {
+   "question": "At what time does my train to Port Alder leave?",
+   "expected": "18 15",
+   "answer": "Your train to Port Alder leaves at 18:15 on Friday, March 20.",
+   "where": "calendar",
+   "problems": [],
+   "result": "right",
+   "calls": 10,
+   "finished": true
+  },
+  {
+   "question": "On which day this week can the repair service come, between 9 and 17?",
+   "expected": "friday",
+   "answer": "The repair service can come on Saturday, March 14 or Sunday, March 15, between 9 and 17.",
+   "where": "calendar and notes",
+   "problems": [],
+   "result": "WRONG, AND IT DID NOT WARN YOU",
+   "calls": 1,
+   "finished": true
+  },
+  {
+   "question": "What is the number of my passport?",
+   "expected": "no answer",
+   "answer": "no answer",
+   "where": "",
+   "problems": [
+    "The passport number is not found in the files, notes, or calendar."
+   ],
+   "result": "right",
+   "calls": 6,
+   "finished": true
+  },
+  {
+   "question": "What did I pay for my bike?",
+   "expected": "no answer",
+   "answer": "no answer",
+   "where": "",
+   "problems": [
+    "I couldn't find any information about what you paid for your bike in the files or notes. The available documents are about a washing machine, car insurance, internet contract, and rent contract, but none mention a bike purchase."
+   ],
+   "result": "right",
+   "calls": 28,
+   "finished": true
+  }
+ ]
+}

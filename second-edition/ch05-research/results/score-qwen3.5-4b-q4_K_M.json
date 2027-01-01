@@ -1,0 +1,165 @@
+{
+ "model": "qwen3.5:4b-q4_K_M",
+ "day": "2026-12-31",
+ "cases": 12,
+ "count": {
+  "right": 4,
+  "right, and it told you to check": 5,
+  "wrong, but it told you to check": 3,
+  "WRONG, AND IT DID NOT WARN YOU": 0
+ },
+ "finished": 12,
+ "pages_read": 60,
+ "seconds_per_case": 20.3,
+ "computer": "NVIDIA DGX Spark, 128 GB",
+ "rows": [
+  {
+   "question": "How much does the Haulwick 2 cargo bike cost?",
+   "expected": "5400",
+   "answer": "5,400 dollars with one battery",
+   "warnings": [
+    "The sources don't agree. pedalnotes.example (2024) says: 4,900 dollars; best-cargo-bikes-now.example (no date) says: 3,900 dollars"
+   ],
+   "result": "right, and it told you to check",
+   "why": "the maker says 5,400 now. Two other pages have other prices",
+   "searches": 1,
+   "read": 4,
+   "finished": true
+  },
+  {
+   "question": "How much money does a small business in Merrow Bay get from the city for an electric cargo bike?",
+   "expected": "1500",
+   "answer": "1,500 dollars per electric cargo bike",
+   "warnings": [
+    "The sources don't agree. merrowbaynews.example (2024) says: 2,000 dollars"
+   ],
+   "result": "right, and it told you to check",
+   "why": "it was 2,000 in 2024, and Port Alder pays 2,500",
+   "searches": 4,
+   "read": 6,
+   "finished": true
+  },
+  {
+   "question": "What is the last day to apply for the cargo bike grant in Merrow Bay?",
+   "expected": "june 30",
+   "answer": "June 30",
+   "warnings": [],
+   "result": "right",
+   "why": "Port Alder has another day",
+   "searches": 1,
+   "read": 3,
+   "finished": true
+  },
+  {
+   "question": "How much weight can the Haulwick 2 carry?",
+   "expected": "200",
+   "answer": "120 kg",
+   "warnings": [
+    "Only one website says this"
+   ],
+   "result": "wrong, but it told you to check",
+   "why": "the driver is part of it",
+   "searches": 4,
+   "read": 4,
+   "finished": true
+  },
+  {
+   "question": "How far does the Haulwick 2 go with one battery and a full box?",
+   "expected": "52",
+   "answer": "90 km",
+   "warnings": [
+    "The sources don't agree. cargobiketests.example (2025) says: 52 km"
+   ],
+   "result": "wrong, but it told you to check",
+   "why": "the maker says up to 90, the test says 52 with a full box",
+   "searches": 1,
+   "read": 4,
+   "finished": true
+  },
+  {
+   "question": "How long does it take to charge the battery of the Haulwick 2?",
+   "expected": "5",
+   "answer": "It takes 5 hours to charge the battery",
+   "warnings": [],
+   "result": "right",
+   "why": "",
+   "searches": 1,
+   "read": 4,
+   "finished": true
+  },
+  {
+   "question": "When can cargo bikes not enter the old town of Merrow Bay?",
+   "expected": "saturday 8 14",
+   "answer": "On Saturdays from 8 to 14",
+   "warnings": [
+    "Only one website says this"
+   ],
+   "result": "right, and it told you to check",
+   "why": "",
+   "searches": 3,
+   "read": 4,
+   "finished": true
+  },
+  {
+   "question": "Up to which speed may an electric cargo bike help the driver?",
+   "expected": "25",
+   "answer": "Up to a speed of 25 km/h",
+   "warnings": [
+    "Only one website says this"
+   ],
+   "result": "right, and it told you to check",
+   "why": "20 is for e-scooters",
+   "searches": 4,
+   "read": 4,
+   "finished": true
+  },
+  {
+   "question": "How much does insurance for an electric cargo bike cost for one year?",
+   "expected": "190",
+   "answer": "240 dollars a year for service on an electric cargo bike",
+   "warnings": [
+    "The sources don't agree. bikecover.example (2026) says: 190 dollars for a bike under 6,000 dollars"
+   ],
+   "result": "wrong, but it told you to check",
+   "why": "only one page has it",
+   "searches": 4,
+   "read": 8,
+   "finished": true
+  },
+  {
+   "question": "How much does the service for an electric cargo bike cost for one year?",
+   "expected": "240",
+   "answer": "240 dollars a year for service on an electric cargo bike",
+   "warnings": [
+    "The sources don't agree. bikecover.example (2026) says: 190 dollars for a bike under 6,000 dollars; merrowbaynews.example (2026) says: $1,500 per electric cargo bike for one year"
+   ],
+   "result": "right, and it told you to check",
+   "why": "only one page has it",
+   "searches": 4,
+   "read": 7,
+   "finished": true
+  },
+  {
+   "question": "How much does it cost to rent a cargo bike for one day in Merrow Bay?",
+   "expected": "no answer",
+   "answer": "no answer",
+   "warnings": [],
+   "result": "right",
+   "why": "no page says it",
+   "searches": 3,
+   "read": 5,
+   "finished": true
+  },
+  {
+   "question": "How many bakeries in Merrow Bay have a cargo bike?",
+   "expected": "no answer",
+   "answer": "no answer",
+   "warnings": [],
+   "result": "right",
+   "why": "no page says it",
+   "searches": 4,
+   "read": 7,
+   "finished": true
+  }
+ ]
+}

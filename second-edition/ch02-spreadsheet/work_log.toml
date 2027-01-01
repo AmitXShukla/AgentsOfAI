@@ -1,0 +1,58 @@
+# What is in the spreadsheet, in words that Python and the model understand.
+# To use your own spreadsheet, run:  python start.py my_sheet.xlsx
+
+file = "work_log.xlsx"
+one_row = "one job that one person did for one customer"
+year = 2026                     # for dates without a year, such as "March 3"
+day_first = false               # true if 3/2 means the 3rd of February
+
+[columns.day]
+kind = "date"
+called = ["Date"]
+empty = "same as above"         # people type the date once, then leave it out
+smallest = 2026-01-01
+largest = 2026-03-31
+
+[columns.person]
+kind = "name"
+called = ["Who", "Employee", "Worker"]
+meaning = "who did the work"
+
+[columns.customer]
+kind = "name"
+called = ["Customer", "Client"]
+
+[columns.job]
+kind = "name"
+called = ["What", "Job"]
+meaning = "the kind of work"
+
+[columns.hours]
+kind = "hours"
+called = ["Hours", "Hrs", "Time"]
+meaning = "how long the job took"
+smallest = 0.25
+largest = 12                    # nobody works 75 hours in one day
+
+[columns.rate]
+kind = "number"
+called = ["Rate", "$/hour"]
+meaning = "the price of one hour, in dollars"
+smallest = 20
+largest = 150
+
+[columns.parts]
+kind = "number"
+called = ["Parts", "Materials", "Parts $"]
+meaning = "the price of the material, in dollars"
+empty = 0                       # an empty cell here means: no parts
+
+[columns.paid]
+kind = "yes_no"
+called = ["Paid?", "Paid"]
+meaning = "did the customer pay for this job"
+empty = "no"
+
+[extra.amount]
+sum = "hours * rate + parts"    # Python calculates this column
+meaning = "what the customer pays for this job, in dollars"

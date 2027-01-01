@@ -1,0 +1,47 @@
+QUESTION  How much should Larkfoot pay us for the work in February?
+AGENT     calculate(work=sum, column=amount, where=customer = 'Larkfoot Cafe' OR customer = 'Larkfoot Clinic' AND month = '2026-02')
+          3,907.78
+          (21 rows)
+NOT SURE  3,907.78
+HOW       sum of amount where customer = 'Larkfoot Cafe' OR customer = 'Larkfoot Clinic' AND month = '2026-02' (21 rows)
+LEFT OUT  February, row 16: hours says "half day?"
+LEFT OUT  March new, row 45: customer is empty
+CHECK     the second count says 364.98 (sum of amount where customer = 'Larkfoot Cafe' AND month = '2026-02')
+
+QUESTION  Which customer still has to pay us the most money?
+AGENT     calculate(work=largest, column=amount, where=paid = 'no', per=customer)
+          Larkfoot Clinic: 374.90
+          Larkfoot Cafe: 368
+          Tallow Lane School: 325
+          Blue Acorn Hotel: 304.90
+          Pennyhill Street Bakery: 269.50
+          Nettle & Finch Books: 269.50
+          Marrow Court Flats: 240
+          Quillby Garden: 202.25
+          Quillby Garage: 195
+          (57 rows)
+NOT SURE  Larkfoot Clinic: 374.90
+          Larkfoot Cafe: 368
+          Tallow Lane School: 325
+          Blue Acorn Hotel: 304.90
+          Pennyhill Street Bakery: 269.50
+          and 4 more
+HOW       largest of amount where paid = 'no', for each customer (57 rows)
+LEFT OUT  March new, row 26: hours says "half day?"
+LEFT OUT  March new, row 45: customer is empty
+CHECK     the second count says Tallow Lane School: 1,859.40 (sum of amount where "paid" = 'no', for each customer)
+
+QUESTION  How many hours did Bob work in March?
+AGENT     calculate(work=sum, column=hours, where=person = 'Bob' AND month = '2026-03')
+          33
+          (13 rows)
+ANSWER    33
+HOW       sum of hours where person = 'Bob' AND month = '2026-03' (13 rows)
+
+QUESTION  How much profit did we make in March?
+AGENT     calculate(work=sum, column=amount, where=month = '2026-03' AND paid = 'yes')
+          3,092.95
+          (19 rows)
+NOT SURE  3,092.95
+HOW       sum of amount where month = '2026-03' AND paid = 'yes' (19 rows)
+CHECK     the second count says 9,013.17 (sum of amount where month = '2026-03')

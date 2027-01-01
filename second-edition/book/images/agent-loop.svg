@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="The agent loop: the model asks for a tool, Python runs it, the result goes back to the model, until the work is done">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b57b07"/></marker></defs>
+<rect width="760" height="300" rx="14" fill="#fafbfe" stroke="#e4e7f6"/>
+<g fill="#eceefa" stroke="#34388f" stroke-width="2"><rect x="30" y="110" width="150" height="80" rx="12"/><rect x="290" y="110" width="180" height="80" rx="12"/><rect x="560" y="110" width="170" height="80" rx="12"/></g>
+<g fill="#34388f" font-size="19" font-weight="600" text-anchor="middle"><text x="105" y="145">You</text><text x="380" y="145">The model</text><text x="645" y="145">Your tools</text></g>
+<g fill="#1f2233" font-size="15" text-anchor="middle"><text x="105" y="170">a request</text><text x="380" y="170">decides what is next</text><text x="645" y="170">normal Python</text></g>
+<g fill="none" stroke="#b57b07" stroke-width="3" marker-end="url(#a)"><path d="M182 150H286"/><path d="M430 108C470 45 560 45 606 106"/><path d="M606 192C560 255 470 255 430 194"/><path d="M330 192C300 262 160 262 112 194"/></g>
+<g fill="#1f2233" font-size="15" text-anchor="middle"><text x="518" y="42">"please run look_again(7)"</text><text x="518" y="272">the result</text><text x="222" y="272">done: the report is ready</text></g>
+</svg>

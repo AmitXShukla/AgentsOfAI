@@ -1,0 +1,28 @@
+AGENT  read_receipts()
+       1. 2026-02-27 | Harbour Lane Books | 46.00 USD | Other | Python for people, Train stories
+       2. 2026-03-09 | LAKEFRONT CABS | 55.50 USD | Travel | Airport ride to Downtown Chicago
+       3. 2026-03-12 | THE GRANARY HOTEL | 665.66 USD | Hotel | Hotel stay
+       4. 2026-03-10 | Tin Cup Coffee | 12.46 USD | Meals | Flat white, Oat porridge
+       5. 2026-03-10 | CEDAR & SALT | 74.00 USD | Meals | Grain bowl, soup, iced tea, bread
+       6. 2026-03-10 | PAPER & PIN | 45.80 USD | Office | USB-C cable, Notebook A5, Marker set, Sticky notes, Folder
+       7. 2026-03-10 | NOODLE HARBOR | 55.04 USD | Meals | Pork dumplings, Beef noodle soup, Greens garlic, Jasmine tea
+       8. 2026-03-11 | RIVER ST PARKING | 34.44 USD | Other | Parking
+       9. 2026-03-11 | LITTLE COMET TOYS | 22.04 USD | Other | Dinosaur puzzle, age 5+
+       10. 2026-03-11 | CITYLINE TRAINS | 13.50 USD | Travel | Return ticket
+       11. 2026-03-10 | Tin Cup Coffee | 12.46 USD | Meals | Flat white, Oat porridge | PROBLEM: the parts add up to 5.96, but the total says 12.46 | looks like a copy of 4
+       12. 2026-03-12 | MAPLE GATE CAFE | 17.97 CAD | Meals | Turkey sandwich, Sparkling water
+AGENT  look_again(11)
+       11. 2026-03-10 | Tin Cup Coffee | 12.46 USD | Meals | Flat white, Oat porridge | PROBLEM: the parts add up to 5.96, but the total says 12.46 | looks like a copy of 4
+AGENT  leave_out(1, Personal purchase: books for personal use)
+AGENT  leave_out(6, Personal purchase: office supplies)
+AGENT  leave_out(9, Personal purchase: toy for personal use)
+AGENT  write_report(Chicago Trip Expense Report, 2026-03-09, 2026-03-12)
+       Receipt 1 is left out: Personal purchase: books for personal use
+       Receipt 6 is left out: Personal purchase: office supplies
+       Receipt 9 is left out: Personal purchase: toy for personal use
+       The report is written. You are done.
+
+In the report: 8 receipts, 910.60 USD and 17.97 CAD
+Please check:  1
+Left out:      3
+Saved as:      expense_report.xlsx

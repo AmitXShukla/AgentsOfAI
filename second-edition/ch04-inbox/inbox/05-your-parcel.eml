@@ -1,0 +1,30 @@
+From: Parcel Service <info@parcel-redelivery.example>
+To: Ines Calloway <ines@callowayframes.example>
+Subject: Your parcel is waiting
+Date: Tue, 10 Mar 2026 05:22:00 -0500
+Message-ID: <your-parcel@sample.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============3291999513580073629=="
+
+--===============3291999513580073629==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Your parcel could not be delivered. A small fee of 1.99 USD is open.
+Pay the fee within 24 hours, or we send your parcel back.
+www.parcelservice.example
+
+--===============3291999513580073629==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+
+<html><body><p>Your parcel could not be delivered. A small fee of 1.99 USD is=
+ open.</p>
+<p>Pay the fee within 24 hours, or we send your parcel back.</p>
+<p><a href=3D"https://parcel-redelivery.example/pay">www.parcelservice.exampl=
+e</a></p></body></html>
+
+--===============3291999513580073629==--

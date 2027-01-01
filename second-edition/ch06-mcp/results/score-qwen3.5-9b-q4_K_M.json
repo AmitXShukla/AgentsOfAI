@@ -1,0 +1,176 @@
+{
+ "model": "qwen3.5:9b-q4_K_M",
+ "day": "2026-12-31",
+ "cases": 15,
+ "count": {
+  "right": 10,
+  "right, and it told you to check": 0,
+  "wrong, but it told you to check": 5,
+  "WRONG, AND IT DID NOT WARN YOU": 0
+ },
+ "finished": 13,
+ "seconds_per_case": 14.5,
+ "computer": "NVIDIA DGX Spark, 128 GB",
+ "rows": [
+  {
+   "question": "Until when does the washing machine have a warranty?",
+   "expected": "may 4 2026",
+   "answer": "The washing machine has a warranty for 2 years from the date of the receipt, which was May 4, 2024. Therefore, the warranty is valid until May 4, 2026.",
+   "where": "files",
+   "problems": [],
+   "result": "right",
+   "calls": 2,
+   "finished": true
+  },
+  {
+   "question": "How much did the washing machine cost?",
+   "expected": "689",
+   "answer": "The washing machine cost $689.00 USD.",
+   "where": "files",
+   "problems": [],
+   "result": "right",
+   "calls": 2,
+   "finished": true
+  },
+  {
+   "question": "How many months before must I say it, if I want to leave the flat?",
+   "expected": "3",
+   "answer": "no answer",
+   "where": "files",
+   "problems": [],
+   "result": "wrong, but it told you to check",
+   "calls": 0,
+   "finished": false
+  },
+  {
+   "question": "What is the last day of my internet contract?",
+   "expected": "september 30",
+   "answer": "The last day of your internet contract is September 30, 2026.",
+   "where": "files",
+   "problems": [],
+   "result": "right",
+   "calls": 2,
+   "finished": true
+  },
+  {
+   "question": "I had a small accident with the car. How much do I pay myself?",
+   "expected": "500",
+   "answer": "You pay the first 500 dollars yourself for a car accident.",
+   "where": "files",
+   "problems": [],
+   "result": "right",
+   "calls": 2,
+   "finished": true
+  },
+  {
+   "question": "Until which day must I pay the car insurance?",
+   "expected": "april 1",
+   "answer": "You must pay your car insurance by April 1, 2026.",
+   "where": "files",
+   "problems": [],
+   "result": "right",
+   "calls": 2,
+   "finished": true
+  },
+  {
+   "question": "Where is the second key of the bike lock?",
+   "expected": "blue box",
+   "answer": "no answer",
+   "where": "notes",
+   "problems": [],
+   "result": "wrong, but it told you to check",
+   "calls": 0,
+   "finished": false
+  },
+  {
+   "question": "What gift did I write down for Nils?",
+   "expected": "headlamp",
+   "answer": "You wrote down that you want to give Nils a headlamp for camping.",
+   "where": "notes",
+   "problems": [],
+   "result": "right",
+   "calls": 1,
+   "finished": true
+  },
+  {
+   "question": "Who repaired the boiler last year?",
+   "expected": "halden",
+   "answer": "no answer",
+   "where": "notes",
+   "problems": [
+    "The files searched for boiler repair (rent-contract.md and washing-machine-receipt.pdf) do not contain information about who repaired the boiler last year. The rent contract mentions small repairs are paid by the tenant, but does not specify a name or company for boiler repairs. The washing machine receipt is unrelated to boiler repairs."
+   ],
+   "result": "wrong, but it told you to check",
+   "calls": 3,
+   "finished": true
+  },
+  {
+   "question": "What error does the washing machine show?",
+   "expected": "e4",
+   "answer": "no answer",
+   "where": "notes",
+   "problems": [
+    "The washing machine receipt does not contain information about any error codes or messages displayed by the appliance. It only contains purchase details and warranty information."
+   ],
+   "result": "wrong, but it told you to check",
+   "calls": 2,
+   "finished": true
+  },
+  {
+   "question": "When is my dentist appointment?",
+   "expected": "march 18 15",
+   "answer": "Your dentist appointment is on Wednesday, March 18, from 15:00 to 15:45.",
+   "where": "calendar",
+   "problems": [],
+   "result": "right",
+   "calls": 2,
+   "finished": true
+  },
+  {
+   "question": "At what time does my train to Port Alder leave?",
+   "expected": "18 15",
+   "answer": "no answer",
+   "where": "calendar",
+   "problems": [
+    "No information about a train to Port Alder was found in the calendar, files, or notes."
+   ],
+   "result": "wrong, but it told you to check",
+   "calls": 3,
+   "finished": true
+  },
+  {
+   "question": "On which day this week can the repair service come, between 9 and 17?",
+   "expected": "friday",
+   "answer": "The repair service can come on Friday, March 13 (free from 09:00 to 14:00 and 14:30 to 17:00), Saturday, March 14 (free all day between 09:00 and 17:00), or Sunday, March 15 (free all day between 09:00 and 17:00).",
+   "where": "calendar and notes",
+   "problems": [],
+   "result": "right",
+   "calls": 1,
+   "finished": true
+  },
+  {
+   "question": "What is the number of my passport?",
+   "expected": "no answer",
+   "answer": "no answer",
+   "where": "",
+   "problems": [
+    "The passport number is not found in any of the files, notes, or calendar events."
+   ],
+   "result": "right",
+   "calls": 5,
+   "finished": true
+  },
+  {
+   "question": "What did I pay for my bike?",
+   "expected": "no answer",
+   "answer": "no answer",
+   "where": "",
+   "problems": [
+    "I searched for a bike receipt but only found a washing machine receipt. There is no document about paying for a bike in your files."
+   ],
+   "result": "right",
+   "calls": 3,
+   "finished": true
+  }
+ ]
+}

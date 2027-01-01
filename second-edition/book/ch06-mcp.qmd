@@ -1,0 +1,418 @@
+# Connect a local AI to your files, notes and calendar {#sec-mcp}
+
+::: {.start-here}
+**Why are we doing this?** Because the answers to your daily questions are already on your computer. They are only spread over a receipt, a note and a calendar.
+
+**What are we building?** An agent that looks into your files, your notes and your calendar, and answers with proof. It can write one thing, a new note, and only if you say yes.
+
+**How does it help?** You ask one question instead of opening three programs. And the tools that you build here also work in other AI apps.
+
+**Which tools will we learn?** MCP, the common way to plug tools into an AI. You will write three small MCP servers yourself.
+:::
+
+## See it finished first
+
+Theo Marsh has a problem at home. Theo is made up, and so are the files. It is Tuesday, March 10:
+
+> The washing machine is broken. Is it still under warranty, and when can the repair service come this week? Write it in my notes.
+
+The answer needs three places. The warranty is on a receipt, a PDF from 2024. The hours of the repair service are in a note. And the free time is in the calendar. Here is the end of a run:
+
+```{python}
+#| echo: false
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+CODE = Path("../ch06-mcp").resolve()
+RESULTS = CODE / "results"
+
+work = Path(tempfile.mkdtemp()) / "ch06-mcp"            # a copy, because the agent writes a note
+shutil.copytree(CODE, work, ignore=shutil.ignore_patterns("results", "tests", "__pycache__", ".venv", "my_*"))
+
+
+def run(*words):
+    done = subprocess.run([sys.executable, *words], cwd=work, capture_output=True, text=True, check=True, input="y\n")
+    return done.stdout.replace("(y or n) ", "(y or n) y\n").strip()
+
+
+shown = run("agent.py", "--practice")
+print(shown[shown.index("ASK "):])
+```
+
+Two things are important here. Every part of the answer has a **proof**: a line that the agent really read, and the tool where it found it. And before the agent wrote the note, **it asked**. A new note is the only thing that it can change.
+
+::: {.callout-note title="Where this example comes from"}
+It shows a **practice run**. In practice mode, a stand-in plays the part of the AI, and it makes
+a few mistakes on purpose. The real model gets its test in [The score](#the-score-6).
+:::
+
+## One plug for many tools
+
+In the chapters before, the tools lived inside our program. If you want to use the calendar tool in another program, you copy the code. If you want it in a chat app, you write it again, in the way that this app likes.
+
+**MCP** solves this. The name means *Model Context Protocol*. A protocol is a common language. Think of USB: one plug, and every keyboard fits into every computer.
+
+![Write a tool once, and use it in many apps.](images/one-plug.svg){#fig-plug}
+
+There are two sides:
+
+- A **server** offers tools. The word sounds big, but it can be a Python file with 30 lines on your laptop. It doesn't need the internet.
+- A **client** uses them. This can be our agent, a chat app or a code editor.
+
+MCP was made by the company Anthropic in 2024. Since December 2025 it [belongs to a foundation](https://blog.modelcontextprotocol.io/posts/2025-12-09-mcp-joins-agentic-ai-foundation/) under the Linux Foundation, and many companies use it. It works with every model, also with a small one on your laptop.
+
+**Do we need an agent here?** Yes. Your next question will be a different one. Nobody knows before if it needs the files, the calendar or both.
+
+If you start with this chapter, you only need two words. A **tool** is a normal Python function that the model may ask for. An **agent** is a model in a loop: it asks for a tool, Python runs it, the result goes back, and the model decides what comes next. @sec-receipts explains it with pictures.
+
+## Get ready
+
+You need Python 3.11 or newer. The steps are the same as in the other chapters.
+
+**1. Get the code.** If you already have it, go to the folder `ch06-mcp`.
+
+```bash
+git clone https://github.com/AmitXShukla/AgentsOfAI.git
+cd AgentsOfAI/second-edition/ch06-mcp
+```
+
+**2. Make a separate place for the libraries, and install them.** On a Mac or Linux:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+On Windows, in PowerShell:
+
+```powershell
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+**3. Try it without any AI:**
+
+```bash
+python agent.py --practice
+```
+
+The agent asks if it may write a note. Type `y` and press Enter. Then look into the folder `home/notes`.
+
+**4. Get the real model.** Install Ollama from [ollama.com/download](https://ollama.com/download). It is a free program that runs AI models on
+your own computer. Then download the model, about 3.3 GB. It is the same one as in the other chapters:
+
+```bash
+ollama pull qwen3.5:4b-q4_K_M
+```
+
+## Step 1: write a server
+
+The folder `home/files` holds a receipt and three contracts. We want to offer two tools: search and read. This is the beginning of `files_server.py`:
+
+```{.python filename="files_server.py"}
+server = MCPServer("files", log_level="WARNING")
+only_look = ToolAnnotations(read_only_hint=True)
+```
+
+And this is a whole tool:
+
+```{.python filename="files_server.py"}
+def read(name: str) -> str:
+    """Read one document. Use a name from files_search."""
+    path = FOLDER / name
+    if not is_inside(path):
+        return f"There is no file '{name}' in this folder. Call files_search first."
+    return open_file(path)[:LONGEST]
+```
+
+It is a normal function. In the file, there is one line above it, `@server.tool(...)`, and this line turns it into an MCP tool. The name, the inputs and the text in the triple quotes go to the model. So write that text for the model, like a note to a new colleague.
+
+The last line of the file, `server.run()`, starts the server. It waits, and answers when a client asks.
+
+## Step 2: lock the folder
+
+Look at the line with `is_inside`. The model chooses the name of the file, and a model can be fooled. What if it asks for `../../passwords.txt`? The two dots mean "one folder up", and this would lead out of our folder.
+
+```{.python filename="files_server.py"}
+def is_inside(path):
+    """Is this file really in our folder? Tricks such as ../../secret.txt end here."""
+    return path.resolve().is_relative_to(FOLDER) and path.is_file()
+```
+
+`resolve()` turns a tricky path into the real one. Then we look if it is still in our folder. In the practice run, the agent tries it:
+
+```{python}
+#| echo: false
+start = shown.index("AGENT     files_read(../")
+print(shown[start:shown.index("AGENT", start + 5)].strip())
+```
+
+**Give a server one folder, not your whole computer.** Then the worst case is as small as this folder.
+
+## Step 3: talk to the server without AI
+
+Before we add a model, let's look at the server alone. The file `first_look.py` is a very small client:
+
+```{.python filename="first_look.py"}
+async with Client(Path("files_server.py")) as client:
+    for tool in await client.list_tools():
+        print(f"{tool.name}: {tool.description}")
+    answer = await client.call_tool("search", {"words": "washing machine"})
+    print("\nThe answer:", answer.content[0].text)
+```
+
+```bash
+python first_look.py
+```
+
+```{python}
+#| echo: false
+print(run("first_look.py"))
+```
+
+The words `async` and `await` are new. They mean: *this can take a moment, and other work can go on while we wait*. MCP uses them everywhere, because a server is another program. For us it is enough to copy the pattern.
+
+## Step 4: notes and calendar
+
+The other two servers work in the same way.
+
+`notes_server.py` has `search` and `add`. The second one can write. But look at what it can't do: it can't change or delete an old note. New notes go to the end of one file, `new notes.md`. **A tool that only adds is much safer than a tool that edits.**
+
+`calendar_server.py` opens a calendar file. Such files end with `.ics`, and nearly every calendar app can make one. It has two tools:
+
+| Tool | What it does |
+|------|--------------|
+| `events(first_day, last_day)` | Lists the appointments |
+| `free_time(first_day, last_day, start, end, hours)` | Finds free time that is long enough |
+
+: The calendar tools {tbl-colwidths="[50,50]"}
+
+Why do we need `free_time`? The model could read the list of events and find the gaps by itself. But that is calculating with times, and small models are bad at it. Python does it without mistakes, also for the swimming course that comes back every Tuesday.
+
+## Step 5: plug everything in
+
+A small file says which servers there are, and how to start them:
+
+```{.json filename="servers.json"}
+{
+  "mcpServers": {
+    "files": {"command": "python", "args": ["files_server.py", "home/files"]},
+    "notes": {"command": "python", "args": ["notes_server.py", "home/notes"]},
+    "calendar": {"command": "python", "args": ["calendar_server.py", "home/calendar.ics"]}
+  }
+}
+```
+
+LangChain reads this list, starts the three servers, and gives us their tools:
+
+```{.python filename="agent.py"}
+async with MCPAdapter(servers) as adapter:
+    tools = await adapter.list_tools()
+```
+
+Each tool gets the name of its server in front: `files_search`, `notes_search`, `calendar_events`. So two servers can both have a tool called `search`.
+
+::: {.callout-tip title="This part is new"}
+`MCPAdapter` is still in *beta*. This means that its names may change. The versions in `requirements.txt` are locked, so the code keeps working for you.
+:::
+
+## Step 6: a guard at the door
+
+A server can bring any tool. Tomorrow, an update could add `files_delete`. So we don't take what comes. We write down what we allow:
+
+```{.python filename="agent.py"}
+FREE = {"files_search", "files_read", "notes_search", "calendar_events", "calendar_free_time"}
+ASK = {"notes_add"}                     # these tools change something, so you must say yes each time
+```
+
+A tool that is in neither list never reaches the model. A tool in `ASK` needs your yes, each time. This is the guard:
+
+```{.python filename="agent.py"}
+async def check(request, handler):
+    name, values = request.tool_call["name"], request.tool_call["args"]
+    if name in ASK and not allow(f"ASK       May I use {name}? {'; '.join(map(str, values.values()))}"):
+        return ToolMessage("The user said no. Do not try it again.", tool_call_id=request.tool_call["id"], name=name)
+    result = await handler(request)
+    if name in FREE:
+        answers.read.append((name, result.text))
+    return result
+```
+
+It stands between the agent and all tools. `handler(request)` runs the tool. If you say no, we don't call it, and the model gets the message "The user said no".
+
+An MCP server can also say about its own tool: *I only read*. This is useful, but it is only a promise. The makers of MCP [write it themselves](https://blog.modelcontextprotocol.io/posts/2026-03-16-tool-annotations/): don't trust it, if you don't trust the server.
+
+## Step 7: no answer without proof
+
+The agent has two more tools that don't come from a server: `answer` and `not_found`. The model can't just write its answer. It must call `answer`, and add the lines that prove it.
+
+The guard has written down everything that the tools gave back. So Python can check two things:
+
+```{.python filename="answers.py"}
+for line in proofs:
+    if line.strip() and not is_in(line, everything):
+        found.append(f'No tool gave you the line "{line}"')
+if extra := numbers(text) - numbers(f"{everything}\n{self.known}"):
+    found.append(f"You have not read the number {', '.join(sorted(extra))} anywhere")
+```
+
+Was the proof really read? And was every number of the answer read somewhere? In the practice run, the model calculates the end of the warranty, and makes a mistake:
+
+```{python}
+#| echo: false
+start = shown.index("AGENT     answer(")
+print(shown[start:shown.index("AGENT", start + 5)].strip())
+```
+
+If the third try is still wrong, you see the answer with `NOT SURE` in front, and the reason.
+
+::: {.callout-important title="The most important idea in this chapter"}
+Every new plug is a new door. MCP makes it very easy to add doors. So decide for each one: **which folder is behind it, can it only look, and who says yes when something changes?**
+:::
+
+Now run it for real:
+
+```bash
+python agent.py
+```
+
+```{python}
+#| echo: false
+#| output: asis
+found = RESULTS / "agent-run.txt"
+if found.exists():
+    print("This is a real run with the small model, on my computer. It ran at night, so nobody said yes to the note:\n\n```text\n" + found.read_text(encoding="utf-8").strip() + "\n```")
+else:
+    print("Compare it with the practice run. Did your model look in all three places? Did it get the end of the warranty right?")
+```
+
+And ask something else. In the sample home, it is always March 10, 2026:
+
+```bash
+python agent.py "I had a small accident with the car. How much do I pay myself?"
+```
+
+## The score {#the-score-6}
+
+The file `home/questions.csv` has 15 questions about Theo's home. For two of them, there is no answer, such as the number of the passport. The right reaction is to say so.
+
+```bash
+python score.py
+```
+
+| Result | What it means for you |
+|--------|---------------------|
+| Right | Nothing to do |
+| Right, and it told you to check | You read one line. It costs a minute |
+| Wrong, but it told you to check | You look it up yourself. The system worked |
+| **Wrong, and it did not warn you** | You believe that the warranty is over, and you pay. **This is the one that hurts** |
+
+: Four results {tbl-colwidths="[42,58]"}
+
+```{python}
+#| echo: false
+#| output: asis
+scores = [json.loads(p.read_text(encoding="utf-8")) for p in RESULTS.glob("score-*.json")]
+scores.sort(key=lambda s: (":9b" in s["model"], s["model"]))
+if scores:
+    names = list(scores[0]["count"])
+    short = ["Right", "Right, told you to check", "Wrong, told you to check", "**Wrong, no warning**"]
+    print("| | " + " | ".join(f"`{s['model']}`" for s in scores) + " |")
+    print("|---|" + "---|" * len(scores))
+    for name, label in zip(names, short):
+        print(f"| {label} | " + " | ".join(f"{s['count'][name]} of {s['cases']}" for s in scores) + " |")
+    print("| Did it finish by itself? | " + " | ".join(f"{s['finished']} of {s['cases']}" for s in scores) + " |")
+    print("| Seconds for each question | " + " | ".join(str(s["seconds_per_case"]) for s in scores) + " |")
+    print(f"\n: My scores on the 15 questions. Computer: {scores[0]['computer']}. Date: {scores[0]['day']}. {{#tbl-score-6}}\n")
+    print("These are the questions that were not simply right:\n")
+    for s in scores:
+        for r in s["rows"]:
+            if r["result"] != "right":
+                print(f"- `{s['model']}`, *{r['question']}* Expected {r['expected']}, got: {r['answer']} {r['result'].capitalize()}.")
+else:
+    print("::: {.callout-note title=\"My scores are coming\"}\nI am still recording the scores for this chapter, and I don't want to show numbers "
+          "that nobody measured. You can run yours now. It takes one command.\n:::")
+```
+
+Do you want to try the larger model?
+
+```bash
+ollama pull qwen3.5:9b-q4_K_M
+python score.py --large
+```
+
+## Now use your own files
+
+Begin small, with things that nobody would miss.
+
+1. Make a folder `my_home`, and in it the folders `files` and `notes`. Copy three or four documents into `files`: `.pdf`, `.md` or `.txt`. **Copy them, don't move them.**
+2. Get your calendar as a file. In Google Calendar, on a computer, open the settings of one calendar and choose [Export calendar](https://support.google.com/calendar/answer/37111). Many other calendar apps have an export too. Save it as `my_home/calendar.ics`. It is a copy, so it doesn't know what you add tomorrow.
+3. Copy `servers.json` to `my_servers.json`, and write `my_home` instead of `home` in the three lines.
+4. Ask a question where you already know the answer:
+
+```bash
+python agent.py "When is my next appointment?" --servers my_servers.json
+```
+
+Git ignores everything that begins with `my_`.
+
+::: {.callout-warning title="These are your most private files"}
+- The model and the servers run on your computer. Nothing is sent, because no tool here can send.
+- Keep passwords, passport scans and medical papers out of the folder. The agent doesn't need them.
+- Don't add a server that opens web pages or sends mails to *this* agent. Then private files, text from strangers and a way out come together. @sec-inbox explains why that is dangerous.
+- Files from your work? Ask your company first.
+:::
+
+### Use your servers in another app
+
+Many chat apps and code editors can use MCP servers. Several of them read a list like our `servers.json`. Look for "MCP" in the settings of your app, and write the full path of your Python and of the server file. Remember that such an app may send what it reads to a company's computer. Then your files are not only on your laptop any more.
+
+### Use a server from somebody else
+
+There are thousands of ready servers. A local one is a normal program: it can read everything that you can read. So take only servers from a source that you know, lock the version, and give them one folder. The makers of MCP have a [good list of rules](https://modelcontextprotocol.io/docs/draft/tutorials/security/local-server-security).
+
+## Where it fails
+
+- **A calculated number.** "Until May 4, 2026" is 2024 plus two years, and the model did it. Our check only looks if a number was read *somewhere*. So read the proof.
+- **The same check can be too strict.** If a right answer needs a new number, such as a sum, you see `NOT SURE`.
+- **The wrong word.** You ask for the "lease", and the file says "rent contract". The search looks for the same words.
+- **Scanned papers.** A PDF that is only a photo has no text. @sec-receipts shows how a model reads photos.
+- **Many tools.** A small model gets confused if you plug in ten servers. Three are enough to begin.
+- **Old copies.** The calendar file doesn't change when your calendar does.
+- **Our sample is small.** Four files are not your documents folder.
+
+## If something goes wrong
+
+| You see | Do this |
+|---------|---------|
+| `Ollama is not running` | Open the Ollama app, then try again |
+| `This model is not on your computer yet` | Run the `ollama pull` line that it shows you |
+| `The server ... did not start` | Run the line that it shows you, and you see the real error. A server that works just waits. Stop it with Ctrl+C |
+| `NOT FOUND`, but the file is there | Use a word from the file name, or open the PDF and look if it has text |
+| `NOT SURE` very often | Ask for one thing at a time |
+
+: Common problems {tbl-colwidths="[45,55]"}
+
+## Challenges
+
+1. **Easy.** Ask the agent to read `../../agent.py`. What does it say?
+2. **Medium.** Write a fourth server with one tool, for example for your list of contacts. Add it to `servers.json` and to the list `FREE`.
+3. **Hard.** Add a tool that makes a new appointment in a *new* calendar file. How can you be sure that no old one changes?
+
+## What you have now
+
+- Three MCP servers that you wrote yourself, and that work in other apps too.
+- An agent that finds answers in your files, notes and calendar, with the line that proves them.
+- A guard that asks you before anything changes.
+- Four habits for real work: **one folder for each server, tools that only add, a list of what is allowed, and no answer without proof**.
+
+::: {.callout-note title="From the first edition"}
+The first edition had a long page with [tool functions](https://github.com/AmitXShukla/AgentsOfAI/blob/main/content/moretools.md): one for paid days off, one for assignments, one for expenses. Each one worked only inside its own program. With MCP, you write such a function once and plug it in everywhere.
+:::

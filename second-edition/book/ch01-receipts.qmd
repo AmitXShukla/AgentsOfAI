@@ -1,0 +1,561 @@
+# Turn a pile of receipts into an expense report {#sec-receipts}
+
+::: {.start-here}
+**Why are we doing this?** Because typing receipts into a table is slow and boring, and every company needs it done.
+
+**What are we building?** An agent that looks at a folder of receipt photos and writes the expense report in Excel. When it isn't sure, it asks you to check.
+
+**How does it help?** You check two or three receipts instead of typing twelve. The photos never leave your computer.
+
+**Which tools will we learn?** Ollama, to run an AI model on your own laptop. LangChain, to turn that model into an agent. Pydantic, to get clean data instead of a story.
+:::
+
+## See it finished first
+
+Here is our problem: twelve photos from a work trip to Chicago.
+
+![Twelve receipts. One is faded, one is crumpled, one was photographed twice, and one is not for work.](images/receipts-pile.jpg){#fig-pile}
+
+And here is what we ask:
+
+> Make an expense report for my Chicago trip, March 9 to 12, 2026. Leave out anything personal, such as gifts.
+
+This is what comes back, an Excel file with three sheets. The first one is the report:
+
+![The report. Every row says which photo it came from.](images/report-sheet.png){#fig-report}
+
+The second sheet is the one I like most. The agent did not guess. It put two receipts aside
+and says why:
+
+![Two receipts need a person. The photo is right next to the reason.](images/please-check-sheet.png){#fig-check}
+
+The third sheet, *Left out*, holds a book from before the trip and a dinosaur puzzle.
+
+::: {.callout-note title="Where these pictures come from"}
+These pictures show a **practice run**. In practice mode, a stand-in plays the part of the AI, and it makes
+a few mistakes on purpose. The real model gets its test in [The score](#the-score).
+:::
+
+## What is an agent?
+
+A **language model** is a program that continues text. Some models can also look at pictures. A
+model can tell you what is on a receipt, but it can't open your folder
+or write an Excel file. It only answers.
+
+An **agent** is a model with two more things:
+
+1. **Tools.** These are normal Python functions that the model may ask for.
+2. **A loop.** The model asks for a tool, Python runs it, and the result goes back to the
+   model. Then the model decides what comes next, until the job is done.
+
+![The agent loop. The model decides. Python does the work.](images/agent-loop.svg){#fig-loop}
+
+### Do we need an agent here?
+
+Ask this before every project. Reading twelve photos one after another needs no agent. A `for` loop does it. Adding up the amounts needs no AI at all.
+
+But some parts need a decision. Is a dinosaur puzzle a work expense? Is it time to look at the blurry one again?
+
+So we split the work:
+
+| Who | Does what | Why |
+|-----|-----------|-----|
+| **The model** | Reads the photos, decides what is personal, picks the next step | This needs reading and judgment |
+| **Python** | Repeats, checks, compares and adds up | It is fast, free and never wrong at adding |
+| **You** | Look at the receipts that are not clear | It is your money, and your name on the report |
+
+: Who does what {tbl-colwidths="[15,50,35]"}
+
+**Let the model read and decide. Let Python count.** A model that adds up by itself can give you a wrong total, and it will sound just as sure as with a right one.
+
+## Get ready
+
+You need Python 3.11 or newer. Check with `python3 --version`. On Windows, use `py --version`.
+
+**1. Get the code.** Open a terminal and run:
+
+```bash
+git clone https://github.com/AmitXShukla/AgentsOfAI.git
+cd AgentsOfAI/second-edition/ch01-receipts
+```
+
+**2. Make a separate place for the libraries.** On a Mac or Linux:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+On Windows, in PowerShell:
+
+```powershell
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+```
+
+**3. Install the libraries.** The file `requirements.txt` holds the exact versions that this chapter was tested with, so the code keeps working for you.
+
+```bash
+pip install -r requirements.txt
+```
+
+**4. Try it without any AI:**
+
+```bash
+python agent.py --practice
+```
+
+You should see this:
+
+```{python}
+#| echo: false
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+from IPython.display import Markdown
+
+CODE = Path("../ch01-receipts").resolve()
+RESULTS = CODE / "results"
+
+
+def run(*words):
+    done = subprocess.run([sys.executable, *words], cwd=CODE, capture_output=True, text=True, check=True)
+    print(done.stdout.strip())
+
+
+run("agent.py", "--practice")
+```
+
+Each line with `AGENT` is a decision. The lines under it are what the tool gave back. Open
+`expense_report.xlsx` in the same folder, and you have the three sheets from above.
+
+**5. Now get the real model.** Install Ollama from [ollama.com/download](https://ollama.com/download). Ollama
+is a free program that runs AI models on your own computer. Then download the model:
+
+```bash
+ollama pull qwen3.5:4b-q4_K_M
+```
+
+This is about 3.3 GB. Qwen 3.5 is a free model that can read pictures *and* use tools. We need both.
+A laptop with 8 GB of memory should be enough for it.
+
+::: {.callout-tip title="Why such a long name?"}
+`4b` means about 4 billion numbers inside the model. `q4_K_M` says how strongly they were
+packed to save space. With a short name, a Mac can get a different version than a Windows laptop. With the long name, we all use the same model, so we can compare our scores.
+:::
+
+## Step 1: ask one photo one question
+
+All the files of this chapter are already in your folder. Read along, and run them. This is `first_look.py`:
+
+```{.python filename="first_look.py"}
+import base64
+from pathlib import Path
+
+from langchain_ollama import ChatOllama
+
+model = ChatOllama(model="qwen3.5:4b-q4_K_M", temperature=0, reasoning=False)
+photo = base64.b64encode(Path("receipts/IMG_2103.jpg").read_bytes()).decode()
+
+answer = model.invoke([{"role": "user", "content": [
+    {"type": "text", "text": "Which shop is this, and how much was paid in total?"},
+    {"type": "image", "base64": photo, "mime_type": "image/jpeg"},
+]}])
+print(answer.content)
+```
+
+- `ChatOllama` is LangChain's connection to Ollama.
+- `temperature=0` asks for the most likely answer, not a creative one. `reasoning=False` tells the model to answer directly, without thinking out loud first. That is faster.
+- A photo can't travel as a photo. `base64` turns it into a long text.
+
+Run it:
+
+```bash
+python first_look.py
+```
+
+```{python}
+#| echo: false
+#| output: asis
+found = RESULTS / "first-look.txt"
+if found.exists():
+    print("The model answered:\n\n> " + found.read_text(encoding="utf-8").strip().replace("\n", "\n> "))
+else:
+    print("The photo shows a receipt from **Tin Cup Coffee**, and the total is **$12.46**. Did your model say the same? "
+          "Be careful with this one: the receipt also shows 20.00 in cash and 7.54 in change.")
+```
+
+A program on your own laptop just read a photo. No account, no API key, and nobody else saw your receipt.
+
+## Step 2: ask for a form, not a story
+
+The answer from step 1 is a sentence, and Python can't add sentences. We need the same fields every time. So we describe a form. This is what **Pydantic** is for:
+
+```{.python filename="reader.py"}
+class Receipt(BaseModel):
+    shop: str
+    day: date | None
+    currency: str
+    subtotal: float | None
+    tax: float | None
+    tip: float | None
+    total: float | None
+    bought: str
+    category: Literal["Travel", "Hotel", "Meals", "Office", "Other"]
+```
+
+Read `float | None` as "a number, or nothing". If the tip is not on the receipt, the right answer is *nothing*. If we don't allow "nothing", the model has to invent a number.
+
+Next, we tell the model what each field means:
+
+```{.python filename="reader.py"}
+QUESTION = """Read this receipt. Answer only with JSON, with these fields:
+shop: the name of the shop
+day: the date, written as YYYY-MM-DD. In the USA, 03/09/2026 is March 9
+currency: three letters, such as USD or CAD
+subtotal, tax, tip: the amounts, or null if they are not there. Service is a tip
+total: what was paid in the end, with the tip. Not the cash, not the change
+bought: what was bought, in a few words
+category: Travel, Hotel, Meals, Office or Other
+If you cannot read something, write null. Do not guess."""
+```
+
+Look at the line for `day`. In the USA, `03/09/2026` is the 9th of March. In most other countries, it is the 3rd of September. The model can't know, so we tell it. Change this line if your receipts come from another country.
+
+Now we send the photo and the form together:
+
+```{.python filename="reader.py"}
+def read_receipt(path, closer=False, model=SMALL):
+    reader = ChatOllama(model=model, temperature=0, reasoning=False,
+                        num_ctx=8192, num_predict=500,
+                        format=Receipt.model_json_schema())
+    answer = reader.invoke([{"role": "user", "content": [
+        {"type": "text", "text": QUESTION},
+        {"type": "image", "base64": open_photo(path, closer), "mime_type": "image/jpeg"},
+    ]}])
+    return to_receipt(answer.content)
+```
+
+`format=` gives our form to Ollama, so that the answer comes back in the same shape, as JSON. This is a simple text format for data.
+`num_ctx` is how much the model can hold in its head at once. `num_predict` stops it if it
+starts to talk forever.
+
+And we still don't trust the answer:
+
+```{.python filename="reader.py"}
+def to_receipt(text):
+    """Find the first { ... } in the answer, and check it against our form."""
+    try:
+        found, _ = json.JSONDecoder().raw_decode(text[text.index("{"):])
+        return Receipt.model_validate(found)
+    except (ValueError, ValidationError):
+        return None                     # an honest "I could not read it"
+```
+
+Why so careful? People have reported cases where Ollama
+[ignored the form](https://github.com/ollama/ollama/issues/14645), or
+[kept writing](https://github.com/ollama/ollama/issues/19350) after it was complete. If something is wrong, we return `None`. That means "I could not read it", and
+that is much better than a wrong number.
+
+Try one photo:
+
+```bash
+python reader.py receipts/IMG_2101.jpg
+```
+
+## Step 3: don't trust, check
+
+Models make mistakes, and they never sound unsure. But a receipt helps us, because **it can check itself**. The parts must add up to the
+total. If they don't, somebody read something wrong. There is no AI in this file:
+
+```{.python filename="checks.py"}
+def problems(receipt):
+    """List everything about this receipt that a person should look at."""
+    if receipt is None:
+        return ["the photo could not be read"]
+    found = []
+    if receipt.day is None:
+        found.append("no date")
+    if not (len(receipt.currency) == 3 and receipt.currency.isupper()):
+        found.append("the currency is not clear")
+    if not receipt.total or receipt.total < 0:
+        found.append("no total")
+    elif receipt.subtotal is not None:
+        tax, tip = receipt.tax or 0, receipt.tip or 0
+        added = receipt.subtotal + tax + tip
+        tax_inside = receipt.subtotal + tip     # in many countries, prices include tax
+        if all(abs(cents(receipt.total) - cents(sum_)) > 1 for sum_ in (added, tax_inside)):
+            found.append(f"the parts add up to {added:.2f}, but the total says {receipt.total:.2f}")
+    return found
+```
+
+Two small details come from real life:
+
+- **Cents.** Computers are not exact with decimal numbers. Try `0.1 + 0.2` in Python. So `cents` turns 12.46 into 1246, and we compare whole numbers.
+- **Tax inside the price.** In the USA, tax is added at the end. In India and in Europe, prices often include it already.
+
+In the practice run, this check caught receipt 7:
+
+```{python}
+#| echo: false
+code = '''
+from pathlib import Path
+from checks import problems
+from practice import practice_read
+receipt = practice_read(Path("IMG_2110.jpg"))
+print("subtotal", receipt.subtotal, "| tax", receipt.tax, "| tip", receipt.tip, "| total", receipt.total)
+print(problems(receipt))
+'''
+run("-c", code)
+```
+
+A mistake of 10 dollars, found by a few lines of Python.
+
+## Step 4: give the agent four tools
+
+A tool is a normal Python function. The model never sees your code. It sees only the
+**name**, the **inputs** and the **text in the triple quotes**. So write that text for the model,
+like a note to a new colleague.
+
+Our tools live together in a class called `Shoebox`. The first one reads everything:
+
+```{.python filename="shoebox.py"}
+def read_receipts(self) -> str:
+    """Read every receipt photo in the folder. Call this first, and only once."""
+    if not self.entries:
+        photos = sorted(p for p in self.folder.iterdir() if p.suffix.lower() in PHOTOS)
+        for number, photo in enumerate(photos, start=1):
+            receipt = self.read(photo)
+            self.entries[number] = Entry(photo, receipt, problems(receipt))
+        self.find_copies()
+    return "\n".join(self.line(number) for number in self.entries) or "The folder is empty."
+```
+
+There is the `for` loop. If the model had to ask for every photo one by one, it would need twelve decisions, and each decision is a chance to make a mistake.
+
+The second tool takes a closer look:
+
+```{.python filename="shoebox.py"}
+def look_again(self, number: int) -> str:
+    """Read one receipt again, with a clearer picture. Use it for a receipt with a PROBLEM."""
+    if number not in self.entries:
+        return f"There is no receipt {number}."
+    entry = self.entries[number]
+    entry.looks += 1
+    second = self.read(entry.photo, closer=True)
+    if not problems(second):        # keep the second reading only if it passes the checks
+        entry.receipt, entry.problems = second, []
+        self.find_copies()
+    return self.line(number)
+```
+
+With `closer=True`, the photo gets stronger contrast and more detail. The second
+reading replaces the first **only if it passes the checks**.
+
+The third tool is `leave_out(number, reason)`. This is where the model uses its judgment. A receipt that is left out is not deleted. It goes on its own sheet, with the reason.
+
+The fourth tool, `write_report`, sorts the receipts into the three sheets. It begins like this:
+
+```{.python filename="shoebox.py"}
+waiting = [n for n, e in self.entries.items() if e.problems and e.looks < 2 and not e.left_out]
+if waiting:
+    return f"Not yet. First call look_again for these receipts: {waiting}"
+```
+
+**The tool can say no.** A small model may forget the second look. So the rule lives in the code, where nobody can forget it. The tool answers "Not yet", the
+model reads that, and does the missing step.
+
+::: {.callout-important title="The most important idea in this chapter"}
+Look at the inputs of the four tools: a number, a reason, a title, two dates. **No tool takes an amount.** The agent
+can't change or invent a total, because we never gave it a way to do so. Amounts come only from the photos, and Python adds them up.
+
+When you design an agent, first ask what it must never do. Then don't build that tool.
+:::
+
+## Step 5: build the agent
+
+Now we put it together, in `agent.py`. First the rules:
+
+```{.python filename="agent.py"}
+RULES = """You prepare expense reports from receipt photos. Work in this order:
+1. Call read_receipts.
+2. For each receipt with a PROBLEM, call look_again once.
+3. Call leave_out for each receipt that the user does not want in the report.
+4. Call write_report with a short title and the user's dates.
+Copies and receipts outside the dates are handled for you. Do not leave them out yourself."""
+```
+
+And here is the agent. It is one function call:
+
+```{.python filename="agent.py"}
+def build_agent(box, model):
+    return create_agent(
+        model,
+        tools=[box.read_receipts, box.look_again, box.leave_out, box.write_report],
+        system_prompt=RULES,
+        middleware=[ModelCallLimitMiddleware(run_limit=25)],    # never run forever
+    )
+```
+
+`create_agent` comes from LangChain. It takes a model, a list of tools and the rules, and it builds the loop
+from @fig-loop for you. Inside, it uses **LangGraph**, a library for work with many steps. You will use it yourself in @sec-support.
+
+The last line is a safety belt. The agent may ask the model 25 times. After that it stops, even if it is confused.
+If the report is not written yet, the program gives it one more try.
+
+If the model asks for several tools at the same time, we run them one by one, in order. If not, the report could be written while the second look is still running.
+
+After the loop, we print a summary. It comes from Python, **not** from the model, which could still get the number wrong at the very last step.
+
+Run it for real:
+
+```bash
+python agent.py
+```
+
+It takes a while, because your laptop does all the thinking.
+
+```{python}
+#| echo: false
+#| output: asis
+found = RESULTS / "agent-run.txt"
+if found.exists():
+    print("This is a real run with the small model, on my computer:\n\n```text\n" + found.read_text(encoding="utf-8").strip() + "\n```")
+else:
+    print("Compare it with the practice run from the beginning of the chapter. Did your model look again at the unclear "
+          "receipts? Did it leave out the puzzle?")
+```
+
+You can also ask for something else. Put your request in quotes:
+
+```bash
+python agent.py "Make a report of my meals on March 10, 2026. Leave out everything else."
+```
+
+## Step 6: the Excel file
+
+You don't need to study `report.py`. Three choices in it are worth knowing:
+
+- **The totals are real Excel formulas.** When you correct an amount, the totals change.
+- **Different currencies are never added together.** The cafe at Toronto airport took Canadian dollars, with the same `$` sign.
+- **Every row names its photo.** When somebody asks "what was this?", you have the answer.
+
+For a receipt on the *Please check* sheet, look at the photo and add a row by hand on the first sheet. Insert it above the last row, so that the formulas include it.
+
+## The score {#the-score}
+
+A demo shows that something can work. A score shows how often.
+
+The file `receipts/answers.csv` holds the right date, currency and total for each of the twelve photos. The program `score.py` reads every photo and compares. All three must be right.
+
+```bash
+python score.py
+```
+
+It sorts every receipt into one of four groups:
+
+| Result | What it means for you |
+|--------|---------------------|
+| Right | Nothing to do |
+| Right, but it asked you to check | You lose a minute |
+| Wrong, and it asked you to check | You fix it. The system worked |
+| **Wrong, and it did not notice** | A wrong number is in your report. **This is the one that hurts** |
+
+: Four results {tbl-colwidths="[42,58]"}
+
+An agent with three mistakes that it shows you is better than an agent with one mistake that it hides.
+
+```{python}
+#| echo: false
+#| output: asis
+scores = [json.loads(p.read_text(encoding="utf-8")) for p in RESULTS.glob("score-*.json")]
+scores.sort(key=lambda s: (":9b" in s["model"], s["model"]))
+if scores:
+    names = list(scores[0]["count"])
+    short = ["Right", "Right, asked to check", "Wrong, asked to check", "**Wrong, not noticed**"]
+    print("| | " + " | ".join(f"`{s['model']}`" for s in scores) + " |")
+    print("|---|" + "---|" * len(scores))
+    for name, label in zip(names, short):
+        print(f"| {label} | " + " | ".join(f"{s['count'][name]} of {s['photos']}" for s in scores) + " |")
+    print("| Seconds for each photo | " + " | ".join(str(s["seconds_per_photo"]) for s in scores) + " |")
+    print(f"\n: My scores on the twelve sample receipts. Computer: {scores[0]['computer']}. Date: {scores[0]['day']}. {{#tbl-score}}\n")
+    print("These are the receipts that were not simply right:\n")
+    for s in scores:
+        for r in s["rows"]:
+            if r["result"] != "right":
+                print(f"- `{s['model']}`, {r['shop']}: expected {r['expected']}, read {r['read']}. *{r['result'].capitalize()}.*")
+else:
+    print("::: {.callout-note title=\"My scores are coming\"}\nI am still recording the scores for this chapter, and I don't want to show numbers "
+          "that nobody measured. You can run yours now. It takes one command.\n:::")
+```
+
+Do you want to try the larger model? It needs more memory and more time:
+
+```bash
+ollama pull qwen3.5:9b-q4_K_M
+python score.py --large
+```
+
+## Where it fails
+
+- **A wrong date can pass.** The parts of a receipt check the total. Nothing checks the date. Compare the dates with your trip.
+- **Some receipts have no parts.** The train ticket shows only a total. If the model misreads it, our check has nothing to compare.
+- **Two real coffees can look like one.** Same day, same price: the agent thinks it is a copy, and asks you.
+- **The model decides what is personal.** It can be wrong in both directions, so always read the *Left out* sheet.
+- **Only photos.** A receipt that comes as a PDF by email is not read yet.
+- **Our samples are drawings.** The shops are made up, so that no real person's data is in this book. Real receipts are messier.
+
+This is a helper, not an accountant. Before you send the report, read it.
+
+## Now use your own receipts
+
+1. Make a folder called `my_receipts` and put 10 of your photos in it. Photos from an iPhone work too.
+2. Run the agent:
+
+```bash
+python agent.py "Make a report for March 2026. Leave out anything personal." --folder my_receipts
+```
+
+To get your own score, write down the right answers in a file called `my_receipts/answers.csv`:
+
+```text
+photo,shop,date,currency,total
+IMG_0012.jpg,Name of the shop,2026-03-14,USD,18.20
+```
+
+```bash
+python score.py --folder my_receipts
+```
+
+Git ignores everything that begins with `my_`, so your receipts are not uploaded by accident.
+
+## If something goes wrong
+
+| You see | Do this |
+|---------|---------|
+| `Ollama is not running` | Open the Ollama app, then try again |
+| `This model is not on your computer yet` | Run the `ollama pull` line that it shows you |
+| `No module named langchain` | Activate the environment again (step 2 of [Get ready](#get-ready)) |
+| Many receipts say `could not be read` | Update Ollama, and check that you used the long model name |
+| `The agent stopped before it wrote the report` | Run it again, or use a simpler request |
+
+: Common problems {tbl-colwidths="[45,55]"}
+
+## Challenges
+
+1. **Easy.** Add a new type, `"Phone"`, for phone bills. You need to change two places in `reader.py`.
+2. **Medium.** Many companies want a reason for every meal above 50 dollars. Add this to `problems` in `checks.py`.
+3. **Hard.** Read PDF receipts. Turn each page into a picture first. The rest of the code can stay the same.
+
+## What you have now
+
+- An agent that turns photos into an expense report, on your own laptop.
+- The loop behind every agent: the model asks, a tool runs, the result goes back.
+- Clean data from a photo, with a form and Pydantic.
+- Three habits for real work: **check with code, let a tool say no, and never give the agent a tool that it must not use**.
+
+::: {.callout-note title="From the first edition"}
+In 2025 this book had an [Employee Expense Table](https://github.com/AmitXShukla/AgentsOfAI/blob/main/content/usecases.md), with numbers typed in by hand. Your agent now fills in the same kind of table from photos.
+:::

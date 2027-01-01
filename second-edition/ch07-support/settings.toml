@@ -1,0 +1,15 @@
+shop = "Oddbeam Lamps"
+owner = "Pia Varga"                 # goes under every reply
+guide = "help-guide.pdf"            # .pdf, .md or .txt
+orders = "orders.csv"
+messages = "messages.csv"
+
+refunds = "refunds.csv"             # every refund that you said yes to
+memory = "desk.db"                  # where a case waits for you
+page = "desk.html"
+
+today = 2026-03-10                  # delete this line for your own shop
+
+# The refund rules. A computer can check them, so no AI is needed.
+days_to_return = 30
+days_if_broken = 14

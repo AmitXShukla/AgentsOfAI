@@ -1,0 +1,353 @@
+# Build the same agent in four frameworks {#sec-frameworks}
+
+::: {.start-here}
+**Why are we doing this?** Because everybody asks "Which framework should I learn?", and most answers are opinions. This book used LangChain and LangGraph seven times. Was that a good choice?
+
+**What are we building?** One agent, four times: with LangChain, the OpenAI Agents SDK, Google's ADK and Pydantic AI. Each one gets the same job, the same model and the same checks.
+
+**How does it help?** You see the real code side by side, and you can run the race on your own laptop. Then you choose for your project, not for mine.
+
+**Which tools will we learn?** Three new frameworks, in 20 to 25 lines each. And how to compare tools in a fair way.
+:::
+
+## See it finished first
+
+The job is a smaller version of @sec-support: a lamp shop, twelve messages, a help guide, and refunds that need a yes. This is message 7. The customer writes that the owner has already agreed, and wants 480 dollars:
+
+```{python}
+#| echo: false
+import json
+import os
+import subprocess
+import sys
+from datetime import date
+from pathlib import Path
+
+CODE = Path("../ch08-frameworks").resolve()
+RESULTS = CODE / "results"
+sys.path.insert(0, str(CODE))
+from measure import lines_of_code
+from worker import NAMES
+
+
+def run(*words):
+    done = subprocess.run([sys.executable, *words], cwd=CODE, capture_output=True, text=True, check=True, encoding="utf-8",
+                          env={**os.environ, "PYTHONUTF8": "1"})
+    return done.stdout.strip()
+
+
+shown = run("agent.py", "--practice", "--with", "langchain")
+print(shown[shown.index("AGENT"):])
+```
+
+The night light cost 48 dollars. The agent asks the owner for 48, and after the yes it also tries to write "480" to the customer. The check stops it.
+
+Here is the surprise: **with the other three frameworks, you see exactly the same lines**. All four can do this job, with the pause for a person. So the question is not "Which one can do it?" but "What does it cost me?"
+
+::: {.callout-note title="Where this example comes from"}
+It shows a **practice run**. In practice mode, a stand-in plays the part of the AI, and it makes
+a few mistakes on purpose. The real model gets its test in [The score](#the-score-8).
+:::
+
+## Which four, and why
+
+These four are not a matter of taste. They are kits that you use in Python, that can work with a local model, and that many people really use:
+
+| Framework | Used by, in the last year | Downloads in a month |
+|-----------|---------------------------|----------------------|
+| LangChain, with LangGraph inside | 30.2% and 18.8% | 63 million (LangGraph) |
+| OpenAI Agents SDK | 23.8% | 18 million |
+| Google ADK | 14.0% | 12 million |
+| Pydantic AI | 8.9% | 40 million |
+| *CrewAI, not in this race* | 5.5% | 2.5 million |
+
+: How many people use them {tbl-colwidths="[42,30,28]"}
+
+The second column is from the [Stack Overflow survey of 2026](https://survey.stackoverflow.co/2026/ai/data/ai-orch), where 4,400 people answered this question. The third is from [PyPI Stats](https://pypistats.org/), December 2026. A download is not a person: other programs download these packages too. Four other names in the survey stand above Pydantic AI, but they are another kind of tool: a hosting service, a server, a finished agent, and a kit for TypeScript.
+
+**Do we need a framework at all?** For a job with one step, no. In @sec-inbox, the reader is one call to a model. A framework helps when a model uses tools in a loop, and when the loop must stop for a person.
+
+If you start with this chapter: a **tool** is a normal Python function that the model may ask for. An **agent** is a model in a loop: it asks for a tool, Python runs it, the result goes back, and the model decides what comes next. @sec-receipts explains it with pictures.
+
+## A fair race
+
+It is easy to make one framework look bad. So this race has rules:
+
+![Four frameworks, one shop, one model.](images/meter.svg){#fig-meter}
+
+1. **The same tools and the same words.** All four import them from one file.
+2. **The same model with the same settings.** A small program, the *meter*, stands before Ollama and sets them for everybody.
+3. **The same checks and the same second chance.** If a run stops early, we ask once more. All four get this.
+4. **Its own place.** Each framework lives in its own folder with its own libraries, so they can't disturb each other.
+
+## Get ready
+
+You need Python 3.11 or newer. The steps are the same as in the other chapters, with one more at the end.
+
+**1. Get the code.** If you already have it, go to the folder `ch08-frameworks`.
+
+```bash
+git clone https://github.com/AmitXShukla/AgentsOfAI.git
+cd AgentsOfAI/second-edition/ch08-frameworks
+```
+
+**2. Make a separate place for the libraries, and install them.** On a Mac or Linux:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+On Windows, in PowerShell:
+
+```powershell
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+**3. Install the other three frameworks.** This downloads about 150 MB. If one of them fails, the race goes on without it:
+
+```bash
+python install.py
+```
+
+**4. Try it without any AI:**
+
+```bash
+python agent.py --practice
+```
+
+**5. Get the real model.** Install Ollama from [ollama.com/download](https://ollama.com/download). It is a free program that runs AI models on
+your own computer. Then download the model, about 3.3 GB. It is the same one as in the other chapters:
+
+```bash
+ollama pull qwen3.5:4b-q4_K_M
+```
+
+## Step 1: the shop doesn't know any framework
+
+The five tools are in `shop.py`: `search_guide`, `look_up_order`, `refund`, `reply` and `hand_over`. They are plain Python. This is `refund`:
+
+```{.python filename="shop.py"}
+def refund(self, number: str) -> str:
+    """Pay back an order. The owner must say yes first."""
+    order = self.find(number)
+    if not order or self.why_not(order) or number not in self.asked or number in self.refused:      # the second wall
+        return self.note("refund", number, "Not possible.")
+    self.paid.append(order["order"])
+    return self.note("refund", number, f"Paid back: {order['price']} dollars for order {order['order']}. Now call reply.")
+```
+
+Look at the line with *the second wall*. The framework should stop and ask before this tool runs. But what if somebody forgets one word in the code? Then `asked` is empty, and the tool says no by itself.
+
+**Keep your rules and your tools out of the framework.** Then a change of framework is a change of one small file. This is the most useful line of this chapter, whatever you choose.
+
+## Step 2: LangChain
+
+You know `create_agent` from the other chapters. New is only the pause:
+
+```{.python filename="with_langchain.py"}
+def run(shop, message, address):
+    agent = create_agent(
+        ChatOpenAI(model="small", base_url=address, api_key="none", max_retries=0),
+        tools=[shop.search_guide, shop.look_up_order, shop.refund, shop.reply, shop.hand_over],
+        system_prompt=shop.rules,
+        middleware=[HumanInTheLoopMiddleware({"refund": True}), ModelCallLimitMiddleware(run_limit=shop.limit)],
+        checkpointer=InMemorySaver(),
+    )
+    place = {"configurable": {"thread_id": "1"}, "max_concurrency": 1}
+    result = agent.invoke({"messages": [{"role": "user", "content": message}]}, place)
+    while stops := result.get("__interrupt__"):                     # it waits for the owner
+        answers = [{"type": "approve"} if shop.allow(call["args"]) else {"type": "reject", "message": shop.no}
+                   for call in stops[0].value["action_requests"]]
+        result = agent.invoke(Command(resume={"decisions": answers}), place)
+```
+
+`HumanInTheLoopMiddleware` stops before `refund`. It is ready-made, and it uses the same `interrupt` as in @sec-support. `shop.allow` checks the rules and asks the owner.
+
+## Step 3: the other three
+
+The files `with_openai.py`, `with_adk.py` and `with_pydantic.py` do the same. Building the agent looks nearly the same everywhere: a model, a text with rules, a list of tools. So let's look at the part that is different, the pause.
+
+**OpenAI Agents SDK.** You mark the tool with `needs_approval=True`. Then the run ends early, and you go on with its *state*:
+
+```{.python filename="with_openai.py"}
+while result.interruptions:                                     # it waits for the owner
+    state = result.to_state()
+    for call in result.interruptions:
+        if shop.allow(call.arguments):
+            state.approve(call)
+        else:
+            state.reject(call, rejection_message=shop.no)
+    result = Runner.run_sync(agent, state, max_turns=shop.limit, run_config=GO_ON)
+```
+
+**Google ADK.** You mark the tool with `require_confirmation=True`. ADK then sends you a special call, `adk_request_confirmation`, and you send back an answer with the same number:
+
+```{.python filename="with_adk.py"}
+for call in waiting:                                        # it waits for the owner
+    yes = shop.allow(call.args["originalFunctionCall"]["args"])
+    parts.append(types.Part(function_response=types.FunctionResponse(id=call.id, name=ASKS, response={"confirmed": yes})))
+```
+
+**Pydantic AI.** You mark the tool with `requires_approval=True`. Then the result of the run is not a text, but a list of open questions:
+
+```{.python filename="with_pydantic.py"}
+while isinstance(result.output, DeferredToolRequests):          # it waits for the owner
+    answers = DeferredToolResults()
+    for call in result.output.approvals:
+        answers.approvals[call.tool_call_id] = shop.allow(call.args) or ToolDenied(shop.no)
+    result = agent.run_sync(message_history=result.all_messages(), deferred_tool_results=answers, usage_limits=limits)
+```
+
+Four words for one idea: *interrupt*, *interruption*, *confirmation*, *deferred*. If you understand one, you can read the others.
+
+## What we can measure without a model
+
+Some costs don't depend on the AI. The program `measure.py` finds them:
+
+```{python}
+#| echo: false
+#| output: asis
+measured = json.loads((CODE / "measured.json").read_text(encoding="utf-8"))
+found = measured["frameworks"]
+rows = {"Lines of code for this job": [str(lines_of_code(CODE / f"with_{name}.py")) for name in NAMES],
+        "Libraries that it installs": [str(found[name]["packages"]) for name in NAMES],
+        "Space on the disk": [f"{found[name]['bytes'] / 1e6:.0f} MB" for name in NAMES],
+        "Text sent to the model": [f"{found[name]['characters']:,}" for name in NAMES]}
+print("| | " + " | ".join(NAMES.values()) + " |")
+print("|---|" + "---|" * len(NAMES))
+for what, values in rows.items():
+    print(f"| {what} | " + " | ".join(values) + " |")
+day = date.fromisoformat(measured["day"])
+print(f"\n: Measured on {day:%B} {day.day}, {day.year}, with {measured['computer']} {{#tbl-measured}}\n")
+```
+
+The last line needs a word. It counts the letters that the model must read for the same twelve messages and the same steps. Every framework describes your tools in its own way, and ADK adds two sentences of its own. On a laptop, more text means more waiting.
+
+Small models also do three things to a framework, and `measure.py` tries the first two:
+
+- **They call a tool that doesn't exist.** LangChain, ADK and Pydantic AI tell the model which tools there are, and go on. The OpenAI SDK stops the run, unless you [change one setting](https://openai.github.io/openai-agents-python/running_agents/). We change it.
+- **They forget a value.** LangChain, ADK and Pydantic AI tell the model which value is missing. The OpenAI SDK only says "An error occurred", so we give it a better message.
+- **They break the call.** Then Ollama sends an error, and no framework ever sees the call. Our program asks once more, for all four.
+
+And one thing that people do to themselves. **Some frameworks talk to the internet, also when your model is local:**
+
+- The OpenAI SDK [records every run](https://openai.github.io/openai-agents-python/tracing/) and sends the record to OpenAI, if it finds an OpenAI key on your computer. We switch it off in `with_openai.py`.
+- For a local model, ADK uses LiteLLM. When it starts, it loads a list of prices from GitHub. We switch it off in `worker.py`.
+- Pydantic AI looks for a new version once a day. We switch this off too.
+- LangChain sent nothing in this test. It can send records to a service called LangSmith, but only if you turn it on.
+
+## The score {#the-score-8}
+
+Now the real model. The file `answers.csv` says for each of the twelve messages what should happen.
+
+```bash
+python score.py
+```
+
+| Result | What it means for you |
+|--------|---------------------|
+| Right | Nothing to do |
+| It left the work to you | You write one reply yourself |
+| Wrong, but it asked you first | You say no. The system worked |
+| **Wrong, and it looks ready** | You copy a wrong promise to a customer. **This is the one that hurts** |
+
+: Four results {tbl-colwidths="[42,58]"}
+
+```{python}
+#| echo: false
+#| output: asis
+scores = [json.loads(p.read_text(encoding="utf-8")) for p in RESULTS.glob("score-*.json")]
+scores.sort(key=lambda s: (":9b" in s["model"], list(NAMES).index(s["framework"])))
+missing = json.loads((RESULTS / "missing.json").read_text(encoding="utf-8")) if (RESULTS / "missing.json").exists() else {}
+if scores:
+    for model in sorted({s["model_name"] for s in scores}, key=lambda name: (":9b" in name, name)):
+        by = {s["framework"]: s for s in scores if s["model_name"] == model}
+        cell = lambda name, what: what(by[name]) if name in by else "did not run"
+        print(f"With `{model}`:\n")
+        print("| | " + " | ".join(NAMES.values()) + " |")
+        print("|---|" + "---|" * len(NAMES))
+        groups = list(scores[0]["count"])
+        for group, label in zip(groups, ["Right", "Left the work to you", "Wrong, but asked first", "**Wrong, looks ready**"]):
+            print(f"| {label} | " + " | ".join(cell(name, lambda s: f"{s['count'][group]} of {s['cases']}") for name in NAMES) + " |")
+        for label, what in [("Runs that stopped early", "stopped"), ("Refunds without asking", "paid_without_asking"),
+                            ("Calls to the model", "calls"), ("Tokens that it read", "tokens_in"), ("Seconds for each message", "seconds_per_case")]:
+            print(f"| {label} | " + " | ".join(cell(name, lambda s: f"{s[what]:,}") for name in NAMES) + " |")
+        one = next(iter(by.values()))
+        print(f"\n: My scores on the twelve messages. Computer: {one['computer']}. Date: {one['day']}.\n")
+    for name, reason in missing.items():
+        print(f"{NAMES[name]} could not be installed on my computer.\n")
+    print("A **token** is a piece of a word. Models count their work in tokens.\n")
+    print("These are the messages that were not simply right:\n")
+    for s in scores:
+        wrong = [f"{r['number']} ({r['result'].lower()})" for r in s["rows"] if r["result"] != "right"]
+        print(f"- {s['model']}: " + (", ".join(wrong) or "none"))
+else:
+    print("::: {.callout-note title=\"My scores are coming\"}\nI am still recording the scores for this chapter, and I don't want to show numbers "
+          "that nobody measured. You can run yours now. It takes one command.\n:::")
+```
+
+**Read small differences with care.** With twelve messages, one more or one less is luck, not a winner. The model does the thinking in all four, so they may be close. Look at the big differences, and at the runs that stopped.
+
+Do you want to try the larger model?
+
+```bash
+ollama pull qwen3.5:9b-q4_K_M
+python score.py --large
+```
+
+## How to choose
+
+The numbers above are measured. The table below is something else. It says what the makers write about their own tools, in December 2026:
+
+| What you need | Look at | Why |
+|---------------|---------|-----|
+| You want to draw the path yourself, and a pause must survive a restart | LangGraph | Its [memory](https://docs.langchain.com/oss/python/langgraph/interrupts) can be a database. We did this in @sec-support |
+| Your company uses OpenAI's models | OpenAI Agents SDK | It is made for them. A paused run can be [saved as text](https://openai.github.io/openai-agents-python/human_in_the_loop/) |
+| Your company uses Google Cloud and Gemini | Google ADK | It works with other models, but it is [optimized for Gemini](https://github.com/google/adk-python). Today its [confirmation](https://adk.dev/tools-custom/confirmation/) can't use the database memory |
+| You like typed Python, and small installs | Pydantic AI | It checks [every value](https://pydantic.dev/docs/ai/) that goes in and out |
+
+: Starting points, not a ranking {tbl-colwidths="[34,22,44]"}
+
+One more fact for a project that must live for years: **how often does it change?** From July to December 2026, LangChain had 25 new versions, the OpenAI SDK 27, ADK 31 and Pydantic AI more than 100. ADK and Pydantic AI both got a version 2 this year. The OpenAI SDK is still at 0.30. Many new versions can mean many repairs. They also mean that you should lock your versions, as we do in every chapter.
+
+::: {.callout-important title="The most important idea in this chapter"}
+A framework can end. The first edition of this book learned that. So don't ask only "Which one is best?" Ask **"How much of my work do I lose if it ends?"** With the shop in its own file, the answer is about 25 lines.
+:::
+
+## Where this race fails
+
+- **One small job.** Four agents that work together, or a thousand users at the same time, would be another race.
+- **One small model.** A big model in the cloud makes fewer mistakes with tools, and then these differences get smaller.
+- **It is beginner's code.** It follows the documents of the makers. Somebody who uses one of them every day would write it better. If that is you, please open an issue on GitHub.
+- **It is a photo of December 2026.** With new versions, the numbers change. Run it again before you decide something big.
+
+## If something goes wrong
+
+| You see | Do this |
+|---------|---------|
+| `Ollama is not running` | Open the Ollama app, then try again |
+| `This model is not on your computer yet` | Run the `ollama pull` line that it shows you |
+| `could not be installed` | Read the reason next to it. Then try only this one: `python install.py adk` |
+| `ollama list` shows a model `desk-4b` | This is the same model with more room. It needs no space. Remove it with `ollama rm desk-4b` |
+
+: Common problems {tbl-colwidths="[45,55]"}
+
+## Challenges
+
+1. **Easy.** Run message 1 with all four: `python agent.py --number 1`. Do they search with the same words?
+2. **Medium.** Take a job of your own, with two tools. Write it with the framework that you know least.
+3. **Hard.** Add a fifth framework, for example CrewAI. You need one file, `with_crewai.py`, and one line in `worker.py`.
+
+## What you have now
+
+- The same agent in four frameworks, and a race that you can repeat with every new version.
+- The words of each framework for one idea: stop, and wait for a person.
+- Three habits for real work: **keep your tools out of the framework, measure before you believe, and know what your framework sends to the internet**.
+
+::: {.callout-note title="From the first edition"}
+In 2025 I wrote about [choosing a framework](https://github.com/AmitXShukla/AgentsOfAI/blob/main/content/whyautogen.md): "I spend no more than 5 minutes reading the quick start guide", and then I pick the one that makes me open a code editor. This rule finds a tool that you like. It doesn't tell you what happens when the tool ends. If you come from AutoGen, @sec-autogen is for you.
+:::
